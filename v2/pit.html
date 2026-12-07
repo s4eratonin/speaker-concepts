@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
 <script src="../assets/sound.js?v=2"></script>
 <style>
 :root{--pit:#17100c;--wall:#231710;--amber:#f3b56f;--ivory:#efe5d6;--dim:#a39382;--line:#3a2a20;--wine:#6d2433}
@@ -138,8 +138,8 @@ p,.note,.v small,.day span{text-wrap:pretty}.hero p{max-width:34em;text-wrap:bal
     <p class="src">근거 F06 · To 확장, I10 · 아이디어 1</p>
   </div>
   <div class="v">
-    <model-viewer id="mv1" src="../assets/PIT.glb?v=13" camera-controls touch-action="pan-y" camera-orbit="-35deg 68deg 0.62m" field-of-view="26deg" shadow-intensity="0.9" exposure="0.9" environment-image="neutral" interaction-prompt="none" alt="PIT 3D 모델. 끌어서 돌려 볼 수 있다."></model-viewer>
-    <div class="row"><button data-orbit="-35deg 68deg 0.62m" aria-pressed="true">앞</button><button data-orbit="90deg 80deg 0.5m" aria-pressed="false">옆, 홈이 열린 곳</button><button data-orbit="145deg 62deg 0.62m" aria-pressed="false">뒤, 손잡이 홈</button></div>
+    <model-viewer id="mv1" src="../assets/PIT-refined.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="-25deg 72deg 115%" field-of-view="26deg" shadow-intensity="0.75" shadow-softness="0.85" exposure="1.15" min-camera-orbit="auto 35deg 95%" max-camera-orbit="auto 100deg 200%" environment-image="neutral" interaction-prompt="none" alt="PIT 3D 모델. 끌어서 돌려 볼 수 있다."></model-viewer>
+    <div class="row"><button data-orbit="-35deg 68deg 115%" aria-pressed="true">앞</button><button data-orbit="90deg 80deg 115%" aria-pressed="false">옆, 홈이 열린 곳</button><button data-orbit="145deg 62deg 115%" aria-pressed="false">뒤, 손잡이 홈</button></div>
     <p class="note">끌어서 돌려 볼 수 있다.</p>
   </div>
 </section>
@@ -221,7 +221,7 @@ p,.note,.v small,.day span{text-wrap:pretty}.hero p{max-width:34em;text-wrap:bal
   <h2>낮고 긴 상자, 두 가지 색.</h2>
   <div class="grid">
     <div>
-      <model-viewer id="mv2" src="../assets/PIT.glb?v=13" camera-controls auto-rotate rotation-per-second="18deg" touch-action="pan-y" camera-orbit="-30deg 70deg 0.66m" field-of-view="26deg" shadow-intensity="0.9" exposure="0.9" environment-image="neutral" interaction-prompt="none" loading="lazy" alt="PIT 컬러웨이"></model-viewer>
+      <model-viewer id="mv2" src="../assets/PIT-refined.glb?v=1" camera-controls auto-rotate rotation-per-second="10deg" touch-action="pan-y" camera-orbit="-25deg 72deg 115%" field-of-view="26deg" shadow-intensity="0.75" shadow-softness="0.85" exposure="1.15" min-camera-orbit="auto 35deg 95%" max-camera-orbit="auto 100deg 200%" environment-image="neutral" interaction-prompt="none" loading="lazy" alt="PIT 컬러웨이"></model-viewer>
       <div class="row" id="colors"><button data-c="charcoal" aria-pressed="true">차콜</button><button data-c="sand" aria-pressed="false">샌드</button></div>
     </div>
     <table>
@@ -351,9 +351,10 @@ Sound.onFrame((s) => { if (!dock) return; const ph = performance.now() / 1000 * 
   dglow.style.setProperty('--go', Sound.on ? ((dock === 'fast' ? 0.20 : 0.30) + 0.10 * (0.5 - 0.5 * Math.cos(ph)) + 0.05 * s.bass).toFixed(3) : 0); });
 
 // 컬러웨이
-const CW = { charcoal: { Mat_Body: [0.018, 0.018, 0.020], Mat_Fabric: [0.10, 0.10, 0.105] }, sand: { Mat_Body: [0.55, 0.45, 0.33], Mat_Fabric: [0.66, 0.56, 0.42] } };
-const paint = (mv, name) => { if (!mv.model) return; mv.model.materials.forEach((m) => { const c = CW[name][m.name]; if (c) m.pbrMetallicRoughness.setBaseColorFactor([c[0], c[1], c[2], 1]); }); };
+const CW = { charcoal: { Mat_Body: [0.045, 0.042, 0.039], Mat_Fabric: [0.115, 0.101, 0.086] }, sand: { Mat_Body: [0.62, 0.49, 0.34], Mat_Fabric: [0.78, 0.65, 0.48] } };
+const paint = (mv, name) => { mv.dataset.color = name; if (!mv.model) return; mv.model.materials.forEach((m) => { const c = CW[name][m.name]; if (c) m.pbrMetallicRoughness.setBaseColorFactor([c[0], c[1], c[2], 1]); }); };
 const mv2 = document.getElementById('mv2'), colors = document.getElementById('colors');
+mv2.addEventListener('load', () => paint(mv2, mv2.dataset.color || 'charcoal'));
 colors.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; paint(mv2, b.dataset.c); press(colors, b); });
 </script>
 </body>
