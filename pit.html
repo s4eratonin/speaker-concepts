@@ -127,7 +127,7 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
 .scr .sub{position:absolute;left:0;right:0;bottom:7%;margin:0;max-width:none;text-align:center;font-size:clamp(18px,2vw,24px);font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.55);text-shadow:0 1px 6px rgba(0,0,0,.8)}.scr .sub span.on{color:#fff}
 .spk{position:relative;height:78px;border-radius:10px;border:1px solid #3a2a20;background:#1b120d repeating-linear-gradient(90deg,rgba(243,181,111,.10) 0 2px,transparent 2px 6px);display:grid;place-items:center;overflow:hidden}
 .spk i{position:absolute;inset:0;background:radial-gradient(60% 140% at 50% 50%,rgba(243,181,111,.75),rgba(243,181,111,0));opacity:0}.spk b{position:relative;font-size:34px;font-weight:800;color:#fff6e6;min-height:1.2em}
-#dglow{position:relative}#dockfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+#dglow{position:relative}#dockfx,#glowfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
 .hev{margin:26px 0 0;display:grid;gap:10px;max-width:27em}.hev div{display:grid;grid-template-columns:28px 1fr;column-gap:12px;align-items:baseline}.hev dt{font-weight:800;font-size:15px;color:var(--amber)}.hev dd{margin:0;font-size:16.5px;line-height:1.65}
 .bign{font-size:clamp(56px,7.5vw,108px);font-weight:800;line-height:1;letter-spacing:-0.04em;margin:30px 0 0;max-width:none;color:inherit}.bign small{font-size:.32em;font-weight:700;margin-left:.15em;letter-spacing:0}.scene .t p.bign{font-size:clamp(56px,7.5vw,108px);line-height:1;margin-top:30px;color:inherit}
 .scene .t p.bigc{font-size:15px;line-height:1.6;margin-top:10px;color:var(--dim)}
@@ -272,7 +272,7 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
     <p class="src">근거 F03 · 제약사항 2, I05 · 요구사항 1</p>
   </div>
   <div class="v">
-    <div class="frame glow" id="glow"><img src="assets/pit_tablet.jpg?v=2" alt="패드를 꽂고 영상을 보는 PIT. 뒤 모서리 빛이 벽에 번진다." loading="lazy"></div>
+    <div class="frame glow" id="glow"><img src="assets/pit_tablet.jpg?v=2" alt="패드를 꽂고 영상을 보는 PIT. 뒤 모서리 빛이 벽에 번진다." loading="lazy"><canvas id="glowfx" class="fx" width="1600" height="1195" aria-hidden="true"></canvas></div>
     <div class="row" id="moods"><button data-m="" data-tempo="92" aria-pressed="true">영상 볼 때</button><button data-m="slow" data-tempo="72" aria-pressed="false">느린 곡</button><button data-m="fast" data-tempo="132" aria-pressed="false">빠른 곡</button></div>
     <p class="note" id="moodnote">영상을 볼 때는 빛이 움직이지 않는다.</p>
   </div>
@@ -388,27 +388,22 @@ sim.onEnd = () => { press(lights, null); };
 document.querySelectorAll('[data-orbit]').forEach((b) => b.addEventListener('click', () => { document.getElementById('mv1').cameraOrbit = b.dataset.orbit; press(b.parentNode, b); }));
 
 // 02 꽂으면 그 기기의 소리
-// 02 꽂은 사진 위에도 소리에 맞춰 화면 속 파형과 앞면 패브릭 빛을 그린다
-(function () {
-  const cv = document.getElementById('dockfx'), c = cv.getContext('2d'); let lv = 0, bs = 0, was = false;
+// 사진 위에 소리에 맞춰 화면 속 파형과 앞면 패브릭 빛을 그린다 (02 휴대폰 사진, 06 패드 사진)
+function photoFx(id, w, fab) {
+  const cv = document.getElementById(id), c = cv.getContext('2d'); let lv = 0, bs = 0, was = false;
   Sound.onFrame((s) => { lv = s.level; bs = s.bass; });
   (function draw(now) {
     const on = lv > 0.01 || bs > 0.02;
     if (on || was) {
       c.clearRect(0, 0, 1600, 1195);
-      if (lv > 0.01) { c.fillStyle = 'rgba(255,246,230,.9)'; for (let i = 0; i < 34; i++) { const h = 6 + lv * 95 * (0.35 + 0.65 * Math.abs(Math.sin(i * 1.7 + now / 180))); c.fillRect(548 + i * 15, 505 - h, 8, h); } }
-      if (bs > 0.02) { const g = c.createRadialGradient(796, 733, 20, 796, 733, 560 + bs * 160); g.addColorStop(0, `rgba(255,214,170,${0.20 * bs})`); g.addColorStop(1, 'rgba(255,214,170,0)'); c.fillStyle = g; c.fillRect(X0 + 8, Y0 + 8, X1 - X0 - 16, Y1 - Y0 - 16); }
+      if (lv > 0.01) { c.fillStyle = 'rgba(255,246,230,.9)'; for (let i = 0; i < 34; i++) { const h = 6 + lv * w.h * (0.35 + 0.65 * Math.abs(Math.sin(i * 1.7 + now / 180))); c.fillRect(w.x + i * w.dx, w.y - h, w.w, h); } }
+      if (bs > 0.02) { const fx = (fab[0] + fab[2]) / 2, fy = (fab[1] + fab[3]) / 2, g = c.createRadialGradient(fx, fy, 20, fx, fy, 560 + bs * 160); g.addColorStop(0, `rgba(255,214,170,${0.20 * bs})`); g.addColorStop(1, 'rgba(255,214,170,0)'); c.fillStyle = g; c.fillRect(fab[0], fab[1], fab[2] - fab[0], fab[3] - fab[1]); }
     }
     was = on; requestAnimationFrame(draw);
   })(0);
-})();
-// Big Idea: 스크롤하면 모델이 돌아 윗면의 홈이 보이고, 받침 · 충전 · 연결이 차례로 켜진다
-(function () {
-  const sec = document.getElementById('bigidea'), mv = document.getElementById('mvb'), li = document.querySelectorAll('#merge li');
-  const on = () => { const r = sec.getBoundingClientRect(), vh = innerHeight, p = Math.max(0, Math.min(1, (vh * 0.45 - r.top) / (vh * 0.6)));
-    mv.cameraOrbit = `${(-30 + 55 * p).toFixed(1)}deg ${(80 - 42 * p).toFixed(1)}deg 115%`; li.forEach((x, i) => x.classList.toggle('on', p > 0.3 + i * 0.2)); };
-  addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); on();
-})();
+}
+photoFx('dockfx', { x: 548, y: 505, dx: 15, w: 8, h: 95 }, [X0 + 8, Y0 + 8, X1 - 8, Y1 - 8]);
+photoFx('glowfx', { x: 532, y: 622, dx: 16, w: 9, h: 110 }, [236, 760, 1366, 958]);
 const docks = document.getElementById('docks');
 docks.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const di = document.getElementById('dockimg'); di.style.opacity = 0; setTimeout(() => { di.src = b.dataset.src; di.style.opacity = 1; }, 280); dock = +b.dataset.root ? 'fast' : 'slow'; Sound.setTempo(+b.dataset.tempo); Sound.setSong(+b.dataset.root ? 1 : 0); Sound.start(); press(docks, b); document.getElementById('docknote').textContent = +b.dataset.root ? '친구 휴대폰의 밝고 빠른 곡. 뒤쪽 빛은 옅은 흰빛.' : '내 휴대폰의 차분하고 느린 곡. 뒤쪽 빛은 따뜻한 색.'; });
 
