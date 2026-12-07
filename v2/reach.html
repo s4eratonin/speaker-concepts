@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[실험] REACH, 닿는 거리가 보이는 스피커</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
+<script src="../assets/sound.js?v=2"></script>
+<style>
+:root{--sand:#e9e0d0;--paper:#f3ede1;--ink:#25241d;--dim:#6f6b5c;--olive:#565c40;--alu:#b7b6b0;--line:#cfc5b2;--low:#dc9a4e;--ok:#6fa67d;--high:#d4705f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--sand);color:var(--ink);font-family:"Gothic A1",system-ui,sans-serif;font-size:17px;line-height:1.7;word-break:keep-all;padding-bottom:76px}
+h1,h2{font-weight:900;letter-spacing:-0.045em;line-height:1.12}
+h1{font-size:clamp(42px,6.6vw,104px);text-wrap:balance}
+h2{font-size:clamp(30px,3.7vw,56px);text-wrap:balance}
+p{max-width:30em}
+img{display:block;width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);align-items:stretch}
+.hero .txt{padding:28px clamp(20px,5vw,72px) calc(8svh + 70px);display:flex;flex-direction:column;justify-content:space-between}
+.hero nav{display:flex;justify-content:space-between;font-size:15px;color:var(--dim)}
+.hero nav a{color:inherit}
+.hero p{font-size:clamp(17px,1.5vw,21px);color:#4a483c;margin-top:22px}
+.hero .pic{background:url(../assets/reach_scene.jpg) center/cover;min-height:52svh}
+
+.scene{min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:center;padding:12svh clamp(20px,5vw,72px);border-top:1px solid var(--line)}
+.scene .t p{margin-top:22px;color:#3d3b31}
+.scene .src{margin-top:26px;font-size:14px;color:var(--dim)}
+.num{font-weight:900;font-size:clamp(64px,9vw,150px);line-height:1;letter-spacing:-0.05em;color:var(--olive);margin-bottom:8px}
+.board{background:var(--paper);border-radius:50%;aspect-ratio:1;max-width:min(100%,640px);margin:0 auto;touch-action:none}
+.board svg{display:block;width:100%;height:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:center}
+.row button{background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:10px 18px;font-size:15.5px;font-weight:500}
+.row button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.row input{width:min(100%,360px);accent-color:var(--olive)}
+.note{margin-top:14px;font-size:15px;color:var(--dim);min-height:1.7em;text-align:center;max-width:none}.design .src{text-align:center;max-width:none;margin-top:6px}
+.state{font-weight:900;font-size:clamp(26px,3vw,40px);letter-spacing:-0.03em;text-align:center;margin-top:18px;min-height:1.3em}
+model-viewer{width:100%;height:min(64svh,580px);background:var(--paper);border-radius:8px;--poster-color:transparent}
+
+.sky{position:relative;background:linear-gradient(#f6e7c8,#f3ede1 70%);border-radius:8px;overflow:hidden;aspect-ratio:16/11}
+.sky .sun{position:absolute;width:54px;height:54px;border-radius:50%;background:#f4b54a;box-shadow:0 0 0 14px rgba(244,181,74,.22);left:calc(8% + var(--p,0)*76%);top:calc(46% - var(--arc,0)*34%)}
+.sky svg{position:absolute;left:50%;bottom:6%;width:44%;transform:translateX(-50%)}
+
+.design{display:block}
+.design .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:start;margin-top:36px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+td,th{text-align:left;padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child,th:first-child{color:var(--dim);width:7.5em;font-weight:400}
+details{margin-top:34px}summary{cursor:pointer;color:var(--olive);font-weight:700}
+.day{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:36px}
+.day div{border-top:3px solid var(--ink);padding-top:14px}
+.day b{font-size:22px;font-weight:900;letter-spacing:-0.03em;display:block;margin-bottom:6px}
+.day span{color:#3d3b31;font-size:15.5px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;padding:12px clamp(16px,5vw,72px);background:rgba(233,224,208,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:10}
+.bar button{background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:10px 26px;font-weight:700;min-width:86px}
+.bar span{font-size:14px;color:var(--dim)}
+.bar a{margin-left:auto;color:var(--ink);font-size:15px}.bar a + a{margin-left:22px}
+@media (max-width:820px){.hero,.scene,.design .grid{grid-template-columns:1fr}.scene{min-height:0;padding:72px 20px}.day{grid-template-columns:1fr 1fr}.bar span{display:none}.hero .txt{gap:44px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{--kf:var(--ink)}
+/* 글자와 여백 다듬기 */
+body{font-size:17px;line-height:1.75;letter-spacing:-0.012em}
+h1{line-height:1.1}h2{line-height:1.2}
+.hero p{max-width:27em;line-height:1.7}
+.scene{padding-top:14svh;padding-bottom:14svh}
+.scene .t p{font-size:18px;line-height:1.8;max-width:25em;margin-top:26px}
+.scene .t .src{font-size:14.5px;line-height:1.6;margin-top:30px;letter-spacing:0}
+.num{margin-bottom:16px}
+.row{margin-top:26px;gap:10px 12px}.row button{padding:11px 20px;font-size:16px;line-height:1.3}
+.note{font-size:15px;line-height:1.65;margin-top:16px}
+.design > h2{margin-bottom:8px}.design .grid{margin-top:48px}
+.design table{font-size:16px;line-height:1.65}.design td,.design th{padding:14px 0}
+.design td:first-child{width:6.5em;padding-right:16px}
+.day{margin-top:72px;gap:28px}.day div{padding-top:18px}.day b{font-size:23px;margin-bottom:10px;line-height:1.3}.day span{font-size:16px;line-height:1.7;display:block}
+details{margin-top:72px;border-top:1px solid var(--line);padding-top:26px}
+summary{font-size:19px;font-weight:700;letter-spacing:-0.02em}
+details > p{font-size:17px !important;line-height:1.8;max-width:34em;margin:22px 0 30px !important}
+.trace{table-layout:fixed}
+.trace th{font-size:14px;font-weight:500;color:var(--dim);padding:0 16px 12px 0;letter-spacing:0}
+.trace td{padding:20px 16px 20px 0;font-size:15.5px;line-height:1.6;color:var(--dim)}
+.trace th:first-child,.trace td:first-child{width:46%}
+.trace td:first-child{font-size:clamp(19px,1.9vw,25px);line-height:1.35;font-weight:800;letter-spacing:-0.03em;color:var(--kf)}
+.trace td:first-child small{display:block;font-size:13.5px;font-weight:500;letter-spacing:0;color:var(--dim);margin-bottom:4px}
+.bar{padding-top:13px;padding-bottom:13px}.bar a{white-space:nowrap}.bar input{min-width:60px}.bar span{letter-spacing:0}
+@media (max-width:820px){.bar{gap:12px}.bar a + a{margin-left:14px}.bar a{font-size:14px}.scene{padding-top:76px;padding-bottom:76px}.scene .t p{font-size:17px}.trace th:first-child,.trace td:first-child{width:50%}.trace td{font-size:14.5px;padding:16px 10px 16px 0}.day{gap:22px 18px;margin-top:52px}details{margin-top:52px}}
+h1{letter-spacing:-0.05em}h2{letter-spacing:-0.045em}.state{margin-top:22px}.hero .txt p{margin-top:26px}
+.v .note{min-height:3.3em}
+p,.note,.v small,.day span{text-wrap:pretty}.hero p{max-width:34em;text-wrap:balance}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="txt">
+    <nav><a href="index.html">처음 화면으로</a><span>CONCEPT 2 · REACH</span><a href="pit.html">PIT 보기</a></nav>
+    <div>
+      <h1>끝자리까지 들리는지, 보인다.</h1>
+      <p>둘러앉은 자리 한가운데에 놓으면, 가장 먼 사람에게 소리가 어떻게 들리는지를 윗면의 빛 고리가 보여 준다. 그래서 들어 보러 일어나지 않고 앉은 채로 음량을 맞출 수 있다.</p>
+    </div>
+  </div>
+  <div class="pic" role="img" aria-label="해 질 녘 나무 탁자 위에 놓인 REACH와 둘러앉은 사람들"></div>
+</header>
+
+<section class="scene" id="kf1">
+  <div class="t">
+    <h2>맨 뒷사람에게 들리는 크기를, 빛 고리로 본다.</h2>
+    <p>판을 돌리면 고리가 길어지면서 색이 바뀌는데, 두 줄에 못 미치면 주황, 두 줄 사이면 초록, 넘어가면 빨강이다. 길이도 같이 바뀌기 때문에 색을 구분하기 어려운 사람도 읽을 수 있다.</p>
+    <p class="src">근거 I02 · 요구사항 1 · 2</p>
+  </div>
+  <div class="v">
+    <div class="board" id="b1"></div>
+    <div class="state" id="s1"></div>
+    <div class="row"><input id="vol1" type="range" min="0" max="100" value="30" aria-label="판 돌리기 (음량)"></div>
+    <p class="note">가운데 판을 끌어 돌리거나 막대를 움직인다. 원이 맨 뒷사람에게 닿으면 알맞다.</p>
+  </div>
+</section>
+
+<section class="scene" id="kf2">
+  <div class="t">
+    <h2>켜면, 그 자리에 맞는 음량으로 시작한다.</h2>
+    <p>켤 때 주변 소리와 울림을 듣고 그 자리에 맞는 음량에서 시작하기 때문에, 거기서 조금만 돌리면 된다. 가장 먼 자리는 말소리가 들려오는 방향으로 잡는다.</p>
+    <p class="src">근거 I09 · 요구사항 2, I02 · 아이디어 1</p>
+  </div>
+  <div class="v">
+    <div class="board" id="b2"></div>
+    <div class="state" id="s2"></div>
+    <div class="row" id="places"><button data-far="120" aria-pressed="false">작은 방에서 켜기</button><button data-far="225" aria-pressed="false">마당에서 켜기</button></div>
+    <p class="note" id="placenote">장소를 바꿔 켜 본다.</p>
+  </div>
+</section>
+
+<section class="scene" id="kf3">
+  <div class="t">
+    <div class="num">360°</div>
+    <h2>어디에 앉아도, 똑같이 들린다.</h2>
+    <p>소리가 옆면 한 바퀴로 나기 때문에 어느 자리에 앉아도 똑같이 들린다. 옆면에는 버튼이나 단자가 없고, 음량은 윗면 가운데 판을 돌려서 맞춘다.</p>
+    <p class="src">근거 F02 · 요구사항 1 · 2, I02 · 요구사항 2</p>
+  </div>
+  <div class="v">
+    <div id="shake"><model-viewer id="mv1" src="../assets/REACH.glb?v=4" camera-controls auto-rotate rotation-per-second="24deg" touch-action="pan-y" camera-orbit="30deg 62deg 0.56m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" alt="REACH 3D 모델. 끌어서 돌려 볼 수 있다."></model-viewer></div>
+    <p class="note">끌어서 돌려 볼 수 있다. 재생하면 저역에 맞춰 옆면이 떨린다.</p>
+  </div>
+</section>
+
+<section class="scene" id="kf4">
+  <div class="t">
+    <h2>누가 말하면, 음악이 잠깐 작아진다.</h2>
+    <p>가까이에서 누가 말을 하면 음악이 서서히 작아졌다가, 말이 멈추고 2초가 지나면 원래 크기로 돌아온다. 그동안 음악이 꺼지거나 안내음이 나지는 않는다.</p>
+    <p class="src">근거 I04 · 요구사항 3 · 제약사항 1</p>
+  </div>
+  <div class="v">
+    <div class="board" id="b4"></div>
+    <div class="state" id="s4"></div>
+    <div class="row"><button id="talk" aria-pressed="false">누르고 있는 동안 말하기</button></div>
+    <p class="note" id="talknote">재생한 채로 눌러 본다.</p>
+  </div>
+</section>
+
+<section class="scene" id="kf5">
+  <div class="t">
+    <h2>햇빛 아래 두면, 충전된다.</h2>
+    <p>윗면의 돌리는 판 전체가 빛을 받아 전기를 만들기 때문에, 평소처럼 놓아 두기만 해도 충전된다. 꺼 두면 고리가 채워진 양을 따뜻한 흰색으로 보여 준다.</p>
+    <p class="src">근거 F05 · To 확장 · 요구사항 3</p>
+  </div>
+  <div class="v">
+    <div class="sky" id="sky"><div class="sun"></div>
+      <svg viewBox="0 0 200 200" aria-label="꺼져 있는 REACH의 윗면. 고리가 충전량을 보여 준다."><circle cx="100" cy="100" r="96" fill="#b7b6b0"/><circle cx="100" cy="100" r="80" fill="none" stroke="#d9d6cd" stroke-width="9"/><circle id="chg" cx="100" cy="100" r="80" fill="none" stroke="#fff3d6" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 503" transform="rotate(90 100 100)"/><circle cx="100" cy="100" r="70" fill="#1c1d22"/></svg>
+    </div>
+    <p class="note" id="chgnote">스크롤하면 해가 지나간다.</p>
+  </div>
+</section>
+
+<section class="scene design" id="design">
+  <h2>꺼 두어도, 한가운데 두고 싶은 물건.</h2>
+  <div class="grid">
+    <div>
+      <model-viewer id="mv2" src="../assets/REACH.glb?v=4" camera-controls touch-action="pan-y" camera-orbit="-25deg 55deg 0.56m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" loading="lazy" alt="REACH 컬러웨이"></model-viewer>
+      <div class="row" id="colors"><button data-c="sand" aria-pressed="true">샌드 베이지</button><button data-c="olive" aria-pressed="false">올리브</button></div>
+      <p class="note">손이 닿는 테와 돌리는 판 옆면은 금속으로, 눈에 보이는 옆면은 굵은 직조 패브릭으로 감쌌다.</p>
+      <p class="src">근거 F07 · 요구사항 1</p>
+    </div>
+    <table>
+      <tr><td>크기</td><td>지름 150 × 높이 126mm (가안)</td></tr>
+      <tr><td>무게</td><td>약 900g (가안)</td></tr>
+      <tr><td>옆면</td><td>굵은 직조 패브릭, 이음매 한 줄</td></tr>
+      <tr><td>윗면 테</td><td>결이 보이는 알루미늄, 각인 두 줄</td></tr>
+      <tr><td>가운데 판</td><td>테 위로 8mm 올라온 돌리는 판. 옆면에 세로 홈이 있어 손가락에 걸린다. 표면이 광전지</td></tr>
+      <tr><td>빛</td><td>빛 고리 하나. 음량은 주황 · 초록 · 빨강, 충전은 따뜻한 흰색</td></tr>
+      <tr><td>마이크</td><td>테 아래 구멍 네 개</td></tr>
+      <tr><td>충전</td><td>윗면 광전지, 바닥 쪽 단자</td></tr>
+      <tr><td>휴대</td><td>배터리로 작동. 끈 손잡이로 한 손에 든다. 재생 시간은 미정</td></tr>
+    </table>
+  </div>
+  <div class="day">
+    <div><b>낮</b><span>마당 탁자에 둔다. 꺼져 있는 동안 윗면이 빛을 받아 채워진다.</span></div>
+    <div><b>모일 때</b><span>켜면 그 자리에 알맞은 음량에서 시작한다.</span></div>
+    <div><b>이야기할 때</b><span>누가 말하면 음악이 물러서고, 끝나면 돌아온다.</span></div>
+    <div><b>자리가 커질 때</b><span>판을 돌려 고리가 초록이 되는 데서 멈춘다.</span></div>
+  </div>
+  <details>
+    <summary>컨셉 근거와 추적표</summary>
+    <p style="margin:16px 0 18px;color:#3d3b31">reach는 닿는다는 뜻이다. 소리가 끝자리까지 닿는지를 걸어가서 듣지 않고 앉은 자리에서 본다.</p>
+    <table class="trace">
+      <tr><th>Key Feature</th><th>출처 FTT</th><th>출처 인사이트</th></tr>
+      <tr><td><small>Key Feature 01</small>닿는 거리를 보여 주는 빛 고리</td><td>—</td><td>I02 · 요구사항 1 · 2</td></tr>
+      <tr><td><small>Key Feature 02</small>놓으면 그 자리에 알맞은 첫 음량</td><td>—</td><td>I09 · 요구사항 2, I02 · 아이디어 1</td></tr>
+      <tr><td><small>Key Feature 03</small>둘레로 나는 소리, 윗면에서 돌리는 음량</td><td>F02 · 요구사항 1 · 2</td><td>I02 · 요구사항 2</td></tr>
+      <tr><td><small>Key Feature 04</small>말하면 물러나는 음악</td><td>—</td><td>I04 · 요구사항 3 · 제약사항 1</td></tr>
+      <tr><td><small>Key Feature 05</small>놓아 두면 채워지는 윗면</td><td>F05 · To 확장 · 요구사항 3</td><td>—</td></tr>
+      <tr><td><small>Key Feature 06</small>자리 한가운데 놓이는 물건</td><td>F07 · 요구사항 1</td><td>—</td></tr>
+    </table>
+  </details>
+</section>
+
+<div class="bar" role="region" aria-label="소리">
+  <button data-play aria-pressed="false">재생</button>
+  <span>페이지 안에서 합성한 음악. 음량은 가운데 판으로 맞춘다.</span>
+  <a href="index.html">처음 화면</a><a href="pit.html">PIT 보기</a>
+</div>
+
+<script>
+const press = (wrap, el) => wrap.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === el));
+const COL = { low: '#dc9a4e', ok: '#6fa67d', high: '#d4705f' }, WORD = { low: '작음', ok: '알맞음', high: '큼' };
+const ST = { v: 0.30, far: 225, duck: 1, level: 0 }, boards = [];
+// 고리가 보여 주는 것은 '가장 먼 자리에서 들리는 크기'. 0.5~0.7이 알맞음(각인 두 줄 사이).
+const farLevel = () => Math.min(1, (ST.v * ST.duck) * 0.5 / ((ST.far - 70) / 300));
+const kind = (L) => (L < 0.5 ? 'low' : L <= 0.7 ? 'ok' : 'high');
+const pol = (r, deg) => { const a = (deg + 90) * Math.PI / 180; return [300 + r * Math.cos(a), 300 + r * Math.sin(a)]; };   // 0° = 아래, 시계 방향
+const arc = (r, d0, d1) => { const [x0, y0] = pol(r, d0), [x1, y1] = pol(r, d1); return `M${x0} ${y0}A${r} ${r} 0 ${d1 - d0 > 180 ? 1 : 0} 1 ${x1} ${y1}`; };
+
+function Board(el, stateEl, opts) {
+  const seats = [[120, 40], [120, 150], [120, 265], [ST.far, 205], [170, 320], [150, 95]];
+  el.innerHTML = `<svg viewBox="0 0 600 600" role="img" aria-label="위에서 본 자리. 가운데가 스피커, 둘레의 점이 사람.">
+    <circle class="wave" cx="300" cy="300" r="80" fill="none" stroke-width="2"/><circle class="reach" cx="300" cy="300" r="80" fill-opacity=".16"/>
+    ${seats.map((s, i) => `<g class="seat" data-i="${i}"><circle r="15"/></g>`).join('')}
+    <circle cx="300" cy="300" r="74" fill="#b7b6b0"/><path d="${arc(62, 4, 356)}" fill="none" stroke="#d9d6cd" stroke-width="8" stroke-linecap="round"/>
+    <path class="ring" fill="none" stroke-width="8" stroke-linecap="round"/>
+    <path d="M${pol(67, 176).join(' ')}L${pol(73, 176).join(' ')}M${pol(67, 246).join(' ')}L${pol(73, 246).join(' ')}M${pol(67, 4).join(' ')}L${pol(73, 4).join(' ')}" stroke="#25241d" stroke-width="2"/>
+    <g class="dial"><circle cx="300" cy="300" r="52" fill="#1c1d22"/><path d="M300 300V256" stroke="#55565c" stroke-width="3" stroke-linecap="round"/></g></svg>`;
+  const q = (s) => el.querySelector(s), ring = q('.ring'), reach = q('.reach'), wave = q('.wave'), dial = q('.dial'), sg = el.querySelectorAll('.seat');
+  function draw() {
+    const L = farLevel(), k = kind(L), r = 70 + ST.v * ST.duck * 300;
+    ring.setAttribute('d', arc(62, 4, 4 + Math.max(2, L * 344))); ring.setAttribute('stroke', COL[k]);
+    reach.setAttribute('r', r); reach.setAttribute('fill', COL[k]); wave.setAttribute('r', r + 6 + ST.level * 22); wave.setAttribute('stroke', COL[k]);
+    dial.setAttribute('transform', `rotate(${-150 + ST.v * 300} 300 300)`);
+    seats[3][0] = ST.far;
+    sg.forEach((g, i) => { const [x, y] = pol(seats[i][0], seats[i][1]); g.setAttribute('transform', `translate(${x} ${y})`); const far = i === 3; g.firstChild.setAttribute('fill', far ? '#25241d' : (seats[i][0] <= r ? '#565c40' : '#b9b19f')); g.firstChild.setAttribute('r', far ? 19 : 14); });
+    if (stateEl) { stateEl.textContent = WORD[k]; stateEl.style.color = COL[k]; }
+  }
+  if (opts && opts.drag) {                // 가운데 판을 끌어 돌린다
+    let last = null; const ang = (e) => { const b = el.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 180 / Math.PI; };
+    el.addEventListener('pointerdown', (e) => { last = ang(e); el.setPointerCapture(e.pointerId); Sound.start(); });
+    el.addEventListener('pointermove', (e) => { if (last === null) return; let a = ang(e), d = a - last; if (d > 180) d -= 360; if (d < -180) d += 360; last = a; setV(ST.v + d / 300); });
+    el.addEventListener('pointerup', () => { last = null; }); el.addEventListener('pointercancel', () => { last = null; });
+  }
+  boards.push(draw); draw();
+}
+const vol1 = document.getElementById('vol1');
+function setV(v) { ST.v = Math.max(0.02, Math.min(1, v)); Sound.setVolume(ST.v); vol1.value = Math.round(ST.v * 100); boards.forEach((f) => f()); }
+Board(document.getElementById('b1'), document.getElementById('s1'), { drag: true });
+Board(document.getElementById('b2'), document.getElementById('s2'));
+Board(document.getElementById('b4'), document.getElementById('s4'));
+vol1.addEventListener('input', () => { setV(vol1.value / 100); });
+vol1.addEventListener('pointerdown', Sound.start);
+Sound.setVolume(ST.v);
+Sound.onFrame((s) => { ST.level = s.level; boards.forEach((f) => f()); document.getElementById('shake').style.transform = `scale(${1 + s.bass * 0.012})`; });
+
+// 02 장소를 바꿔 켜기
+const places = document.getElementById('places');
+places.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ST.far = +b.dataset.far; Sound.start(); setV(((ST.far - 70) / 300) * 1.2); press(places, b); document.getElementById('placenote').textContent = (ST.far < 200 ? '가까이 앉은 작은 방. 작은 소리로 시작했다.' : '멀리 앉은 마당. 더 큰 소리로 시작했다.') + ' 고리는 처음부터 초록이다.'; });
+
+// 04 말하면 물러선다
+const talk = document.getElementById('talk'), tn = document.getElementById('talknote'); let back;
+const down = () => { clearTimeout(back); ST.duck = 0.4; Sound.duck(0.25); talk.setAttribute('aria-pressed', true); tn.textContent = '말하는 중. 음악이 작아지고 고리가 짧아졌다.'; boards.forEach((f) => f()); };
+const up = () => { if (talk.getAttribute('aria-pressed') !== 'true') return; talk.setAttribute('aria-pressed', false); tn.textContent = '말이 끝났다. 2초 뒤에 돌아온다.'; back = setTimeout(() => { ST.duck = 1; Sound.duck(1); tn.textContent = '음악이 돌아왔다.'; boards.forEach((f) => f()); }, 2000); };
+talk.addEventListener('pointerdown', down); talk.addEventListener('pointerup', up); talk.addEventListener('pointerleave', up);
+talk.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); down(); } }); talk.addEventListener('keyup', up);
+
+// 05 스크롤하면 해가 지나가고 고리가 찬다
+const sky = document.getElementById('sky');
+const onScroll = () => { const r = sky.getBoundingClientRect(), vh = innerHeight; const p = Math.max(0, Math.min(1, (vh * 0.95 - r.top) / (vh * 0.8))); sky.style.setProperty('--p', p); sky.style.setProperty('--arc', Math.sin(p * Math.PI)); document.getElementById('chg').setAttribute('stroke-dasharray', `${p * 503} 503`); document.getElementById('chgnote').textContent = `채워진 양 ${Math.round(p * 100)}%`; };
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// 3D: 빛 고리는 '알맞음' 하나만 보이게, 컬러웨이
+const CW = { sand: { Mat_Fabric: [0.62, 0.52, 0.40], Mat_Aluminum: [0.60, 0.60, 0.59], Mat_Grip: [0.50, 0.50, 0.49], Mat_Strap: [0.55, 0.45, 0.33], Mat_Rubber: [0.30, 0.27, 0.23] }, olive: { Mat_Fabric: [0.16, 0.19, 0.10], Mat_Aluminum: [0.20, 0.20, 0.20], Mat_Grip: [0.16, 0.16, 0.16], Mat_Strap: [0.13, 0.16, 0.08], Mat_Rubber: [0.06, 0.07, 0.05] } };
+function prep(mv) { mv.model.materials.forEach((m) => { if (m.name === 'Mat_Ring_Low' || m.name === 'Mat_Ring_High') { m.setAlphaMode('BLEND'); m.pbrMetallicRoughness.setBaseColorFactor([0, 0, 0, 0]); m.setEmissiveFactor([0, 0, 0]); } }); }
+function paint(mv, name) { if (!mv.model) return; mv.model.materials.forEach((m) => { const c = CW[name][m.name]; if (c) m.pbrMetallicRoughness.setBaseColorFactor([c[0], c[1], c[2], 1]); }); }
+document.querySelectorAll('model-viewer').forEach((mv) => mv.addEventListener('load', () => prep(mv)));
+const mv2 = document.getElementById('mv2'), colors = document.getElementById('colors');
+colors.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; paint(mv2, b.dataset.c); press(colors, b); });
+</script>
+</body>
+</html>

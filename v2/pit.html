@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[실험] PIT, 꽂아 보는 스피커</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
+<script src="../assets/sound.js?v=2"></script>
+<style>
+:root{--pit:#17100c;--wall:#231710;--amber:#f3b56f;--ivory:#efe5d6;--dim:#a39382;--line:#3a2a20;--wine:#6d2433}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--pit);color:var(--ivory);font-family:"IBM Plex Sans KR",system-ui,sans-serif;font-size:17px;line-height:1.7;word-break:keep-all;padding-bottom:76px}
+h1,h2{font-family:"Noto Serif KR",serif;font-weight:700;letter-spacing:-0.035em;line-height:1.22;text-wrap:balance}
+h1{font-size:clamp(44px,8.2vw,124px)}
+h2{font-size:clamp(30px,3.5vw,52px)}
+p{max-width:30em}
+img,canvas{display:block;width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+.hero{min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding:28px clamp(20px,5vw,72px) 0}
+.hero nav{display:flex;justify-content:space-between;font-size:15px;color:var(--dim)}
+.hero nav a{color:inherit}
+.hero .lead{align-self:end;position:relative;z-index:2;margin:6svh 0 28px}
+.hero .lead p{font-size:clamp(17px,1.5vw,21px);color:var(--dim);margin:18px 0 0}
+.stagewrap{margin:0 calc(-1*clamp(20px,5vw,72px));overflow:hidden;max-height:74svh}
+.stagewrap canvas{margin-top:-9%}
+
+.scene{min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:center;padding:12svh clamp(20px,5vw,72px);border-top:1px solid var(--line)}
+.scene .t p{margin-top:22px;color:#d9cdbc}
+.scene .src{margin-top:26px;font-size:14px;color:var(--dim)}
+.num{font-family:"Noto Serif KR",serif;font-weight:800;font-size:clamp(64px,9vw,150px);line-height:1;color:var(--amber);margin-bottom:8px}
+.v{position:relative}
+.v .frame{border-radius:6px;overflow:hidden;background:#0d0907}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.row button{background:transparent;border:1px solid #6a5444;border-radius:999px;padding:10px 18px;font-size:15.5px}
+.row button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#1b120c;font-weight:600}
+.note{margin-top:14px;font-size:14.5px;color:var(--dim);min-height:1.7em}
+model-viewer{width:100%;height:min(62svh,560px);background:radial-gradient(60% 55% at 50% 60%,#33241a,#17100c 75%);border-radius:6px;--poster-color:transparent}
+
+.batt{height:120px;border:2px solid #6a5444;border-radius:16px;padding:8px;position:relative;max-width:520px}
+.batt::after{content:"";position:absolute;right:-12px;top:38px;width:8px;height:40px;background:#6a5444;border-radius:0 4px 4px 0}
+.batt i{display:block;height:100%;width:var(--p,8%);background:linear-gradient(90deg,#c98843,var(--amber));border-radius:9px}
+.film{margin-top:18px;height:6px;background:#3a2a20;border-radius:3px;max-width:520px}
+.film i{display:block;height:100%;width:var(--p,8%);background:var(--ivory);border-radius:3px}
+.cap{display:flex;justify-content:space-between;max-width:520px;font-size:14.5px;color:var(--dim);margin-top:8px}
+
+.sync{display:grid;gap:18px}
+.lane{position:relative;height:74px;border-radius:6px;background:#22160f;overflow:hidden}
+.lane b{position:absolute;left:14px;top:10px;font-size:14px;font-weight:500;color:var(--dim)}
+.lane i{position:absolute;top:36px;left:0;width:100%;height:26px;background:repeating-linear-gradient(90deg,var(--c) 0 10px,transparent 10px 140px);animation:run 1.4s linear infinite}
+.lane.late i{animation-delay:.22s;background-position-x:-22px}
+.sync.after .lane.late i{animation-delay:0s;background-position-x:0}
+.sync .mark{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#6a5444}
+@keyframes run{to{transform:translateX(140px)}}
+
+.glow{position:relative}
+.glow::after{content:"";position:absolute;inset:0;background:var(--g,#ff9a3c);-webkit-mask:url(../assets/pit_glow_mask.png) center/100% 100% no-repeat;mask:url(../assets/pit_glow_mask.png) center/100% 100% no-repeat;mix-blend-mode:color;opacity:var(--go,0);transition:opacity .5s;pointer-events:none}
+
+.design{display:block}
+.design .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:start;margin-top:36px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+td,th{text-align:left;padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child,th:first-child{color:var(--dim);width:7.5em;font-weight:400}
+details{margin-top:34px}summary{cursor:pointer;color:var(--amber)}
+.day{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:36px}
+.day div{border-top:2px solid var(--amber);padding-top:14px}
+.day b{font-family:"Noto Serif KR",serif;font-size:22px;display:block;margin-bottom:6px}
+.day span{color:#d9cdbc;font-size:15.5px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;padding:12px clamp(16px,5vw,72px);background:rgba(23,16,12,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:10}
+.bar button{background:var(--amber);color:#1b120c;border:0;border-radius:999px;padding:10px 26px;font-weight:600;min-width:86px}
+.bar input{flex:1;max-width:240px;accent-color:var(--amber)}
+.bar span{font-size:14px;color:var(--dim)}
+.bar a{margin-left:auto;color:var(--ivory);font-size:15px}.bar a + a{margin-left:22px}
+@media (max-width:820px){.scene,.design .grid{grid-template-columns:1fr}.scene{min-height:0;padding:72px 20px}.day{grid-template-columns:1fr 1fr}.bar span{display:none}.stagewrap canvas{margin-top:0}}
+@media (prefers-reduced-motion:reduce){.lane i{animation:none}html{scroll-behavior:auto}}
+:root{--kf:var(--ivory)}
+/* 글자와 여백 다듬기 */
+body{font-size:17px;line-height:1.75;letter-spacing:-0.012em}
+h1{line-height:1.1}h2{line-height:1.2}
+.hero p{max-width:27em;line-height:1.7}
+.scene{padding-top:14svh;padding-bottom:14svh}
+.scene .t p{font-size:18px;line-height:1.8;max-width:25em;margin-top:26px}
+.scene .t .src{font-size:14.5px;line-height:1.6;margin-top:30px;letter-spacing:0}
+.num{margin-bottom:16px}
+.row{margin-top:26px;gap:10px 12px}.row button{padding:11px 20px;font-size:16px;line-height:1.3}
+.note{font-size:15px;line-height:1.65;margin-top:16px}
+.design > h2{margin-bottom:8px}.design .grid{margin-top:48px}
+.design table{font-size:16px;line-height:1.65}.design td,.design th{padding:14px 0}
+.design td:first-child{width:6.5em;padding-right:16px}
+.day{margin-top:72px;gap:28px}.day div{padding-top:18px}.day b{font-size:23px;margin-bottom:10px;line-height:1.3}.day span{font-size:16px;line-height:1.7;display:block}
+details{margin-top:72px;border-top:1px solid var(--line);padding-top:26px}
+summary{font-size:19px;font-weight:700;letter-spacing:-0.02em}
+details > p{font-size:17px !important;line-height:1.8;max-width:34em;margin:22px 0 30px !important}
+.trace{table-layout:fixed}
+.trace th{font-size:14px;font-weight:500;color:var(--dim);padding:0 16px 12px 0;letter-spacing:0}
+.trace td{padding:20px 16px 20px 0;font-size:15.5px;line-height:1.6;color:var(--dim)}
+.trace th:first-child,.trace td:first-child{width:46%}
+.trace td:first-child{font-size:clamp(19px,1.9vw,25px);line-height:1.35;font-weight:800;letter-spacing:-0.03em;color:var(--kf)}
+.trace td:first-child small{display:block;font-size:13.5px;font-weight:500;letter-spacing:0;color:var(--dim);margin-bottom:4px}
+.bar{padding-top:13px;padding-bottom:13px}.bar a{white-space:nowrap}.bar input{min-width:60px}.bar span{letter-spacing:0}
+@media (max-width:820px){.bar{gap:12px}.bar a + a{margin-left:14px}.bar a{font-size:14px}.scene{padding-top:76px;padding-bottom:76px}.scene .t p{font-size:17px}.trace th:first-child,.trace td:first-child{width:50%}.trace td{font-size:14.5px;padding:16px 10px 16px 0}.day{gap:22px 18px;margin-top:52px}details{margin-top:52px}}
+h1{font-weight:900;letter-spacing:-0.04em}h2{letter-spacing:-0.035em;line-height:1.28}.num{letter-spacing:-0.03em;font-weight:900}.hero .lead p{margin-top:22px}
+.glow2{position:relative}.glow2::after{content:"";position:absolute;inset:0;background:var(--g,#ffb26b);-webkit-mask:url(../assets/pit_dock_glow.png?v=2) center/100% 100% no-repeat;mask:url(../assets/pit_dock_glow.png?v=2) center/100% 100% no-repeat;mix-blend-mode:screen;opacity:var(--go,0);transition:opacity .5s;pointer-events:none}
+.v .note{min-height:3.3em}
+.grps{display:grid;gap:14px;margin-top:26px}
+.grp{display:grid;grid-template-columns:11.5em 1fr;gap:14px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.grp span{font-size:14.5px;color:var(--dim);line-height:1.4}
+.grp div{display:flex;flex-wrap:wrap;gap:10px}
+.grp button{background:transparent;border:1px solid #6a5444;border-radius:999px;padding:11px 20px;font-size:16px;line-height:1.3}
+.grp button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#1b120c;font-weight:600}
+.grp button.ghost{border-style:dashed;color:var(--dim)}
+@media (max-width:820px){.grp{grid-template-columns:1fr;gap:8px}}
+p,.note,.v small,.day span{text-wrap:pretty}.hero p{max-width:34em;text-wrap:balance}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <nav><a href="index.html">처음 화면으로</a><span>CONCEPT 1 · PIT</span><a href="reach.html">REACH 보기</a></nav>
+  <div class="lead">
+    <h1>꽂으면, 극장.</h1>
+    <p>휴대폰을 윗면 홈에 세워 꽂으면 받침과 충전, 연결이 한 번에 되고 소리는 화면 바로 아래에서 나서, 따로 준비하지 않아도 책상이 작은 극장이 된다.</p>
+  </div>
+  <div class="stagewrap"><canvas id="hero" width="1600" height="1195" aria-label="휴대폰을 꽂은 PIT. 재생을 누르면 화면 속 파형과 앞면 패브릭이 소리에 맞춰 움직인다."></canvas></div>
+</header>
+
+<section class="scene" id="kf1">
+  <div class="t">
+    <div class="num">15°</div>
+    <h2>비어 있던 윗면에, 휴대폰이 선다.</h2>
+    <p>스피커는 대부분 한 자리에 놓여 있고, 그동안 윗면은 비어 있다. 그 윗면 뒤쪽에 홈을 내서 휴대폰을 세워 꽂는 자리로 쓴다. 꽂으면 뒤로 15° 기울어져서 앉은 자리에서 화면이 바로 보인다.</p>
+    <p class="src">근거 F06 · To 확장, I10 · 아이디어 1</p>
+  </div>
+  <div class="v">
+    <model-viewer id="mv1" src="../assets/PIT.glb?v=13" camera-controls touch-action="pan-y" camera-orbit="-35deg 68deg 0.62m" field-of-view="26deg" shadow-intensity="0.9" exposure="0.9" environment-image="neutral" interaction-prompt="none" alt="PIT 3D 모델. 끌어서 돌려 볼 수 있다."></model-viewer>
+    <div class="row"><button data-orbit="-35deg 68deg 0.62m" aria-pressed="true">앞</button><button data-orbit="90deg 80deg 0.5m" aria-pressed="false">옆, 홈이 열린 곳</button><button data-orbit="145deg 62deg 0.62m" aria-pressed="false">뒤, 손잡이 홈</button></div>
+    <p class="note">끌어서 돌려 볼 수 있다.</p>
+  </div>
+</section>
+
+<section class="scene" id="kf2">
+  <div class="t">
+    <h2>꽂은 휴대폰의 소리가, 바로 난다.</h2>
+    <p>휴대폰을 꽂으면 그 휴대폰의 소리가 바로 나고, 다른 휴대폰을 꽂으면 소리도 그쪽으로 넘어간다. 블루투스 목록에서 전에 연결한 기기를 찾아 끊는 일이 없어진다.</p>
+    <p class="src">근거 I08 · 아이디어 1, I10 · 아이디어 3</p>
+  </div>
+  <div class="v">
+    <div class="frame glow2" id="dglow"><img id="dockimg" src="../assets/pit_stage.jpg" alt="휴대폰을 꽂은 PIT" loading="lazy" style="transition:opacity .28s"></div>
+    <div class="row" id="docks"><button data-root="0" data-tempo="92" data-src="../assets/pit_stage.jpg" aria-pressed="false">내 휴대폰 꽂기</button><button data-root="5" data-tempo="126" data-src="../assets/pit_stage_friend.jpg?v=2" aria-pressed="false">친구 휴대폰 꽂기</button></div>
+    <p class="note" id="docknote">꽂으면 그 휴대폰의 음악이 난다.</p>
+  </div>
+</section>
+
+<section class="scene" id="kf3">
+  <div class="t">
+    <h2>꽂아 둔 동안, 휴대폰이 충전된다.</h2>
+    <p>등받이 안에 무선 충전 코일이 있어서 휴대폰이 닿아 있는 동안 충전되고, 영화가 끝날 즈음에는 배터리도 차 있다.</p>
+    <p class="src">근거 F06 · To 확장, I10 · 아이디어 2</p>
+  </div>
+  <div class="v">
+    <div class="batt" id="batt"><i></i></div>
+    <div class="cap"><span>휴대폰 배터리</span><span id="battn">8%</span></div>
+    <div class="film"><i></i></div>
+    <div class="cap"><span>영화</span><span id="filmn">0분</span></div>
+  </div>
+</section>
+
+<section class="scene" id="kf4">
+  <div class="t">
+    <h2>전화와 알림은, 소리 대신 빛으로 온다.</h2>
+    <p>다른 일에서 나는 소리는 스피커로 나오지 않고 앞면 테두리 빛으로만 알려 주기 때문에 영화 소리가 끊기지 않는다. 알림음이나 촬영음 같은 멀티태스킹 피드백은 모두 같은 빛으로 짧게 스친다. 전화처럼 개인 정보가 담긴 피드백은 화면에 이름을 띄우지 않고, 아는 번호인지 모르는 번호인지만 빛의 모양으로 구분해서 본인만 알아본다.</p>
+    <p class="src">근거 I03 · 요구사항 3 · 제약사항 1</p>
+  </div>
+  <div class="v">
+    <div class="frame"><canvas id="sim" width="1600" height="1195" aria-label="테두리 빛 시뮬레이션"></canvas></div>
+    <div class="grps" id="lights">
+      <div class="grp"><span>멀티태스킹에 대한 피드백</span><div><button data-mode="alert" aria-pressed="false">알림음 · 촬영음</button></div></div>
+      <div class="grp"><span>개인 정보가 담긴 피드백</span><div><button data-mode="saved" aria-pressed="false">저장된 번호의 전화</button><button data-mode="unknown" aria-pressed="false">모르는 번호의 전화</button><button class="ghost" data-mode="none" aria-pressed="false">받기 · 끊기</button></div></div>
+    </div>
+    <p class="note" id="lightnote">재생을 누른 채로 눌러 보면, 음악이 끊기지 않는 것을 들을 수 있다.</p>
+  </div>
+</section>
+
+<section class="scene" id="kf5">
+  <div class="t">
+    <h2>영상 속 입 모양과 소리가, 딱 맞는다.</h2>
+    <p>휴대폰을 꽂는 순간 스피커가 소리가 얼마나 늦는지 재서 맞추기 때문에, 설정을 건드리지 않아도 배우의 입 모양과 대사가 맞는다.</p>
+    <p class="src">근거 I05 · 요구사항 1 · 제약사항 1</p>
+  </div>
+  <div class="v">
+    <div class="sync" id="sync">
+      <div class="lane" style="--c:#efe5d6"><b>화면 · 입 모양</b><i></i><span class="mark"></span></div>
+      <div class="lane late" style="--c:#f3b56f"><b>스피커 · 대사</b><i></i><span class="mark"></span></div>
+    </div>
+    <div class="row" id="syncb"><button data-s="before" aria-pressed="true">맞추기 전</button><button data-s="after" aria-pressed="false">꽂은 뒤</button></div>
+    <p class="note" id="syncnote">소리가 0.2초 늦게 지나간다.</p>
+  </div>
+</section>
+
+<section class="scene" id="kf6">
+  <div class="t">
+    <div class="num">60mm</div>
+    <h2>화면 뒤로 빛이 번져서, 영상에 더 빠져든다.</h2>
+    <p>뒤 모서리의 빛이 화면 뒤 벽에 은은하게 번져서, 보이는 것과 들리는 것이 한 분위기로 이어지고 영상에 더 빠져든다. 본체는 화면보다 낮고 어두워서 눈을 빼앗지 않는다. 음악을 들을 때는 곡의 빠르기에 맞춰 빛의 색이 천천히 바뀐다.</p>
+    <p class="src">근거 F03 · 제약사항 2, I05 · 요구사항 1</p>
+  </div>
+  <div class="v">
+    <div class="frame glow" id="glow"><img src="../assets/pit_tablet.jpg" alt="패드를 꽂고 영상을 보는 PIT. 뒤 모서리 빛이 벽에 번진다." loading="lazy"></div>
+    <div class="row" id="moods"><button data-m="" data-tempo="92" aria-pressed="true">영상 볼 때</button><button data-m="slow" data-tempo="72" aria-pressed="false">느린 곡</button><button data-m="fast" data-tempo="132" aria-pressed="false">빠른 곡</button></div>
+    <p class="note" id="moodnote">영상을 볼 때는 빛이 움직이지 않는다.</p>
+  </div>
+</section>
+
+<section class="scene design" id="design">
+  <h2>낮고 긴 상자, 두 가지 색.</h2>
+  <div class="grid">
+    <div>
+      <model-viewer id="mv2" src="../assets/PIT.glb?v=13" camera-controls auto-rotate rotation-per-second="18deg" touch-action="pan-y" camera-orbit="-30deg 70deg 0.66m" field-of-view="26deg" shadow-intensity="0.9" exposure="0.9" environment-image="neutral" interaction-prompt="none" loading="lazy" alt="PIT 컬러웨이"></model-viewer>
+      <div class="row" id="colors"><button data-c="charcoal" aria-pressed="true">차콜</button><button data-c="sand" aria-pressed="false">샌드</button></div>
+    </div>
+    <table>
+      <tr><td>크기</td><td>폭 300 × 깊이 95 × 높이 60mm (가안)</td></tr>
+      <tr><td>무게</td><td>약 900g (가안)</td></tr>
+      <tr><td>몸통</td><td>무광 수지</td></tr>
+      <tr><td>앞면</td><td>촘촘한 직조 패브릭</td></tr>
+      <tr><td>홈 · 바닥</td><td>검정 실리콘</td></tr>
+      <tr><td>빛</td><td>앞면 테두리 한 줄, 뒤 모서리 한 줄</td></tr>
+      <tr><td>연결</td><td>꽂으면 연결. 페어링 버튼 없음</td></tr>
+      <tr><td>충전</td><td>등받이 무선 충전, 뒷면 USB-C</td></tr>
+      <tr><td>휴대</td><td>배터리로 작동. 뒷면 손잡이 홈에 손가락을 걸어 한 손으로 든다. 재생 시간은 미정</td></tr>
+    </table>
+  </div>
+  <div class="day">
+    <div><b>아침</b><span>책상에 둔 채로 휴대폰을 꽂는다. 음악이 이어지고 충전이 시작된다.</span></div>
+    <div><b>낮</b><span>알림이 오면 테두리가 1.5초 켜진다. 음악은 그대로다.</span></div>
+    <div><b>저녁</b><span>패드를 꽂고 영화를 본다. 뒤쪽 벽에 빛이 번진다.</span></div>
+    <div><b>이동</b><span>손잡이 홈에 손가락을 걸어 거실로 들고 간다.</span></div>
+  </div>
+  <details>
+    <summary>컨셉 근거와 추적표</summary>
+    <p style="margin:16px 0 18px;color:#d9cdbc">스피커는 대부분 한 자리에 머물고, 그동안 윗면은 비어 있다. 빈 윗면을 스피커와 늘 함께 쓰는 기기의 자리로 내준다.</p>
+    <table class="trace">
+      <tr><th>Key Feature</th><th>출처 FTT</th><th>출처 인사이트</th></tr>
+      <tr><td><small>Key Feature 01</small>세워 꽂는 홈</td><td>F06 · To 확장</td><td>I10 · 아이디어 1</td></tr>
+      <tr><td><small>Key Feature 02</small>꽂으면 그 기기와 이어짐</td><td>—</td><td>I08 · 아이디어 1, I10 · 아이디어 3</td></tr>
+      <tr><td><small>Key Feature 03</small>꽂아 둔 동안 충전</td><td>F06 · To 확장</td><td>I10 · 아이디어 2</td></tr>
+      <tr><td><small>Key Feature 04</small>끊기지 않는 소리, 알림은 테두리 빛</td><td>—</td><td>I03 · 요구사항 3 · 제약사항 1</td></tr>
+      <tr><td><small>Key Feature 05</small>입 모양과 맞는 소리</td><td>—</td><td>I05 · 요구사항 1 · 제약사항 1</td></tr>
+      <tr><td><small>Key Feature 06</small>몰입을 더하는 뒤 모서리 빛</td><td>F03 · 제약사항 2</td><td>I05 · 요구사항 1</td></tr>
+    </table>
+  </details>
+</section>
+
+<div class="bar" role="region" aria-label="소리">
+  <button data-play aria-pressed="false">재생</button>
+  <input data-vol type="range" min="0" max="100" value="60" aria-label="음량">
+  <span>페이지 안에서 합성한 음악</span>
+  <a href="index.html">처음 화면</a><a href="reach.html">REACH 보기</a>
+</div>
+
+<script>
+const press = (wrap, el) => wrap.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === el));
+const img = (s) => { const i = new Image(); i.src = s; return i; };
+new Image().src = '../assets/pit_stage_friend.jpg?v=2';
+const IM = { stage: img('../assets/pit_stage.jpg'), call: img('../assets/pit_call.jpg?v=2'), alert: img('../assets/pit_alert.jpg') };
+
+// 앞면 테두리 길 (사진 좌표)
+const X0 = 168.7, X1 = 1423.3, Y0 = 606.7, Y1 = 858.7, R = 25.3, PTS = [];
+(function () {
+  const seg = [], arc = (cx, cy, a0, a1) => { for (let i = 0; i <= 12; i++) { const a = (a0 + (a1 - a0) * i / 12) * Math.PI / 180; seg.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); } };
+  seg.push([X0 + R, Y0], [X1 - R, Y0]); arc(X1 - R, Y0 + R, -90, 0); seg.push([X1, Y1 - R]); arc(X1 - R, Y1 - R, 0, 90); seg.push([X0 + R, Y1]); arc(X0 + R, Y1 - R, 90, 180); seg.push([X0, Y0 + R]); arc(X0 + R, Y0 + R, 180, 270);
+  let L = 0; const d = [0]; for (let i = 1; i < seg.length; i++) { L += Math.hypot(seg[i][0] - seg[i - 1][0], seg[i][1] - seg[i - 1][1]); d.push(L); }
+  for (let k = 0; k < 480; k++) { const s = L * k / 480; let i = 1; while (d[i] < s) i++; const f = (s - d[i - 1]) / (d[i] - d[i - 1] || 1); PTS.push([seg[i - 1][0] + (seg[i][0] - seg[i - 1][0]) * f, seg[i - 1][1] + (seg[i][1] - seg[i - 1][1]) * f]); }
+})();
+
+function Stage(cv) {
+  const c = cv.getContext('2d'), st = { mode: 'none', t0: 0, level: 0, bass: 0 };
+  const stroke = (a, b, alpha) => {            // PTS[a..b] 구간을 빛으로
+    if (alpha <= 0.01) return; c.beginPath();
+    for (let i = a; i <= b; i++) { const p = PTS[((i % 480) + 480) % 480]; i === a ? c.moveTo(p[0], p[1]) : c.lineTo(p[0], p[1]); }
+    c.globalAlpha = alpha; c.shadowColor = '#ff9a3c'; c.shadowBlur = 34; c.lineWidth = 6; c.strokeStyle = '#ffd9a6'; c.stroke();
+    c.shadowBlur = 0; c.lineWidth = 2.6; c.strokeStyle = '#fff6e6'; c.stroke();
+  };
+  function draw(now) {
+    const t = (now - st.t0) / 1000, m = st.mode;
+    const im = (m === 'saved' || m === 'unknown') ? IM.call : (m === 'alert' ? IM.alert : IM.stage);
+    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.shadowBlur = 0;
+    if (im.complete && im.naturalWidth) c.drawImage(im, 0, 0, 1600, 1195); else { c.fillStyle = '#17100c'; c.fillRect(0, 0, 1600, 1195); }
+    if (st.level > 0.01) {    // 음량 → 화면 속 파형
+      c.fillStyle = 'rgba(255,246,230,.9)';
+      for (let i = 0; i < 34; i++) { const h = 6 + st.level * 70 * (0.35 + 0.65 * Math.abs(Math.sin(i * 1.7 + now / 180))); c.fillRect(614 + i * 11.2, 508 - h, 6, h); }
+    }
+    c.globalCompositeOperation = 'lighter';
+    if (st.bass > 0.02) {                        // 저역 → 앞면 패브릭
+      const g = c.createRadialGradient(796, 733, 20, 796, 733, 560 + st.bass * 160); g.addColorStop(0, `rgba(255,214,170,${0.20 * st.bass})`); g.addColorStop(1, 'rgba(255,214,170,0)');
+      c.globalAlpha = 1; c.fillStyle = g; c.fillRect(X0 + 8, Y0 + 8, X1 - X0 - 16, Y1 - Y0 - 16);
+    }
+    if (m === 'saved') { const head = Math.floor(((t * 0.32) % 1) * 480); for (let k = 0; k < 24; k++) stroke(head - (k + 1) * 4, head - k * 4, Math.pow(1 - k / 24, 1.4)); }
+    else if (m === 'unknown') { const a = 0.3 + 0.7 * (0.5 - 0.5 * Math.cos(t * 2.8)); stroke(196, 232, a); stroke(436, 472, a); }
+    else if (m === 'alert') { const a = t < 0.2 ? t / 0.2 : t < 1.2 ? 1 : Math.max(0, 1 - (t - 1.2) / 0.3); stroke(0, 480, a); if (t > 1.5) { st.mode = 'none'; st.onEnd && st.onEnd(); } }
+    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+  Sound.onFrame((s) => { st.level = s.level; st.bass = s.bass; });
+  st.set = (m) => { st.mode = m; st.t0 = performance.now(); };
+  return st;
+}
+const hero = Stage(document.getElementById('hero')), sim = Stage(document.getElementById('sim'));
+document.getElementById('hero').addEventListener('click', Sound.toggle);
+
+// 04 테두리 빛
+const LN = { saved: '아는 사람의 전화. 빛이 테두리를 계속 돌고, 화면에는 이름이 뜨지 않는다.', unknown: '모르는 번호의 전화. 양옆만 천천히 밝아졌다 어두워진다.', alert: '누가 보냈는지 알 필요가 없는 소리. 테두리 전체가 1.5초 켜졌다 꺼진다.', none: '빛이 꺼졌고, 그동안 영화는 멈추지 않았다.' };
+const lights = document.getElementById('lights'), ln = document.getElementById('lightnote');
+lights.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; sim.set(b.dataset.mode); press(lights, b); ln.textContent = LN[b.dataset.mode]; });
+sim.onEnd = () => { press(lights, null); };
+
+// 01 3D 보는 방향
+document.querySelectorAll('[data-orbit]').forEach((b) => b.addEventListener('click', () => { document.getElementById('mv1').cameraOrbit = b.dataset.orbit; press(b.parentNode, b); }));
+
+// 02 꽂으면 그 기기의 소리
+const docks = document.getElementById('docks');
+docks.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const di = document.getElementById('dockimg'); di.style.opacity = 0; setTimeout(() => { di.src = b.dataset.src; di.style.opacity = 1; }, 280); dock = +b.dataset.root ? 'fast' : 'slow'; Sound.setTempo(+b.dataset.tempo); Sound.setSong(+b.dataset.root ? 1 : 0); Sound.start(); press(docks, b); document.getElementById('docknote').textContent = +b.dataset.root ? '친구 휴대폰의 밝고 빠른 곡. 뒤쪽 빛은 옅은 흰빛.' : '내 휴대폰의 차분하고 느린 곡. 뒤쪽 빛은 따뜻한 색.'; });
+
+// 03 스크롤하면 배터리가 찬다
+const batt = document.getElementById('batt').parentNode;
+const onScroll = () => { const r = batt.getBoundingClientRect(), vh = innerHeight; const p = Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.7))); batt.style.setProperty('--p', (8 + p * 92) + '%'); document.getElementById('battn').textContent = Math.round(8 + p * 92) + '%'; document.getElementById('filmn').textContent = Math.round(p * 118) + '분'; };
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// 05 입과 소리
+const syncb = document.getElementById('syncb');
+syncb.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const after = b.dataset.s === 'after'; document.getElementById('sync').classList.toggle('after', after); press(syncb, b); document.getElementById('syncnote').textContent = after ? '화면과 소리가 같은 순간에 지나간다.' : '소리가 0.2초 늦게 지나간다.'; });
+
+// 06 뒤 모서리 빛
+const moods = document.getElementById('moods'), glow = document.getElementById('glow');
+const MOOD = { slow: [[255, 178, 107], [255, 128, 122]], fast: [[255, 250, 244], [214, 232, 246]] }; let mood = '';
+moods.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; mood = b.dataset.m; Sound.setTempo(+b.dataset.tempo); press(moods, b);
+  if (mood) Sound.start(); else glow.style.setProperty('--go', 0);
+  document.getElementById('moodnote').textContent = mood === 'slow' ? '느린 곡. 따뜻한 색이 박자에 맞춰 천천히 숨 쉬듯 바뀐다.' : mood === 'fast' ? '빠른 곡. 흰빛에 옅은 아이스 블루가 박자에 맞춰 은은하게 오간다.' : '영상을 볼 때는 빛이 움직이지 않는다.'; });
+Sound.onFrame((s) => { if (!mood) return; const ph = performance.now() / 1000 * (Sound.tempo / 60) * Math.PI, k = 0.5 - 0.5 * Math.cos(ph / 4), [a, b] = MOOD[mood];
+  glow.style.setProperty('--g', `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',')})`);
+  glow.style.setProperty('--go', Sound.on ? ((mood === 'fast' ? 0.42 : 0.56) + 0.16 * (0.5 - 0.5 * Math.cos(ph)) + 0.08 * s.bass).toFixed(3) : 0.5); });
+const dglow = document.getElementById('dglow'); let dock = '';
+Sound.onFrame((s) => { if (!dock) return; const ph = performance.now() / 1000 * (Sound.tempo / 60) * Math.PI, k = 0.5 - 0.5 * Math.cos(ph / 4), [a, b] = MOOD[dock];
+  dglow.style.setProperty('--g', `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',')})`);
+  dglow.style.setProperty('--go', Sound.on ? ((dock === 'fast' ? 0.20 : 0.30) + 0.10 * (0.5 - 0.5 * Math.cos(ph)) + 0.05 * s.bass).toFixed(3) : 0); });
+
+// 컬러웨이
+const CW = { charcoal: { Mat_Body: [0.018, 0.018, 0.020], Mat_Fabric: [0.10, 0.10, 0.105] }, sand: { Mat_Body: [0.55, 0.45, 0.33], Mat_Fabric: [0.66, 0.56, 0.42] } };
+const paint = (mv, name) => { if (!mv.model) return; mv.model.materials.forEach((m) => { const c = CW[name][m.name]; if (c) m.pbrMetallicRoughness.setBaseColorFactor([c[0], c[1], c[2], 1]); }); };
+const mv2 = document.getElementById('mv2'), colors = document.getElementById('colors');
+colors.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; paint(mv2, b.dataset.c); press(colors, b); });
+</script>
+</body>
+</html>
