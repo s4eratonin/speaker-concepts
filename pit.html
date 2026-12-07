@@ -121,6 +121,7 @@ p,.note,.v small,.day span{text-wrap:pretty}.hero p{max-width:34em;text-wrap:bal
 .kfn{font-size:15px;font-weight:600;letter-spacing:0;color:var(--amber);margin:0 0 14px;max-width:none}.scene .t .kfn{margin-top:0;font-size:15px;line-height:1.4;color:var(--amber)}.v .row{justify-content:center}.v .note{text-align:center;max-width:none}.batt,.film,.cap,.sync{margin-left:auto;margin-right:auto}.sync{max-width:640px}.row a.pill{border:1px dashed #6a5444;border-radius:999px;padding:11px 20px;font-size:16px;line-height:1.3;color:var(--dim);text-decoration:none}
 h1{font-weight:800;letter-spacing:-0.045em;line-height:1.08}h2{font-weight:700;letter-spacing:-0.04em;line-height:1.25}.day b{font-weight:700;letter-spacing:-0.02em}
 h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
+@media (min-width:821px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto 1fr;column-gap:clamp(16px,2.5vw,40px);padding-bottom:96px}.hero nav{grid-column:1/-1}.hero .lead{align-self:center;margin:0}.hero .stagewrap{margin:0 calc(-1*clamp(20px,5vw,72px)) 0 0;max-height:none;align-self:center}.hero .stagewrap canvas{margin-top:0;-webkit-mask-image:linear-gradient(to right,transparent,#000 16%),linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 16%),linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent);mask-composite:intersect}}
 </style>
 </head>
 <body>
@@ -131,7 +132,7 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
     <h1>꽂으면, 극장.</h1>
     <p>휴대폰을 윗면 홈에 세워 꽂으면 받침과 충전, 연결이 한 번에 되고 소리는 화면 바로 아래에서 나서, 따로 준비하지 않아도 책상이 작은 극장이 된다.</p>
   </div>
-  <div class="stagewrap"><canvas id="hero" width="1600" height="1195" aria-label="휴대폰을 꽂은 PIT. 재생을 누르면 화면 속 파형과 앞면 패브릭이 소리에 맞춰 움직인다."></canvas></div>
+  <div class="stagewrap"><canvas id="hero" width="1600" height="1195" aria-label="패드를 꽂은 PIT. 재생을 누르면 화면 속 파형과 앞면 패브릭이 소리에 맞춰 움직인다."></canvas></div>
 </header>
 
 <section class="scene" id="kf1">
@@ -283,7 +284,7 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
 const press = (wrap, el) => wrap.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === el));
 const img = (s) => { const i = new Image(); i.src = s; return i; };
 new Image().src = 'assets/pit_stage_friend.jpg?v=2';
-const IM = { stage: img('assets/pit_stage.jpg'), call: img('assets/pit_call.jpg?v=2'), alert: img('assets/pit_alert.jpg') };
+const IM = { tablet: img('assets/pit_tablet.jpg?v=2'), stage: img('assets/pit_stage.jpg'), call: img('assets/pit_call.jpg?v=2'), alert: img('assets/pit_alert.jpg') };
 
 // 앞면 테두리 길 (사진 좌표)
 const X0 = 168.7, X1 = 1423.3, Y0 = 606.7, Y1 = 858.7, R = 25.3, PTS = [];
@@ -294,7 +295,8 @@ const X0 = 168.7, X1 = 1423.3, Y0 = 606.7, Y1 = 858.7, R = 25.3, PTS = [];
   for (let k = 0; k < 480; k++) { const s = L * k / 480; let i = 1; while (d[i] < s) i++; const f = (s - d[i - 1]) / (d[i] - d[i - 1] || 1); PTS.push([seg[i - 1][0] + (seg[i][0] - seg[i - 1][0]) * f, seg[i - 1][1] + (seg[i][1] - seg[i - 1][1]) * f]); }
 })();
 
-function Stage(cv) {
+function Stage(cv, o) {
+  o = Object.assign({ im: null, wave: { x: 614, y: 508, dx: 11.2, w: 6, h: 70 }, fab: [X0 + 8, Y0 + 8, X1 - 8, Y1 - 8] }, o);
   const c = cv.getContext('2d'), st = { mode: 'none', t0: 0, level: 0, bass: 0 };
   const stroke = (a, b, alpha) => {            // PTS[a..b] 구간을 빛으로
     if (alpha <= 0.01) return; c.beginPath();
@@ -304,17 +306,17 @@ function Stage(cv) {
   };
   function draw(now) {
     const t = (now - st.t0) / 1000, m = st.mode;
-    const im = (m === 'saved' || m === 'unknown') ? IM.call : (m === 'alert' ? IM.alert : IM.stage);
+    const im = o.im || ((m === 'saved' || m === 'unknown') ? IM.call : (m === 'alert' ? IM.alert : IM.stage));
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.shadowBlur = 0;
     if (im.complete && im.naturalWidth) c.drawImage(im, 0, 0, 1600, 1195); else { c.fillStyle = '#17100c'; c.fillRect(0, 0, 1600, 1195); }
     if (st.level > 0.01) {    // 음량 → 화면 속 파형
       c.fillStyle = 'rgba(255,246,230,.9)';
-      for (let i = 0; i < 34; i++) { const h = 6 + st.level * 70 * (0.35 + 0.65 * Math.abs(Math.sin(i * 1.7 + now / 180))); c.fillRect(614 + i * 11.2, 508 - h, 6, h); }
+      for (let i = 0; i < 34; i++) { const h = 6 + st.level * o.wave.h * (0.35 + 0.65 * Math.abs(Math.sin(i * 1.7 + now / 180))); c.fillRect(o.wave.x + i * o.wave.dx, o.wave.y - h, o.wave.w, h); }
     }
     c.globalCompositeOperation = 'lighter';
     if (st.bass > 0.02) {                        // 저역 → 앞면 패브릭
-      const g = c.createRadialGradient(796, 733, 20, 796, 733, 560 + st.bass * 160); g.addColorStop(0, `rgba(255,214,170,${0.20 * st.bass})`); g.addColorStop(1, 'rgba(255,214,170,0)');
-      c.globalAlpha = 1; c.fillStyle = g; c.fillRect(X0 + 8, Y0 + 8, X1 - X0 - 16, Y1 - Y0 - 16);
+      const fx = (o.fab[0] + o.fab[2]) / 2, fy = (o.fab[1] + o.fab[3]) / 2, g = c.createRadialGradient(fx, fy, 20, fx, fy, 560 + st.bass * 160); g.addColorStop(0, `rgba(255,214,170,${0.20 * st.bass})`); g.addColorStop(1, 'rgba(255,214,170,0)');
+      c.globalAlpha = 1; c.fillStyle = g; c.fillRect(o.fab[0], o.fab[1], o.fab[2] - o.fab[0], o.fab[3] - o.fab[1]);
     }
     if (m === 'saved') { const head = Math.floor(((t * 0.32) % 1) * 480); for (let k = 0; k < 24; k++) stroke(head - (k + 1) * 4, head - k * 4, Math.pow(1 - k / 24, 1.4)); }
     else if (m === 'unknown') { const a = 0.3 + 0.7 * (0.5 - 0.5 * Math.cos(t * 2.8)); stroke(196, 232, a); stroke(436, 472, a); }
@@ -326,7 +328,7 @@ function Stage(cv) {
   st.set = (m) => { st.mode = m; st.t0 = performance.now(); };
   return st;
 }
-const hero = Stage(document.getElementById('hero')), sim = Stage(document.getElementById('sim'));
+const hero = Stage(document.getElementById('hero'), { im: IM.tablet, wave: { x: 532, y: 622, dx: 16, w: 9, h: 110 }, fab: [236, 760, 1366, 958] }), sim = Stage(document.getElementById('sim'));
 document.getElementById('hero').addEventListener('click', Sound.toggle);
 
 // 04 테두리 빛
