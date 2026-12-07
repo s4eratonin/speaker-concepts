@@ -165,7 +165,7 @@ h1,h2{letter-spacing:-0.025em}.num{letter-spacing:-0.02em}.hero .lead p{margin-t
   <div class="t">
     <div class="num">2초</div>
     <h2>전화가 와도, 영화는 계속.</h2>
-    <p>전화나 알림, 촬영음은 스피커로 나오지 않고 앞면 테두리 빛으로만 알려 주기 때문에 영화 소리가 끊기지 않는다. 화면에는 이름과 내용이 가려져서, 빛의 뜻을 아는 본인만 누구인지 알 수 있다.</p>
+    <p>전화나 알림, 촬영음은 스피커로 나오지 않고 앞면 테두리 빛으로만 알려 주기 때문에 영화 소리가 끊기지 않는다. 영상은 그대로 나오고 화면 위쪽에 작은 띠만 뜨는데, 이름과 내용은 가려져서 빛의 뜻을 아는 본인만 누구인지 알 수 있다.</p>
     <p class="src">근거 I03 · 요구사항 3 · 제약사항 1</p>
   </div>
   <div class="v">
@@ -261,7 +261,7 @@ h1,h2{letter-spacing:-0.025em}.num{letter-spacing:-0.02em}.hero .lead p{margin-t
 const press = (wrap, el) => wrap.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === el));
 const img = (s) => { const i = new Image(); i.src = s; return i; };
 new Image().src = 'assets/pit_stage_friend.jpg';
-const IM = { stage: img('assets/pit_stage.jpg'), call: img('assets/pit_call.jpg'), alert: img('assets/pit_alert.jpg') };
+const IM = { stage: img('assets/pit_stage.jpg'), call: img('assets/pit_call.jpg?v=2'), alert: img('assets/pit_alert.jpg') };
 
 // 앞면 테두리 길 (사진 좌표)
 const X0 = 168.7, X1 = 1423.3, Y0 = 606.7, Y1 = 858.7, R = 25.3, PTS = [];
@@ -285,7 +285,7 @@ function Stage(cv) {
     const im = (m === 'saved' || m === 'unknown') ? IM.call : (m === 'alert' ? IM.alert : IM.stage);
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.shadowBlur = 0;
     if (im.complete && im.naturalWidth) c.drawImage(im, 0, 0, 1600, 1195); else { c.fillStyle = '#17100c'; c.fillRect(0, 0, 1600, 1195); }
-    if (im === IM.stage && st.level > 0.01) {    // 음량 → 화면 속 파형
+    if (st.level > 0.01) {    // 음량 → 화면 속 파형
       c.fillStyle = 'rgba(255,246,230,.9)';
       for (let i = 0; i < 34; i++) { const h = 6 + st.level * 70 * (0.35 + 0.65 * Math.abs(Math.sin(i * 1.7 + now / 180))); c.fillRect(614 + i * 11.2, 508 - h, 6, h); }
     }
