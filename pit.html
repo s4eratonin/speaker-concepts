@@ -108,6 +108,14 @@ details > p{font-size:17px !important;line-height:1.8;max-width:34em;margin:22px
 h1,h2{letter-spacing:-0.025em}.num{letter-spacing:-0.02em}.hero .lead p{margin-top:22px}
 .glow2{position:relative}.glow2::after{content:"";position:absolute;inset:0;background:var(--g,#ffb26b);-webkit-mask:url(assets/pit_dock_glow.png?v=2) center/100% 100% no-repeat;mask:url(assets/pit_dock_glow.png?v=2) center/100% 100% no-repeat;mix-blend-mode:screen;opacity:var(--go,0);transition:opacity .5s;pointer-events:none}
 .v .note{min-height:3.3em}
+.grps{display:grid;gap:14px;margin-top:26px}
+.grp{display:grid;grid-template-columns:11.5em 1fr;gap:14px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.grp span{font-size:14.5px;color:var(--dim);line-height:1.4}
+.grp div{display:flex;flex-wrap:wrap;gap:10px}
+.grp button{background:transparent;border:1px solid #6a5444;border-radius:999px;padding:11px 20px;font-size:16px;line-height:1.3}
+.grp button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#1b120c;font-weight:600}
+.grp button.ghost{border-style:dashed;color:var(--dim)}
+@media (max-width:820px){.grp{grid-template-columns:1fr;gap:8px}}
 </style>
 </head>
 <body>
@@ -165,16 +173,14 @@ h1,h2{letter-spacing:-0.025em}.num{letter-spacing:-0.02em}.hero .lead p{margin-t
 <section class="scene" id="kf4">
   <div class="t">
     <h2>전화와 알림은, 소리 대신 빛으로 온다.</h2>
-    <p>전화나 알림, 촬영음은 스피커로 나오지 않고 앞면 테두리 빛으로만 알려 주기 때문에 영화 소리가 끊기지 않는다. 영상은 그대로 나오고 화면 위쪽에 작은 띠만 뜨는데, 이름과 내용은 가려져서 빛의 뜻을 아는 본인만 누구인지 알 수 있다.</p>
+    <p>다른 일에서 나는 소리는 스피커로 나오지 않고 앞면 테두리 빛으로만 알려 주기 때문에 영화 소리가 끊기지 않는다. 알림음이나 촬영음 같은 멀티태스킹 피드백은 모두 같은 빛으로 짧게 스친다. 전화처럼 개인 정보가 담긴 피드백은 화면에 이름을 띄우지 않고, 아는 번호인지 모르는 번호인지만 빛의 모양으로 구분해서 본인만 알아본다.</p>
     <p class="src">근거 I03 · 요구사항 3 · 제약사항 1</p>
   </div>
   <div class="v">
     <div class="frame"><canvas id="sim" width="1600" height="1195" aria-label="테두리 빛 시뮬레이션"></canvas></div>
-    <div class="row" id="lights">
-      <button data-mode="saved" aria-pressed="false">저장된 번호의 전화</button>
-      <button data-mode="unknown" aria-pressed="false">모르는 번호의 전화</button>
-      <button data-mode="alert" aria-pressed="false">멀티태스킹 피드백 (알림음 · 촬영음 등)</button>
-      <button data-mode="none" aria-pressed="false">받기 · 끊기</button>
+    <div class="grps" id="lights">
+      <div class="grp"><span>멀티태스킹에 대한 피드백</span><div><button data-mode="alert" aria-pressed="false">알림음 · 촬영음</button></div></div>
+      <div class="grp"><span>개인 정보가 담긴 피드백</span><div><button data-mode="saved" aria-pressed="false">저장된 번호의 전화</button><button data-mode="unknown" aria-pressed="false">모르는 번호의 전화</button><button class="ghost" data-mode="none" aria-pressed="false">받기 · 끊기</button></div></div>
     </div>
     <p class="note" id="lightnote">재생을 누른 채로 눌러 보면, 음악이 끊기지 않는 것을 들을 수 있다.</p>
   </div>
@@ -308,7 +314,7 @@ const hero = Stage(document.getElementById('hero')), sim = Stage(document.getEle
 document.getElementById('hero').addEventListener('click', Sound.toggle);
 
 // 04 테두리 빛
-const LN = { saved: '빛이 테두리를 계속 돈다. 받거나 끊기면 꺼진다.', unknown: '양옆만 천천히 밝아졌다 어두워진다.', alert: '테두리 전체가 1.5초 켜졌다 꺼진다. 전화가 아닌 소리는 모두 같은 빛이다.', none: '빛이 꺼졌고, 그동안 영화는 멈추지 않았다.' };
+const LN = { saved: '아는 사람의 전화. 빛이 테두리를 계속 돌고, 화면에는 이름이 뜨지 않는다.', unknown: '모르는 번호의 전화. 양옆만 천천히 밝아졌다 어두워진다.', alert: '누가 보냈는지 알 필요가 없는 소리. 테두리 전체가 1.5초 켜졌다 꺼진다.', none: '빛이 꺼졌고, 그동안 영화는 멈추지 않았다.' };
 const lights = document.getElementById('lights'), ln = document.getElementById('lightnote');
 lights.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; sim.set(b.dataset.mode); press(lights, b); ln.textContent = LN[b.dataset.mode]; });
 sim.onEnd = () => { press(lights, null); };
