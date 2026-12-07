@@ -122,6 +122,11 @@ p,.note,.v small,.day span{text-wrap:pretty}.hero p{max-width:34em;text-wrap:bal
 h1{font-weight:800;letter-spacing:-0.045em;line-height:1.08}h2{font-weight:700;letter-spacing:-0.04em;line-height:1.25}.day b{font-weight:700;letter-spacing:-0.02em}
 h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
 @media (min-width:821px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto 1fr;column-gap:clamp(16px,2.5vw,40px);padding-bottom:96px}.hero nav{grid-column:1/-1}.hero .lead{align-self:center;margin:0}.hero .stagewrap{margin:0 calc(-1*clamp(20px,5vw,72px)) 0 0;max-height:none;align-self:center}.hero .stagewrap canvas{margin-top:0;-webkit-mask-image:linear-gradient(to right,transparent,#000 16%),linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 16%),linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent);mask-composite:intersect}}
+.lip{max-width:560px;margin:0 auto}.lipcap{font-size:14px;color:var(--dim);margin:0 0 8px;text-align:left;max-width:none}.lip .scr + .lipcap{margin-top:20px}
+.scr{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:5px solid #0a0706;box-shadow:0 0 0 1px #3a2a20}.scr svg{display:block;width:100%;height:100%}
+.scr .sub{position:absolute;left:0;right:0;bottom:9%;margin:0;max-width:none;text-align:center;font-size:clamp(18px,2vw,24px);font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.55);text-shadow:0 1px 6px rgba(0,0,0,.8)}.scr .sub span.on{color:#fff}
+.spk{position:relative;height:78px;border-radius:10px;border:1px solid #3a2a20;background:#1b120d repeating-linear-gradient(90deg,rgba(243,181,111,.10) 0 2px,transparent 2px 6px);display:grid;place-items:center;overflow:hidden}
+.spk i{position:absolute;inset:0;background:radial-gradient(60% 140% at 50% 50%,rgba(243,181,111,.75),rgba(243,181,111,0));opacity:0}.spk b{position:relative;font-size:34px;font-weight:800;color:#fff6e6;min-height:1.2em}
 </style>
 </head>
 <body>
@@ -208,12 +213,24 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
     <p class="src">근거 I05 · 요구사항 1 · 제약사항 1</p>
   </div>
   <div class="v">
-    <div class="sync" id="sync">
-      <div class="lane" style="--c:#efe5d6"><b>화면 · 입 모양</b><i></i><span class="mark"></span></div>
-      <div class="lane late" style="--c:#f3b56f"><b>스피커 · 대사</b><i></i><span class="mark"></span></div>
+    <div class="lip" id="lip">
+      <p class="lipcap">화면 속 입</p>
+      <div class="scr">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><radialGradient id="skin" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#d9a07c"/><stop offset=".6" stop-color="#b57a5a"/><stop offset="1" stop-color="#6b4030"/></radialGradient></defs>
+          <rect width="320" height="180" fill="#20130d"/><ellipse cx="160" cy="30" rx="215" ry="190" fill="url(#skin)"/>
+          <path d="M146 44q14 12 28 0" fill="none" stroke="#7d4a36" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+          <ellipse id="mouthin" cx="160" cy="96" rx="34" ry="3" fill="#2a0f0d"/>
+          <path id="lipup" d="M118 96Q140 82 160 88Q180 82 202 96Q160 92 118 96Z" fill="#8e3a35"/>
+          <path id="liplo" d="M118 96Q160 100 202 96Q160 118 118 96Z" fill="#a2463f"/>
+        </svg>
+        <p class="sub" id="lipsub"></p>
+      </div>
+      <p class="lipcap">스피커에서 나는 소리</p>
+      <div class="spk"><i id="spkglow"></i><b id="spksyl"></b></div>
     </div>
-    <div class="row" id="syncb"><button data-s="before" aria-pressed="true">맞추기 전</button><button data-s="after" aria-pressed="false">꽂은 뒤</button></div>
-    <p class="note" id="syncnote">소리가 0.2초 늦게 지나간다.</p>
+    <div class="row" id="syncb"><button data-s="before" aria-pressed="true">맞추기 전</button><button data-s="after" aria-pressed="false">꽂은 뒤</button><button id="lipsnd" aria-pressed="false">소리로 듣기</button></div>
+    <p class="note" id="syncnote">입이 먼저 움직이고, 소리는 0.2초 뒤에 난다.</p>
   </div>
 </section>
 
@@ -260,7 +277,7 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
   </div>
   <details>
     <summary>컨셉 근거와 추적표</summary>
-    <p style="margin:16px 0 18px;color:#d9cdbc">스피커는 대부분 한 자리에 머물고, 그동안 윗면은 비어 있다. 빈 윗면을 스피커와 늘 함께 쓰는 기기의 자리로 내준다.</p>
+    <p style="margin:16px 0 18px;color:#d9cdbc">스피커는 대부분 한 자리에 머물고, 그동안 윗면은 비어 있다.<br>빈 윗면을 스피커와 늘 함께 쓰는 기기의 자리로 내준다.</p>
     <table class="trace">
       <tr><th>Key Feature</th><th>출처 FTT</th><th>출처 인사이트</th></tr>
       <tr><td><small>Key Feature 01</small>세워 꽂는 홈</td><td>F06 · To 확장</td><td>I10 · 아이디어 1</td></tr>
@@ -350,8 +367,33 @@ const onScroll = () => { const r = batt.getBoundingClientRect(), vh = innerHeigh
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 // 05 입과 소리
+// 05 입 모양과 소리: 화면 속 입이 음절을 말하고, 스피커는 '맞추기 전'에는 0.2초 늦게 같은 음절을 낸다
 const syncb = document.getElementById('syncb');
-syncb.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const after = b.dataset.s === 'after'; document.getElementById('sync').classList.toggle('after', after); press(syncb, b); document.getElementById('syncnote').textContent = after ? '화면과 소리가 같은 순간에 지나간다.' : '소리가 0.2초 늦게 지나간다.'; });
+(function () {
+  const SYL = [['지', 0.00, 0.55], ['금', 0.30, 0.35], ['출', 0.85, 0.70], ['발', 1.15, 1.00], ['해', 1.45, 0.80]], CYC = 2.6, DUR = 0.24;
+  const lip = document.getElementById('lip'), sub = document.getElementById('lipsub'), min = document.getElementById('mouthin'), up = document.getElementById('lipup'), lo = document.getElementById('liplo');
+  const glow = document.getElementById('spkglow'), syl = document.getElementById('spksyl'), sndb = document.getElementById('lipsnd'), note = document.getElementById('syncnote');
+  sub.innerHTML = SYL.map((x, i) => `<span>${x[0]}</span>${i === 1 ? ' ' : ''}`).join(''); const spans = sub.querySelectorAll('span');
+  let delay = 0.2, snd = false, ac = null, seen = false, last = -1, t0 = performance.now();
+  const at = (t) => { let k = -1, e = 0; SYL.forEach((x, i) => { const d = t - x[1]; if (d >= 0 && d < DUR) { k = i; e = Math.sin(Math.PI * d / DUR) * x[2]; } }); return [k, e]; };
+  function blip(i) { if (!snd || !ac) return; const t = ac.currentTime, o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = [196, 175, 220, 247, 196][i]; f.type = 'bandpass'; f.frequency.value = [2300, 600, 900, 1100, 1800][i]; f.Q.value = 2.5; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5, t + 0.03); g.gain.linearRampToValueAtTime(0, t + 0.2); o.connect(f); f.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.22); }
+  function frame(now) {
+    if (seen) {
+      const t = ((now - t0) / 1000) % CYC, [k, e] = at(t), [k2, e2] = at(t - delay);
+      min.setAttribute('ry', (3 + e * 17).toFixed(1)); min.setAttribute('rx', (36 - e * 9).toFixed(1)); min.setAttribute('cy', (96 + e * 6).toFixed(1));
+      up.setAttribute('transform', `translate(0 ${(-e * 5).toFixed(1)})`); lo.setAttribute('transform', `translate(0 ${(e * 17).toFixed(1)})`);
+      spans.forEach((sp, i) => sp.classList.toggle('on', i === k));
+      glow.style.opacity = (e2 * 0.9).toFixed(2); syl.textContent = k2 >= 0 ? SYL[k2][0] : ''; syl.style.opacity = Math.min(1, e2 * 1.6).toFixed(2);
+      if (k2 !== last) { if (k2 >= 0) blip(k2); last = k2; }
+    }
+    requestAnimationFrame(frame);
+  }
+  new IntersectionObserver((es) => { seen = es[0].isIntersecting; }, { threshold: 0.15 }).observe(lip); requestAnimationFrame(frame);
+  syncb.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+    if (b === sndb) { snd = !snd; sndb.setAttribute('aria-pressed', snd); if (snd) { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); Sound.stop && Sound.stop(); } return; }
+    const after = b.dataset.s === 'after'; delay = after ? 0 : 0.2; syncb.querySelectorAll('[data-s]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    note.textContent = after ? '입이 움직이는 순간에 소리가 난다.' : '입이 먼저 움직이고, 소리는 0.2초 뒤에 난다.'; });
+})();
 
 // 06 뒤 모서리 빛
 const moods = document.getElementById('moods'), glow = document.getElementById('glow');
