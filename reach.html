@@ -96,6 +96,16 @@ p,.note,.v small,.day span{text-wrap:pretty}.hero p{max-width:34em;text-wrap:bal
 .kfn{font-size:15px;font-weight:600;letter-spacing:0;color:var(--olive);margin:0 0 14px;max-width:none}.scene .t .kfn{margin-top:0;font-size:15px;line-height:1.4;color:var(--olive)}.row a.pill{border:1.5px dashed var(--ink);border-radius:999px;padding:11px 20px;font-size:16px;line-height:1.3;color:var(--ink);text-decoration:none;font-weight:500}
 h1{font-size:clamp(36px,4.6vw,70px)}
 .row.view{margin:0 0 20px}.board[hidden],model-viewer[hidden]{display:none}#mv0{max-width:min(100%,640px);height:auto;aspect-ratio:1;margin:0 auto;display:block}#mv0[hidden]{display:none}
+.how{list-style:none;counter-reset:how;margin:22px 0 0;padding:0;max-width:27em;display:grid;gap:12px}
+.how li{counter-increment:how;display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:12px 14px;border-radius:10px;border:1.5px solid transparent;transition:background .3s,border-color .3s}
+.how li::before{content:counter(how);grid-row:1/3;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:700;font-size:15px}
+.how b{font-size:17px;font-weight:700;line-height:1.5}.how span{font-size:15.5px;line-height:1.65;color:#3d3b31}
+.how li.on{background:var(--paper);border-color:var(--olive)}
+.board .mics circle{fill:#25241d;opacity:0}.board .mics .ear{fill:none;stroke:#565c40;stroke-width:2}
+#b2 .mics circle:not(.ear){opacity:1}
+#b2.listen .mics .ear{animation:ear 1.1s ease-out}@keyframes ear{0%{opacity:.9;r:6}100%{opacity:0;r:60}}
+#b2.found .seat:nth-of-type(4) circle{stroke:#565c40;stroke-width:5}
+@media (prefers-reduced-motion:reduce){#b2.listen .mics .ear{animation:none}}
 </style>
 </head>
 <body>
@@ -122,7 +132,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
   <div class="v">
     <div class="row view" id="view1"><button data-view="top" aria-pressed="true">위에서 본 자리</button><button data-view="3d" aria-pressed="false">3D 모델</button></div>
     <div class="board" id="b1"></div>
-    <model-viewer id="mv0" hidden src="assets/REACH.glb?v=7" camera-controls touch-action="pan-y" camera-orbit="0deg 34deg 0.5m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" alt="REACH 3D 모델. 막대를 움직이면 윗면의 빛 고리가 바뀐다."></model-viewer>
+    <model-viewer id="mv0" hidden src="assets/REACH.glb?v=8" camera-controls touch-action="pan-y" camera-orbit="0deg 34deg 0.5m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" alt="REACH 3D 모델. 막대를 움직이면 윗면의 빛 고리가 바뀐다."></model-viewer>
     <div class="state" id="s1"></div>
     <div class="row"><input id="vol1" type="range" min="0" max="100" value="30" aria-label="판 돌리기 (음량)"></div>
     <p class="note" id="note1">가운데 판을 끌어 돌리거나 막대를 움직인다. 원이 맨 뒷사람에게 닿으면 알맞다.</p>
@@ -134,7 +144,12 @@ h1{font-size:clamp(36px,4.6vw,70px)}
     <p class="kfn">Key Feature 02</p>
 
     <h2>켜면, 그 자리에 맞는 음량으로 시작한다.</h2>
-    <p>켤 때 주변 소리와 울림을 듣고 그 자리에 맞는 음량에서 시작하기 때문에, 거기서 조금만 돌리면 된다. 가장 먼 자리는 말소리가 들려오는 방향으로 잡는다.</p>
+    <p>켜면 스피커가 그 자리에 맞는 음량에서 시작하기 때문에, 거기서 조금만 돌리면 된다. 자리를 재는 일은 금속 테 옆면의 마이크 구멍 네 개가 한다.</p>
+    <ol class="how" id="how2">
+      <li><b>듣는다</b><span>켜는 순간, 사방을 향한 마이크 네 개로 주변 소리와 울림을 듣는다.</span></li>
+      <li><b>가장 먼 자리를 잡는다</b><span>말소리가 들려오는 방향 가운데 가장 먼 쪽을 맨 뒷사람의 자리로 잡는다.</span></li>
+      <li><b>시작 음량을 정한다</b><span>그 자리에서 알맞게 들리는 음량으로 시작하고, 그 뒤로는 사람이 돌린 값이 우선이다.</span></li>
+    </ol>
     <p class="src">근거 I09 · 요구사항 2, I02 · 아이디어 1</p>
   </div>
   <div class="v">
@@ -154,7 +169,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
     <p class="src">근거 F02 · 요구사항 1 · 2, I02 · 요구사항 2</p>
   </div>
   <div class="v">
-    <div id="shake"><model-viewer id="mv1" src="assets/REACH.glb?v=7" camera-controls auto-rotate rotation-per-second="24deg" touch-action="pan-y" camera-orbit="30deg 62deg 0.56m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" alt="REACH 3D 모델. 끌어서 돌려 볼 수 있다."></model-viewer></div>
+    <div id="shake"><model-viewer id="mv1" src="assets/REACH.glb?v=8" camera-controls auto-rotate rotation-per-second="24deg" touch-action="pan-y" camera-orbit="30deg 62deg 0.56m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" alt="REACH 3D 모델. 끌어서 돌려 볼 수 있다."></model-viewer></div>
     <p class="note">끌어서 돌려 볼 수 있다. 재생하면 저역에 맞춰 옆면이 떨린다.</p>
   </div>
 </section>
@@ -196,7 +211,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
   <h2>꺼 두어도, 한가운데 두고 싶은 물건.</h2>
   <div class="grid">
     <div>
-      <model-viewer id="mv2" src="assets/REACH.glb?v=7" camera-controls touch-action="pan-y" camera-orbit="-25deg 55deg 0.56m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" loading="lazy" alt="REACH 컬러웨이"></model-viewer>
+      <model-viewer id="mv2" src="assets/REACH.glb?v=8" camera-controls touch-action="pan-y" camera-orbit="-25deg 55deg 0.56m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" loading="lazy" alt="REACH 컬러웨이"></model-viewer>
       <div class="row" id="colors"><button data-c="sand" aria-pressed="true">샌드 베이지</button><button data-c="olive" aria-pressed="false">올리브</button></div>
       <p class="note">손이 닿는 테와 돌리는 판 옆면은 금속으로, 눈에 보이는 옆면은 굵은 직조 패브릭으로 감쌌다.</p>
       <p class="src">근거 F07 · 요구사항 1</p>
@@ -255,6 +270,7 @@ function Board(el, stateEl, opts) {
   el.innerHTML = `<svg viewBox="0 0 600 600" role="img" aria-label="위에서 본 자리. 가운데가 스피커, 둘레의 점이 사람.">
     <circle class="wave" cx="300" cy="300" r="80" fill="none" stroke-width="2"/><circle class="reach" cx="300" cy="300" r="80" fill-opacity=".16"/>
     ${seats.map((s, i) => `<g class="seat" data-i="${i}"><circle r="15"/></g>`).join('')}
+    <g class="mics">${[45, 135, 225, 315].map((d) => { const [x, y] = pol(77, d); return `<circle cx="${x}" cy="${y}" r="3.2"/><circle class="ear" cx="${x}" cy="${y}" r="9"/>`; }).join('')}</g>
     <circle cx="300" cy="300" r="74" fill="#b7b6b0"/><path d="${arc(62, 4, 356)}" fill="none" stroke="#d9d6cd" stroke-width="8" stroke-linecap="round"/>
     <path class="ring" fill="none" stroke-width="8" stroke-linecap="round"/>
     <path d="M${pol(67, 176).join(' ')}L${pol(73, 176).join(' ')}M${pol(67, 246).join(' ')}L${pol(73, 246).join(' ')}M${pol(67, 4).join(' ')}L${pol(73, 4).join(' ')}" stroke="#25241d" stroke-width="2"/>
@@ -305,7 +321,13 @@ Sound.onFrame((s) => { ST.level = s.level; boards.forEach((f) => f()); document.
 
 // 02 장소를 바꿔 켜기
 const places = document.getElementById('places');
-places.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ST.far = +b.dataset.far; Sound.start(); setV(((ST.far - 70) / 300) * 1.2); press(places, b); document.getElementById('placenote').textContent = (ST.far < 200 ? '가까이 앉은 작은 방. 작은 소리로 시작했다.' : '멀리 앉은 마당. 더 큰 소리로 시작했다.') + ' 고리는 처음부터 초록이다.'; });
+const how2 = document.querySelectorAll('#how2 li'), b2el = document.getElementById('b2'); let howT = [];
+places.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; press(places, b); Sound.start(); howT.forEach(clearTimeout); const pn = document.getElementById('placenote'), far = +b.dataset.far;
+  const step = (i) => how2.forEach((li, k) => li.classList.toggle('on', k === i));
+  setV(0.04); ST.far = far; boards.forEach((f) => f()); b2el.classList.add('listen'); step(0); pn.textContent = '마이크 네 개가 주변 소리와 울림을 듣는다.';
+  howT = [setTimeout(() => { step(1); b2el.classList.remove('listen'); b2el.classList.add('found'); pn.textContent = '말소리가 들려온 가장 먼 쪽을 맨 뒷사람의 자리로 잡았다.'; }, 1100),
+          setTimeout(() => { step(2); b2el.classList.remove('found'); setV(((far - 70) / 300) * 1.2); pn.textContent = (far < 200 ? '가까이 앉은 작은 방. 작은 소리로 시작했다.' : '멀리 앉은 마당. 더 큰 소리로 시작했다.') + ' 고리는 처음부터 초록이다.'; }, 2200),
+          setTimeout(() => step(-1), 4200)]; });
 
 // 04 말하면 물러선다
 const talk = document.getElementById('talk'), tn = document.getElementById('talknote'); let back;
