@@ -79,6 +79,33 @@ details{margin-top:34px}summary{cursor:pointer;color:var(--amber)}
 .bar a{margin-left:auto;color:var(--ivory);font-size:15px}.bar a + a{margin-left:22px}
 @media (max-width:820px){.scene,.design .grid{grid-template-columns:1fr}.scene{min-height:0;padding:72px 20px}.day{grid-template-columns:1fr 1fr}.bar span{display:none}.stagewrap canvas{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.lane i{animation:none}html{scroll-behavior:auto}}
+:root{--kf:var(--ivory)}
+/* 글자와 여백 다듬기 */
+body{font-size:17px;line-height:1.75;letter-spacing:-0.012em}
+h1{line-height:1.1}h2{line-height:1.2}
+.hero p{max-width:27em;line-height:1.7}
+.scene{padding-top:14svh;padding-bottom:14svh}
+.scene .t p{font-size:18px;line-height:1.8;max-width:25em;margin-top:26px}
+.scene .t .src{font-size:14.5px;line-height:1.6;margin-top:30px;letter-spacing:0}
+.num{margin-bottom:16px}
+.row{margin-top:26px;gap:10px 12px}.row button{padding:11px 20px;font-size:16px;line-height:1.3}
+.note{font-size:15px;line-height:1.65;margin-top:16px}
+.design > h2{margin-bottom:8px}.design .grid{margin-top:48px}
+.design table{font-size:16px;line-height:1.65}.design td,.design th{padding:14px 0}
+.design td:first-child{width:6.5em;padding-right:16px}
+.day{margin-top:72px;gap:28px}.day div{padding-top:18px}.day b{font-size:23px;margin-bottom:10px;line-height:1.3}.day span{font-size:16px;line-height:1.7;display:block}
+details{margin-top:72px;border-top:1px solid var(--line);padding-top:26px}
+summary{font-size:19px;font-weight:700;letter-spacing:-0.02em}
+details > p{font-size:17px !important;line-height:1.8;max-width:34em;margin:22px 0 30px !important}
+.trace{table-layout:fixed}
+.trace th{font-size:14px;font-weight:500;color:var(--dim);padding:0 16px 12px 0;letter-spacing:0}
+.trace td{padding:20px 16px 20px 0;font-size:15.5px;line-height:1.6;color:var(--dim)}
+.trace th:first-child,.trace td:first-child{width:46%}
+.trace td:first-child{font-size:clamp(19px,1.9vw,25px);line-height:1.35;font-weight:800;letter-spacing:-0.03em;color:var(--kf)}
+.trace td:first-child small{display:block;font-size:13.5px;font-weight:500;letter-spacing:0;color:var(--dim);margin-bottom:4px}
+.bar{padding-top:13px;padding-bottom:13px}.bar a{white-space:nowrap}.bar input{min-width:60px}.bar span{letter-spacing:0}
+@media (max-width:820px){.bar{gap:12px}.bar a + a{margin-left:14px}.bar a{font-size:14px}.scene{padding-top:76px;padding-bottom:76px}.scene .t p{font-size:17px}.trace th:first-child,.trace td:first-child{width:50%}.trace td{font-size:14.5px;padding:16px 10px 16px 0}.day{gap:22px 18px;margin-top:52px}details{margin-top:52px}}
+h1,h2{letter-spacing:-0.025em}.num{letter-spacing:-0.02em}.hero .lead p{margin-top:22px}
 </style>
 </head>
 <body>
@@ -211,14 +238,14 @@ details{margin-top:34px}summary{cursor:pointer;color:var(--amber)}
   <details>
     <summary>컨셉 근거와 추적표</summary>
     <p style="margin:16px 0 18px;color:#d9cdbc">스피커는 대부분 한 자리에 머물고, 그동안 윗면은 비어 있다. 빈 윗면을 스피커와 늘 함께 쓰는 기기의 자리로 내준다.</p>
-    <table>
+    <table class="trace">
       <tr><th>Key Feature</th><th>출처 FTT</th><th>출처 인사이트</th></tr>
-      <tr><td>세워 꽂는 홈</td><td>F06 · To 확장</td><td>I10 · 아이디어 1</td></tr>
-      <tr><td>꽂으면 그 기기와 이어짐</td><td>—</td><td>I08 · 아이디어 1, I10 · 아이디어 3</td></tr>
-      <tr><td>꽂아 둔 동안 충전</td><td>F06 · To 확장</td><td>I10 · 아이디어 2</td></tr>
-      <tr><td>끊기지 않는 소리, 알림은 테두리 빛</td><td>—</td><td>I03 · 요구사항 3 · 제약사항 1</td></tr>
-      <tr><td>입 모양과 맞는 소리</td><td>—</td><td>I05 · 요구사항 1 · 제약사항 1</td></tr>
-      <tr><td>무대 아래로 물러난 본체</td><td>F03 · 제약사항 2</td><td>—</td></tr>
+      <tr><td><small>Key Feature 01</small>세워 꽂는 홈</td><td>F06 · To 확장</td><td>I10 · 아이디어 1</td></tr>
+      <tr><td><small>Key Feature 02</small>꽂으면 그 기기와 이어짐</td><td>—</td><td>I08 · 아이디어 1, I10 · 아이디어 3</td></tr>
+      <tr><td><small>Key Feature 03</small>꽂아 둔 동안 충전</td><td>F06 · To 확장</td><td>I10 · 아이디어 2</td></tr>
+      <tr><td><small>Key Feature 04</small>끊기지 않는 소리, 알림은 테두리 빛</td><td>—</td><td>I03 · 요구사항 3 · 제약사항 1</td></tr>
+      <tr><td><small>Key Feature 05</small>입 모양과 맞는 소리</td><td>—</td><td>I05 · 요구사항 1 · 제약사항 1</td></tr>
+      <tr><td><small>Key Feature 06</small>무대 아래로 물러난 본체</td><td>F03 · 제약사항 2</td><td>—</td></tr>
     </table>
   </details>
 </section>
