@@ -141,8 +141,8 @@ h1,h2{letter-spacing:-0.025em}.num{letter-spacing:-0.02em}.hero .lead p{margin-t
     <p class="src">근거 I08 · 아이디어 1, I10 · 아이디어 3</p>
   </div>
   <div class="v">
-    <div class="frame"><img src="assets/pit_stage.jpg" alt="휴대폰을 꽂은 PIT" loading="lazy"></div>
-    <div class="row" id="docks"><button data-root="0" data-tempo="92" aria-pressed="false">내 휴대폰 꽂기</button><button data-root="5" data-tempo="118" aria-pressed="false">친구 휴대폰 꽂기</button></div>
+    <div class="frame"><img id="dockimg" src="assets/pit_stage.jpg" alt="휴대폰을 꽂은 PIT" loading="lazy" style="transition:opacity .28s"></div>
+    <div class="row" id="docks"><button data-root="0" data-tempo="92" data-src="assets/pit_stage.jpg" aria-pressed="false">내 휴대폰 꽂기</button><button data-root="5" data-tempo="118" data-src="assets/pit_stage_friend.jpg" aria-pressed="false">친구 휴대폰 꽂기</button></div>
     <p class="note" id="docknote">꽂으면 그 휴대폰의 음악이 난다.</p>
   </div>
 </section>
@@ -260,6 +260,7 @@ h1,h2{letter-spacing:-0.025em}.num{letter-spacing:-0.02em}.hero .lead p{margin-t
 <script>
 const press = (wrap, el) => wrap.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === el));
 const img = (s) => { const i = new Image(); i.src = s; return i; };
+new Image().src = 'assets/pit_stage_friend.jpg';
 const IM = { stage: img('assets/pit_stage.jpg'), call: img('assets/pit_call.jpg'), alert: img('assets/pit_alert.jpg') };
 
 // 앞면 테두리 길 (사진 좌표)
@@ -317,7 +318,7 @@ document.querySelectorAll('[data-orbit]').forEach((b) => b.addEventListener('cli
 
 // 02 꽂으면 그 기기의 소리
 const docks = document.getElementById('docks');
-docks.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; Sound.setRoot(+b.dataset.root); Sound.setTempo(+b.dataset.tempo); Sound.start(); press(docks, b); document.getElementById('docknote').textContent = b.textContent.replace(' 꽂기', '') + '의 음악으로 바로 넘어갔다.'; });
+docks.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const di = document.getElementById('dockimg'); di.style.opacity = 0; setTimeout(() => { di.src = b.dataset.src; di.style.opacity = 1; }, 280); Sound.setRoot(+b.dataset.root); Sound.setTempo(+b.dataset.tempo); Sound.start(); press(docks, b); document.getElementById('docknote').textContent = b.textContent.replace(' 꽂기', '') + '의 음악으로 바로 넘어갔다.'; });
 
 // 03 스크롤하면 배터리가 찬다
 const batt = document.getElementById('batt').parentNode;
