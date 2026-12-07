@@ -215,7 +215,7 @@ h1,h2{letter-spacing:-0.025em}.num{letter-spacing:-0.02em}.hero .lead p{margin-t
   <div class="grid">
     <div>
       <model-viewer id="mv2" src="assets/PIT.glb?v=5" camera-controls auto-rotate rotation-per-second="18deg" touch-action="pan-y" camera-orbit="-30deg 70deg 0.66m" field-of-view="26deg" shadow-intensity="0.9" exposure="0.9" environment-image="neutral" interaction-prompt="none" loading="lazy" alt="PIT 컬러웨이"></model-viewer>
-      <div class="row" id="colors"><button data-c="charcoal" aria-pressed="true">차콜</button><button data-c="burgundy" aria-pressed="false">버건디</button></div>
+      <div class="row" id="colors"><button data-c="charcoal" aria-pressed="true">차콜</button><button data-c="sand" aria-pressed="false">샌드</button></div>
     </div>
     <table>
       <tr><td>크기</td><td>폭 300 × 깊이 95 × 높이 60mm (가안)</td></tr>
@@ -340,7 +340,7 @@ Sound.onFrame((s) => { if (!mood) return; const ph = performance.now() / 1000 * 
   glow.style.setProperty('--go', Sound.on ? (0.58 + 0.24 * (0.5 - 0.5 * Math.cos(ph)) + 0.14 * s.bass).toFixed(3) : 0.7); });
 
 // 컬러웨이
-const CW = { charcoal: { Mat_Body: [0.018, 0.018, 0.020], Mat_Fabric: [0.10, 0.10, 0.105] }, burgundy: { Mat_Body: [0.115, 0.022, 0.034], Mat_Fabric: [0.21, 0.05, 0.07] } };
+const CW = { charcoal: { Mat_Body: [0.018, 0.018, 0.020], Mat_Fabric: [0.10, 0.10, 0.105] }, sand: { Mat_Body: [0.55, 0.45, 0.33], Mat_Fabric: [0.66, 0.56, 0.42] } };
 const paint = (mv, name) => { if (!mv.model) return; mv.model.materials.forEach((m) => { const c = CW[name][m.name]; if (c) m.pbrMetallicRoughness.setBaseColorFactor([c[0], c[1], c[2], 1]); }); };
 const mv2 = document.getElementById('mv2'), colors = document.getElementById('colors');
 colors.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; paint(mv2, b.dataset.c); press(colors, b); });
