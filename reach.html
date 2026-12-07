@@ -151,7 +151,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
     <p class="src">근거 F02 · 요구사항 1 · 2, I02 · 요구사항 2</p>
   </div>
   <div class="v">
-    <div id="shake"><model-viewer id="mv1" src="assets/REACH.glb?v=4" camera-controls auto-rotate rotation-per-second="24deg" touch-action="pan-y" camera-orbit="30deg 62deg 0.56m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" alt="REACH 3D 모델. 끌어서 돌려 볼 수 있다."></model-viewer></div>
+    <div id="shake"><model-viewer id="mv1" src="assets/REACH.glb?v=5" camera-controls auto-rotate rotation-per-second="24deg" touch-action="pan-y" camera-orbit="30deg 62deg 0.56m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" alt="REACH 3D 모델. 끌어서 돌려 볼 수 있다."></model-viewer></div>
     <p class="note">끌어서 돌려 볼 수 있다. 재생하면 저역에 맞춰 옆면이 떨린다.</p>
   </div>
 </section>
@@ -193,7 +193,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
   <h2>꺼 두어도, 한가운데 두고 싶은 물건.</h2>
   <div class="grid">
     <div>
-      <model-viewer id="mv2" src="assets/REACH.glb?v=4" camera-controls touch-action="pan-y" camera-orbit="-25deg 55deg 0.56m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" loading="lazy" alt="REACH 컬러웨이"></model-viewer>
+      <model-viewer id="mv2" src="assets/REACH.glb?v=5" camera-controls touch-action="pan-y" camera-orbit="-25deg 55deg 0.56m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" loading="lazy" alt="REACH 컬러웨이"></model-viewer>
       <div class="row" id="colors"><button data-c="sand" aria-pressed="true">샌드 베이지</button><button data-c="olive" aria-pressed="false">올리브</button></div>
       <p class="note">손이 닿는 테와 돌리는 판 옆면은 금속으로, 눈에 보이는 옆면은 굵은 직조 패브릭으로 감쌌다.</p>
       <p class="src">근거 F07 · 요구사항 1</p>
@@ -301,7 +301,7 @@ const onScroll = () => { const r = sky.getBoundingClientRect(), vh = innerHeight
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 // 3D: 빛 고리는 '알맞음' 하나만 보이게, 컬러웨이
-const CW = { sand: { Mat_Fabric: [0.62, 0.52, 0.40], Mat_Aluminum: [0.60, 0.60, 0.59], Mat_Grip: [0.50, 0.50, 0.49], Mat_Strap: [0.55, 0.45, 0.33], Mat_Rubber: [0.30, 0.27, 0.23] }, olive: { Mat_Fabric: [0.16, 0.19, 0.10], Mat_Aluminum: [0.20, 0.20, 0.20], Mat_Grip: [0.16, 0.16, 0.16], Mat_Strap: [0.13, 0.16, 0.08], Mat_Rubber: [0.06, 0.07, 0.05] } };
+const CW = {"sand": {"Mat_Fabric": [0.66, 0.5, 0.34], "Mat_Aluminum": [0.8, 0.79, 0.77], "Mat_Grip": [0.62, 0.53, 0.4], "Mat_Strap": [0.62, 0.46, 0.3], "Mat_Rubber": [0.3, 0.27, 0.23]}, "olive": {"Mat_Fabric": [0.2, 0.24, 0.12], "Mat_Aluminum": [0.22, 0.22, 0.22], "Mat_Grip": [0.2, 0.2, 0.19], "Mat_Strap": [0.17, 0.21, 0.1], "Mat_Rubber": [0.06, 0.07, 0.05]}};
 function prep(mv) { mv.model.materials.forEach((m) => { if (m.name === 'Mat_Ring_Low' || m.name === 'Mat_Ring_High') { m.setAlphaMode('BLEND'); m.pbrMetallicRoughness.setBaseColorFactor([0, 0, 0, 0]); m.setEmissiveFactor([0, 0, 0]); } }); }
 function paint(mv, name) { if (!mv.model) return; mv.model.materials.forEach((m) => { const c = CW[name][m.name]; if (c) m.pbrMetallicRoughness.setBaseColorFactor([c[0], c[1], c[2], 1]); }); }
 document.querySelectorAll('model-viewer').forEach((mv) => mv.addEventListener('load', () => prep(mv)));
