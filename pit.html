@@ -59,7 +59,7 @@ model-viewer{width:100%;height:min(62svh,560px);background:radial-gradient(60% 5
 @keyframes run{to{transform:translateX(140px)}}
 
 .glow{position:relative}
-.glow::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 42%,var(--g,#ff9a3c),transparent 70%);mix-blend-mode:color;opacity:var(--go,0);transition:opacity .5s;pointer-events:none}
+.glow::after{content:"";position:absolute;inset:0;background:var(--g,#ff9a3c);-webkit-mask:url(assets/pit_glow_mask.png) center/100% 100% no-repeat;mask:url(assets/pit_glow_mask.png) center/100% 100% no-repeat;mix-blend-mode:color;opacity:var(--go,0);transition:opacity .5s;pointer-events:none}
 
 .design{display:block}
 .design .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:start;margin-top:36px}
@@ -331,10 +331,10 @@ syncb.addEventListener('click', (e) => { const b = e.target.closest('button'); i
 
 // 06 뒤 모서리 빛
 const moods = document.getElementById('moods'), glow = document.getElementById('glow');
-const MOOD = { slow: [[255, 178, 107], [255, 128, 122]], fast: [[111, 182, 255], [156, 128, 255]] }; let mood = '';
+const MOOD = { slow: [[255, 178, 107], [255, 128, 122]], fast: [[255, 255, 255], [176, 226, 255]] }; let mood = '';
 moods.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; mood = b.dataset.m; Sound.setTempo(+b.dataset.tempo); press(moods, b);
   if (mood) Sound.start(); else glow.style.setProperty('--go', 0);
-  document.getElementById('moodnote').textContent = mood === 'slow' ? '느린 곡. 따뜻한 색이 박자에 맞춰 천천히 숨 쉬듯 바뀐다.' : mood === 'fast' ? '빠른 곡. 시원한 색이 박자에 맞춰 부드럽게 바뀐다.' : '영상을 볼 때는 빛이 움직이지 않는다.'; });
+  document.getElementById('moodnote').textContent = mood === 'slow' ? '느린 곡. 따뜻한 색이 박자에 맞춰 천천히 숨 쉬듯 바뀐다.' : mood === 'fast' ? '빠른 곡. 흰색과 아이스 블루가 박자에 맞춰 부드럽게 오간다.' : '영상을 볼 때는 빛이 움직이지 않는다.'; });
 Sound.onFrame((s) => { if (!mood) return; const ph = performance.now() / 1000 * (Sound.tempo / 60) * Math.PI, k = 0.5 - 0.5 * Math.cos(ph / 4), [a, b] = MOOD[mood];
   glow.style.setProperty('--g', `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',')})`);
   glow.style.setProperty('--go', Sound.on ? (0.58 + 0.24 * (0.5 - 0.5 * Math.cos(ph)) + 0.14 * s.bass).toFixed(3) : 0.7); });
