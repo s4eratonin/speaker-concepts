@@ -76,7 +76,7 @@ details{margin-top:34px}summary{cursor:pointer;color:var(--amber)}
 .bar button{background:var(--amber);color:#1b120c;border:0;border-radius:999px;padding:10px 26px;font-weight:600;min-width:86px}
 .bar input{flex:1;max-width:240px;accent-color:var(--amber)}
 .bar span{font-size:14px;color:var(--dim)}
-.bar a{margin-left:auto;color:var(--ivory);font-size:15px}
+.bar a{margin-left:auto;color:var(--ivory);font-size:15px}.bar a + a{margin-left:22px}
 @media (max-width:820px){.scene,.design .grid{grid-template-columns:1fr}.scene{min-height:0;padding:72px 20px}.day{grid-template-columns:1fr 1fr}.bar span{display:none}.stagewrap canvas{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.lane i{animation:none}html{scroll-behavior:auto}}
 </style>
@@ -84,7 +84,7 @@ details{margin-top:34px}summary{cursor:pointer;color:var(--amber)}
 <body>
 
 <header class="hero">
-  <nav><span>CONCEPT 1 · PIT</span><a href="reach.html">CONCEPT 2 · REACH 보기</a></nav>
+  <nav><a href="index.html">처음 화면으로</a><span>CONCEPT 1 · PIT</span><a href="reach.html">REACH 보기</a></nav>
   <div class="lead">
     <h1>꽂으면, 극장.</h1>
     <p>휴대폰을 윗면 홈에 세워 꽂으면 받침과 충전, 연결이 한 번에 되고 소리는 화면 바로 아래에서 나서, 따로 준비하지 않아도 책상이 작은 극장이 된다.</p>
@@ -227,7 +227,7 @@ details{margin-top:34px}summary{cursor:pointer;color:var(--amber)}
   <button data-play aria-pressed="false">재생</button>
   <input data-vol type="range" min="0" max="100" value="60" aria-label="음량">
   <span>페이지 안에서 합성한 음악</span>
-  <a href="reach.html">REACH 보기</a>
+  <a href="index.html">처음 화면</a><a href="reach.html">REACH 보기</a>
 </div>
 
 <script>
