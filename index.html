@@ -16,7 +16,7 @@ a:focus-visible{outline:3px solid #f3b56f;outline-offset:3px}
 .cmp > p{text-align:center;color:#6f6b5c;margin-top:14px;font-size:17px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(16px,4vw,56px);margin-top:clamp(36px,6vw,72px);text-align:center}
 .cols img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
-.dots{display:flex;justify-content:center;gap:10px;margin-top:18px}.dots i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:18px}.dots button{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.18);cursor:pointer;padding:0}.dots button[aria-pressed=true]{outline:2px solid #25241d;outline-offset:3px}.cn{font-size:14.5px;color:#6f6b5c;margin-top:10px}
 .nm{font-size:clamp(24px,3vw,36px);font-weight:900;letter-spacing:-0.03em;margin-top:16px}.nm.pt{font-family:"Hahmlet",serif;letter-spacing:0}
 .tag{color:#4a483c;font-size:16px;margin-top:4px}
 .go{display:inline-block;margin-top:16px;padding:10px 22px;border-radius:999px;background:#25241d;color:#f3ede1;text-decoration:none;font-weight:700;font-size:15.5px}
@@ -39,8 +39,8 @@ body{letter-spacing:-0.012em}.split p{line-height:1.65;margin-top:16px}.split sp
   <h1>두 스피커 비교하기</h1>
   <p>어디에 두고 누구와 듣는지에 따라 고른다.</p>
   <div class="cols">
-    <div><img src="assets/pit_stage.jpg" alt="휴대폰을 꽂은 PIT"><div class="dots" aria-label="색: 차콜, 버건디"><i style="background:#2b2c30"></i><i style="background:#6d2433"></i></div><div class="nm pt">PIT</div><div class="tag">꽂아 보는 스피커</div><a class="go" href="pit.html">PIT 자세히 보기</a></div>
-    <div><img src="assets/reach_quarter.jpg" alt="REACH"><div class="dots" aria-label="색: 샌드 베이지, 올리브"><i style="background:#c8b08a"></i><i style="background:#565c40"></i></div><div class="nm">REACH</div><div class="tag">닿는 거리가 보이는 스피커</div><a class="go" href="reach.html">REACH 자세히 보기</a></div>
+    <div><img src="assets/pit_stage.jpg" alt="휴대폰을 꽂은 PIT"><div class="dots"><button style="background:#2b2c30" data-src="assets/pit_stage.jpg" aria-pressed="true" aria-label="차콜"></button><button style="background:#6d2433" data-src="assets/pit_stage_burgundy.jpg" aria-pressed="false" aria-label="버건디"></button></div><div class="cn">차콜</div><div class="nm pt">PIT</div><div class="tag">꽂아 보는 스피커</div><a class="go" href="pit.html">PIT 자세히 보기</a></div>
+    <div><img src="assets/reach_quarter.jpg" alt="REACH"><div class="dots"><button style="background:#c8b08a" data-src="assets/reach_quarter.jpg" aria-pressed="true" aria-label="샌드 베이지"></button><button style="background:#565c40" data-src="assets/reach_quarter_olive.jpg" aria-pressed="false" aria-label="올리브"></button></div><div class="cn">샌드 베이지</div><div class="nm">REACH</div><div class="tag">닿는 거리가 보이는 스피커</div><a class="go" href="reach.html">REACH 자세히 보기</a></div>
 
     <div class="rowh">두는 곳</div>
     <div class="big">책상 위</div><div class="big">자리 한가운데</div>
@@ -74,4 +74,5 @@ body{letter-spacing:-0.012em}.split p{line-height:1.65;margin-top:16px}.split sp
     <div class="v">무광 수지, 직조 패브릭<small>차콜, 버건디</small></div><div class="v">알루미늄, 굵은 직조 패브릭<small>샌드 베이지, 올리브</small></div>
   </div>
 </main>
+<script>document.querySelectorAll('.dots button').forEach((b)=>b.addEventListener('click',()=>{const col=b.closest('.cols > div');col.querySelector('img').src=b.dataset.src;col.querySelector('.cn').textContent=b.getAttribute('aria-label');b.parentNode.querySelectorAll('button').forEach((x)=>x.setAttribute('aria-pressed',x===b));}));new Image().src='assets/pit_stage_burgundy.jpg';new Image().src='assets/reach_quarter_olive.jpg';</script>
 </body></html>
