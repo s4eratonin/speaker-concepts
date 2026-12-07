@@ -60,7 +60,7 @@ model-viewer{width:100%;height:min(62svh,560px);background:radial-gradient(60% 5
 @keyframes run{to{transform:translateX(140px)}}
 
 .glow{position:relative}
-.glow::after{content:"";position:absolute;inset:0;background:var(--g,#ff9a3c);-webkit-mask:url(assets/pit_glow_mask.png) center/100% 100% no-repeat;mask:url(assets/pit_glow_mask.png) center/100% 100% no-repeat;mix-blend-mode:color;opacity:var(--go,0);transition:opacity .5s;pointer-events:none}
+.glow::after{content:"";position:absolute;inset:0;background:var(--g,#ff9a3c);-webkit-mask:url(assets/pit_glow_mask.png?v=2) center/100% 100% no-repeat;mask:url(assets/pit_glow_mask.png?v=2) center/100% 100% no-repeat;mix-blend-mode:color;opacity:var(--go,0);transition:opacity .5s;pointer-events:none}
 
 .design{display:block}
 .design .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:start;margin-top:36px}
@@ -225,7 +225,7 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
     <p class="src">근거 F03 · 제약사항 2, I05 · 요구사항 1</p>
   </div>
   <div class="v">
-    <div class="frame glow" id="glow"><img src="assets/pit_tablet.jpg" alt="패드를 꽂고 영상을 보는 PIT. 뒤 모서리 빛이 벽에 번진다." loading="lazy"></div>
+    <div class="frame glow" id="glow"><img src="assets/pit_tablet.jpg?v=2" alt="패드를 꽂고 영상을 보는 PIT. 뒤 모서리 빛이 벽에 번진다." loading="lazy"></div>
     <div class="row" id="moods"><button data-m="" data-tempo="92" aria-pressed="true">영상 볼 때</button><button data-m="slow" data-tempo="72" aria-pressed="false">느린 곡</button><button data-m="fast" data-tempo="132" aria-pressed="false">빠른 곡</button></div>
     <p class="note" id="moodnote">영상을 볼 때는 빛이 움직이지 않는다.</p>
   </div>
