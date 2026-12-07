@@ -107,7 +107,7 @@ details > p{font-size:17px !important;line-height:1.8;max-width:34em;margin:22px
 .bar{padding-top:13px;padding-bottom:13px}.bar a{white-space:nowrap}.bar input{min-width:60px}.bar span{letter-spacing:0}
 @media (max-width:820px){.bar{gap:12px}.bar a + a{margin-left:14px}.bar a{font-size:14px}.scene{padding-top:76px;padding-bottom:76px}.scene .t p{font-size:17px}.trace th:first-child,.trace td:first-child{width:50%}.trace td{font-size:14.5px;padding:16px 10px 16px 0}.day{gap:22px 18px;margin-top:52px}details{margin-top:52px}}
 h1{font-weight:900;letter-spacing:-0.04em}h2{letter-spacing:-0.035em;line-height:1.28}.num{letter-spacing:-0.03em;font-weight:900}.hero .lead p{margin-top:22px}
-.glow2{position:relative}.glow2::after{content:"";position:absolute;inset:0;background:var(--g,#ffb26b);-webkit-mask:url(assets/pit_dock_glow.png?v=2) center/100% 100% no-repeat;mask:url(assets/pit_dock_glow.png?v=2) center/100% 100% no-repeat;mix-blend-mode:screen;opacity:var(--go,0);transition:opacity .5s;pointer-events:none}
+.glow2{position:relative}.glow2::after{content:"";position:absolute;inset:0;background:var(--g,#ffb26b);-webkit-mask:url(assets/pit_dock_glow.png?v=3) center/100% 100% no-repeat;mask:url(assets/pit_dock_glow.png?v=3) center/100% 100% no-repeat;mix-blend-mode:screen;opacity:var(--go,0);transition:opacity .5s;pointer-events:none}
 .v .note{min-height:3.3em}
 .grps{display:grid;gap:14px;margin-top:26px}
 .grp{display:grid;grid-template-columns:11.5em 1fr;gap:14px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
@@ -156,8 +156,8 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
       <div><dt>E</dt><dd>꽂는 동작 하나로 받침 · 충전 · 연결이 끝나므로</dd></div>
       <div><dt>V</dt><dd>따로 준비하지 않아도 책상이 작은 극장이 됨</dd></div>
     </dl>
-    <p class="bign">1<small>번</small></p>
-    <p class="bigc">세우고, 충전선을 꽂고, 연결하던 세 번의 준비가 꽂는 한 번이 된다.</p>
+    <p class="bign">1<small>단계</small></p>
+    <p class="bigc">세우기, 충전선 꽂기, 연결하기로 모두 3단계였던 볼 준비가 꽂기 1단계로 줄어든다.</p>
     <p class="src">근거 F06 · To 확장, I10 · 아이디어 1</p>
   </div>
   <div class="v">
@@ -191,8 +191,8 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
     <p class="src">근거 I08 · 아이디어 1, I10 · 아이디어 3</p>
   </div>
   <div class="v">
-    <div class="frame glow2" id="dglow"><img id="dockimg" src="assets/pit_stage.jpg" alt="휴대폰을 꽂은 PIT" loading="lazy" style="transition:opacity .28s"><canvas id="dockfx" width="1600" height="1195" aria-hidden="true"></canvas></div>
-    <div class="row" id="docks"><button data-root="0" data-tempo="92" data-src="assets/pit_stage.jpg" aria-pressed="false">내 휴대폰 꽂기</button><button data-root="5" data-tempo="126" data-src="assets/pit_stage_friend.jpg?v=2" aria-pressed="false">친구 휴대폰 꽂기</button></div>
+    <div class="frame glow2" id="dglow"><img id="dockimg" src="assets/pit_stage.jpg?v=5" alt="휴대폰을 꽂은 PIT" loading="lazy" style="transition:opacity .28s"><canvas id="dockfx" width="1600" height="1195" aria-hidden="true"></canvas></div>
+    <div class="row" id="docks"><button data-root="0" data-tempo="92" data-src="assets/pit_stage.jpg?v=5" aria-pressed="false">내 휴대폰 꽂기</button><button data-root="5" data-tempo="126" data-src="assets/pit_stage_friend.jpg?v=5" aria-pressed="false">친구 휴대폰 꽂기</button></div>
     <p class="note" id="docknote">꽂으면 그 휴대폰의 음악이 난다.</p>
   </div>
 </section>
@@ -330,8 +330,8 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
 <script>
 const press = (wrap, el) => wrap.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === el));
 const img = (s) => { const i = new Image(); i.src = s; return i; };
-new Image().src = 'assets/pit_stage_friend.jpg?v=2';
-const IM = { tablet: img('assets/pit_tablet.jpg?v=2'), stage: img('assets/pit_stage.jpg'), call: img('assets/pit_call.jpg?v=2'), alert: img('assets/pit_alert.jpg') };
+new Image().src = 'assets/pit_stage_friend.jpg?v=5';
+const IM = { tablet: img('assets/pit_tablet.jpg?v=2'), stage: img('assets/pit_stage.jpg?v=5'), call: img('assets/pit_call.jpg?v=5'), alert: img('assets/pit_alert.jpg?v=5') };
 
 // 앞면 테두리 길 (사진 좌표)
 const X0 = 168.7, X1 = 1423.3, Y0 = 606.7, Y1 = 858.7, R = 25.3, PTS = [];
@@ -343,7 +343,7 @@ const X0 = 168.7, X1 = 1423.3, Y0 = 606.7, Y1 = 858.7, R = 25.3, PTS = [];
 })();
 
 function Stage(cv, o) {
-  o = Object.assign({ im: null, wave: { x: 614, y: 508, dx: 11.2, w: 6, h: 70 }, fab: [X0 + 8, Y0 + 8, X1 - 8, Y1 - 8] }, o);
+  o = Object.assign({ im: null, wave: { x: 548, y: 505, dx: 15, w: 8, h: 95 }, fab: [X0 + 8, Y0 + 8, X1 - 8, Y1 - 8] }, o);
   const c = cv.getContext('2d'), st = { mode: 'none', t0: 0, level: 0, bass: 0 };
   const stroke = (a, b, alpha) => {            // PTS[a..b] 구간을 빛으로
     if (alpha <= 0.01) return; c.beginPath();
@@ -396,7 +396,7 @@ document.querySelectorAll('[data-orbit]').forEach((b) => b.addEventListener('cli
     const on = lv > 0.01 || bs > 0.02;
     if (on || was) {
       c.clearRect(0, 0, 1600, 1195);
-      if (lv > 0.01) { c.fillStyle = 'rgba(255,246,230,.9)'; for (let i = 0; i < 34; i++) { const h = 6 + lv * 70 * (0.35 + 0.65 * Math.abs(Math.sin(i * 1.7 + now / 180))); c.fillRect(614 + i * 11.2, 508 - h, 6, h); } }
+      if (lv > 0.01) { c.fillStyle = 'rgba(255,246,230,.9)'; for (let i = 0; i < 34; i++) { const h = 6 + lv * 95 * (0.35 + 0.65 * Math.abs(Math.sin(i * 1.7 + now / 180))); c.fillRect(548 + i * 15, 505 - h, 8, h); } }
       if (bs > 0.02) { const g = c.createRadialGradient(796, 733, 20, 796, 733, 560 + bs * 160); g.addColorStop(0, `rgba(255,214,170,${0.20 * bs})`); g.addColorStop(1, 'rgba(255,214,170,0)'); c.fillStyle = g; c.fillRect(X0 + 8, Y0 + 8, X1 - X0 - 16, Y1 - Y0 - 16); }
     }
     was = on; requestAnimationFrame(draw);
