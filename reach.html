@@ -95,6 +95,7 @@ h1{letter-spacing:-0.05em}h2{letter-spacing:-0.045em}.state{margin-top:22px}.her
 p,.note,.v small,.day span{text-wrap:pretty}.hero p{max-width:34em;text-wrap:balance}
 .kfn{font-size:15px;font-weight:600;letter-spacing:0;color:var(--olive);margin:0 0 14px;max-width:none}.scene .t .kfn{margin-top:0;font-size:15px;line-height:1.4;color:var(--olive)}.row a.pill{border:1.5px dashed var(--ink);border-radius:999px;padding:11px 20px;font-size:16px;line-height:1.3;color:var(--ink);text-decoration:none;font-weight:500}
 h1{font-size:clamp(36px,4.6vw,70px)}
+.row.view{margin:0 0 20px}.board[hidden],model-viewer[hidden]{display:none}#mv0{max-width:min(100%,640px);height:auto;aspect-ratio:1;margin:0 auto;display:block}#mv0[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -119,10 +120,12 @@ h1{font-size:clamp(36px,4.6vw,70px)}
     <p class="src">근거 I02 · 요구사항 1 · 2</p>
   </div>
   <div class="v">
+    <div class="row view" id="view1"><button data-view="top" aria-pressed="true">위에서 본 자리</button><button data-view="3d" aria-pressed="false">3D 모델</button></div>
     <div class="board" id="b1"></div>
+    <model-viewer id="mv0" hidden src="assets/REACH.glb?v=7" camera-controls touch-action="pan-y" camera-orbit="0deg 34deg 0.5m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" alt="REACH 3D 모델. 막대를 움직이면 윗면의 빛 고리가 바뀐다."></model-viewer>
     <div class="state" id="s1"></div>
     <div class="row"><input id="vol1" type="range" min="0" max="100" value="30" aria-label="판 돌리기 (음량)"></div>
-    <p class="note">가운데 판을 끌어 돌리거나 막대를 움직인다. 원이 맨 뒷사람에게 닿으면 알맞다.</p>
+    <p class="note" id="note1">가운데 판을 끌어 돌리거나 막대를 움직인다. 원이 맨 뒷사람에게 닿으면 알맞다.</p>
   </div>
 </section>
 
@@ -151,7 +154,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
     <p class="src">근거 F02 · 요구사항 1 · 2, I02 · 요구사항 2</p>
   </div>
   <div class="v">
-    <div id="shake"><model-viewer id="mv1" src="assets/REACH.glb?v=6" camera-controls auto-rotate rotation-per-second="24deg" touch-action="pan-y" camera-orbit="30deg 62deg 0.56m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" alt="REACH 3D 모델. 끌어서 돌려 볼 수 있다."></model-viewer></div>
+    <div id="shake"><model-viewer id="mv1" src="assets/REACH.glb?v=7" camera-controls auto-rotate rotation-per-second="24deg" touch-action="pan-y" camera-orbit="30deg 62deg 0.56m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" alt="REACH 3D 모델. 끌어서 돌려 볼 수 있다."></model-viewer></div>
     <p class="note">끌어서 돌려 볼 수 있다. 재생하면 저역에 맞춰 옆면이 떨린다.</p>
   </div>
 </section>
@@ -193,7 +196,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
   <h2>꺼 두어도, 한가운데 두고 싶은 물건.</h2>
   <div class="grid">
     <div>
-      <model-viewer id="mv2" src="assets/REACH.glb?v=6" camera-controls touch-action="pan-y" camera-orbit="-25deg 55deg 0.56m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" loading="lazy" alt="REACH 컬러웨이"></model-viewer>
+      <model-viewer id="mv2" src="assets/REACH.glb?v=7" camera-controls touch-action="pan-y" camera-orbit="-25deg 55deg 0.56m" field-of-view="26deg" shadow-intensity="0.8" exposure="0.85" environment-image="neutral" interaction-prompt="none" loading="lazy" alt="REACH 컬러웨이"></model-viewer>
       <div class="row" id="colors"><button data-c="sand" aria-pressed="true">샌드 베이지</button><button data-c="olive" aria-pressed="false">올리브</button></div>
       <p class="note">손이 닿는 테와 돌리는 판 옆면은 금속으로, 눈에 보이는 옆면은 굵은 직조 패브릭으로 감쌌다.</p>
       <p class="src">근거 F07 · 요구사항 1</p>
@@ -274,6 +277,22 @@ function Board(el, stateEl, opts) {
   }
   boards.push(draw); draw();
 }
+// 3D 모델의 빛 고리: 86칸 가운데 켜진 칸 수와 색을 음량 판과 똑같이 맞춘다
+const NSEG = 86, C3 = { low: { c: [0.80, 0.50, 0.20, 1], e: [0.90, 0.50, 0.12] }, ok: { c: [0.34, 0.62, 0.42, 1], e: [0.25, 0.70, 0.38] }, high: { c: [0.78, 0.30, 0.25, 1], e: [0.90, 0.25, 0.20] }, off: { c: [0.74, 0.71, 0.64, 1], e: [0.16, 0.14, 0.10] } };
+function ring3d() {
+  const L = farLevel(), k = kind(L), n = Math.max(1, Math.min(NSEG, Math.round(L * NSEG)));
+  document.querySelectorAll('model-viewer').forEach((mv) => {
+    if (!mv.model) return;
+    if (!mv._seg) { mv._seg = mv.model.materials.filter((m) => m.name.startsWith('Mat_Seg_')).sort((a, b) => (a.name < b.name ? -1 : 1)); mv._k = null; mv._n = 0; }
+    if (mv._k === k && mv._n === n) return;
+    const from = mv._k === k ? Math.min(mv._n, n) : 0, to = mv._k === k ? Math.max(mv._n, n) : NSEG;
+    for (let i = from; i < to && i < mv._seg.length; i++) { const p = i < n ? C3[k] : C3.off; mv._seg[i].pbrMetallicRoughness.setBaseColorFactor(p.c); mv._seg[i].setEmissiveFactor(p.e); }
+    mv._k = k; mv._n = n;
+  });
+}
+boards.push(ring3d);
+const view1 = document.getElementById('view1'), mv0 = document.getElementById('mv0'), b1 = document.getElementById('b1');
+view1.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d3 = b.dataset.view === '3d'; b1.hidden = d3; mv0.hidden = !d3; press(view1, b); document.getElementById('note1').textContent = d3 ? '막대를 움직이면 윗면의 빛 고리가 길어지고 색이 바뀐다. 모델은 끌어서 돌려 볼 수 있다.' : '가운데 판을 끌어 돌리거나 막대를 움직인다. 원이 맨 뒷사람에게 닿으면 알맞다.'; });
 const vol1 = document.getElementById('vol1');
 function setV(v) { ST.v = Math.max(0.02, Math.min(1, v)); Sound.setVolume(ST.v); vol1.value = Math.round(ST.v * 100); boards.forEach((f) => f()); }
 Board(document.getElementById('b1'), document.getElementById('s1'), { drag: true });
@@ -302,7 +321,7 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 // 3D: 빛 고리는 '알맞음' 하나만 보이게, 컬러웨이
 const CW = {"sand": {"Mat_Fabric": [0.66, 0.5, 0.34], "Mat_Aluminum": [0.6, 0.6, 0.59], "Mat_Grip": [0.6, 0.5, 0.36], "Mat_Strap": [0.62, 0.46, 0.3], "Mat_Rubber": [0.3, 0.27, 0.23]}, "olive": {"Mat_Fabric": [0.2, 0.24, 0.12], "Mat_Aluminum": [0.22, 0.22, 0.22], "Mat_Grip": [0.2, 0.2, 0.19], "Mat_Strap": [0.17, 0.21, 0.1], "Mat_Rubber": [0.06, 0.07, 0.05]}};
-function prep(mv) { mv.model.materials.forEach((m) => { if (m.name === 'Mat_Ring_Low' || m.name === 'Mat_Ring_High') { m.setAlphaMode('BLEND'); m.pbrMetallicRoughness.setBaseColorFactor([0, 0, 0, 0]); m.setEmissiveFactor([0, 0, 0]); } }); }
+function prep(mv) { mv._seg = null; ring3d(); }
 function paint(mv, name) { if (!mv.model) return; mv.model.materials.forEach((m) => { const c = CW[name][m.name]; if (c) m.pbrMetallicRoughness.setBaseColorFactor([c[0], c[1], c[2], 1]); }); }
 document.querySelectorAll('model-viewer').forEach((mv) => mv.addEventListener('load', () => prep(mv)));
 const mv2 = document.getElementById('mv2'), colors = document.getElementById('colors');
