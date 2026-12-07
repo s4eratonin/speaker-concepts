@@ -132,7 +132,7 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
 .bign{font-size:clamp(56px,7.5vw,108px);font-weight:800;line-height:1;letter-spacing:-0.04em;margin:30px 0 0;max-width:none;color:inherit}.bign small{font-size:.32em;font-weight:700;margin-left:.15em;letter-spacing:0}.scene .t p.bign{font-size:clamp(56px,7.5vw,108px);line-height:1;margin-top:30px;color:inherit}
 .scene .t p.bigc{font-size:15px;line-height:1.6;margin-top:10px;color:var(--dim)}
 #mvb{width:100%;height:min(52svh,460px)}
-.merge{list-style:none;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 0;padding:0}.merge li{border:1.5px solid #6a5444;border-radius:999px;padding:9px 18px;font-size:15.5px;font-weight:600;opacity:.4;transition:opacity .3s,background .3s,color .3s}.merge li.on{opacity:1;background:var(--amber);color:#17100c;border-color:var(--amber)}
+.merge{list-style:none;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 14px;padding:0}.merge li{border:1.5px solid #6a5444;border-radius:999px;padding:9px 18px;font-size:15.5px;font-weight:600;opacity:.4;transition:opacity .3s,background .3s,color .3s}.merge li.on{opacity:1;background:var(--amber);color:#17100c;border-color:var(--amber)}
 </style>
 </head>
 <body>
@@ -161,9 +161,9 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
     <p class="src">근거 F06 · To 확장, I10 · 아이디어 1</p>
   </div>
   <div class="v">
-    <model-viewer id="mvb" src="assets/PIT-refined.glb?v=1" touch-action="pan-y" camera-orbit="-30deg 80deg 115%" field-of-view="26deg" shadow-intensity="0.75" shadow-softness="0.85" exposure="1.15" environment-image="neutral" interaction-prompt="none" interpolation-decay="120" alt="PIT 3D 모델. 스크롤하면 돌아서 윗면의 홈이 보인다."></model-viewer>
     <ul class="merge" id="merge"><li>받침</li><li>충전</li><li>연결</li></ul>
-    <p class="note">스크롤하면 모델이 돌아 윗면 뒤쪽의 홈이 보이고, 꽂는 동작 하나에 세 가지가 차례로 켜진다.</p>
+    <model-viewer id="mvb" src="assets/PIT-refined.glb?v=1" touch-action="pan-y" camera-orbit="-30deg 80deg 115%" field-of-view="26deg" shadow-intensity="0.75" shadow-softness="0.85" exposure="1.15" environment-image="neutral" interaction-prompt="none" interpolation-decay="120" alt="PIT 3D 모델. 스크롤하면 돌아서 윗면의 홈이 보인다."></model-viewer>
+    <p class="note">스크롤하면 꽂는 동작 하나에 세 가지가 차례로 켜지고, 모델이 돌아 윗면 뒤쪽의 홈이 보인다.</p>
   </div>
 </section>
 
@@ -404,6 +404,13 @@ function photoFx(id, w, fab) {
 }
 photoFx('dockfx', { x: 548, y: 505, dx: 15, w: 8, h: 95 }, [X0 + 8, Y0 + 8, X1 - 8, Y1 - 8]);
 photoFx('glowfx', { x: 532, y: 622, dx: 16, w: 9, h: 110 }, [236, 760, 1366, 958]);
+// Big Idea: 스크롤하면 꽂는 동작 하나에 받침 · 충전 · 연결이 차례로 켜지고, 모델이 돌아 윗면의 홈이 보인다
+(function () {
+  const sec = document.getElementById('bigidea'), mv = document.getElementById('mvb'), li = document.querySelectorAll('#merge li');
+  const on = () => { const r = sec.getBoundingClientRect(), vh = innerHeight, p = Math.max(0, Math.min(1, (vh * 0.75 - r.top) / (vh * 0.7)));
+    mv.cameraOrbit = `${(-30 + 55 * p).toFixed(1)}deg ${(80 - 42 * p).toFixed(1)}deg 115%`; li.forEach((x, i) => x.classList.toggle('on', p > 0.35 + i * 0.2)); };
+  addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); on();
+})();
 const docks = document.getElementById('docks');
 docks.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const di = document.getElementById('dockimg'); di.style.opacity = 0; setTimeout(() => { di.src = b.dataset.src; di.style.opacity = 1; }, 280); dock = +b.dataset.root ? 'fast' : 'slow'; Sound.setTempo(+b.dataset.tempo); Sound.setSong(+b.dataset.root ? 1 : 0); Sound.start(); press(docks, b); document.getElementById('docknote').textContent = +b.dataset.root ? '친구 휴대폰의 밝고 빠른 곡. 뒤쪽 빛은 옅은 흰빛.' : '내 휴대폰의 차분하고 느린 곡. 뒤쪽 빛은 따뜻한 색.'; });
 
