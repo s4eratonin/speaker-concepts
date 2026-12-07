@@ -173,7 +173,7 @@ h1,h2{letter-spacing:-0.025em}.num{letter-spacing:-0.02em}.hero .lead p{margin-t
     <div class="row" id="lights">
       <button data-mode="saved" aria-pressed="false">저장된 번호의 전화</button>
       <button data-mode="unknown" aria-pressed="false">모르는 번호의 전화</button>
-      <button data-mode="alert" aria-pressed="false">알림 · 촬영음</button>
+      <button data-mode="alert" aria-pressed="false">멀티태스킹 피드백 (알림음 · 촬영음 등)</button>
       <button data-mode="none" aria-pressed="false">받기 · 끊기</button>
     </div>
     <p class="note" id="lightnote">재생을 누른 채로 눌러 보면, 음악이 끊기지 않는 것을 들을 수 있다.</p>
@@ -231,7 +231,7 @@ h1,h2{letter-spacing:-0.025em}.num{letter-spacing:-0.02em}.hero .lead p{margin-t
   </div>
   <div class="day">
     <div><b>아침</b><span>책상에 둔 채로 휴대폰을 꽂는다. 음악이 이어지고 충전이 시작된다.</span></div>
-    <div><b>낮</b><span>알림이 오면 테두리가 2초 켜진다. 음악은 그대로다.</span></div>
+    <div><b>낮</b><span>알림이 오면 테두리가 1.5초 켜진다. 음악은 그대로다.</span></div>
     <div><b>저녁</b><span>패드를 꽂고 영화를 본다. 뒤쪽 벽에 빛이 번진다.</span></div>
     <div><b>이동</b><span>손잡이 홈에 손가락을 걸어 거실로 들고 간다.</span></div>
   </div>
@@ -296,7 +296,7 @@ function Stage(cv) {
     }
     if (m === 'saved') { const head = Math.floor(((t * 0.32) % 1) * 480); for (let k = 0; k < 24; k++) stroke(head - (k + 1) * 4, head - k * 4, Math.pow(1 - k / 24, 1.4)); }
     else if (m === 'unknown') { const a = 0.3 + 0.7 * (0.5 - 0.5 * Math.cos(t * 2.8)); stroke(196, 232, a); stroke(436, 472, a); }
-    else if (m === 'alert') { const a = t < 0.25 ? t / 0.25 : t < 1.6 ? 1 : Math.max(0, 1 - (t - 1.6) / 0.4); stroke(0, 480, a); if (t > 2) { st.mode = 'none'; st.onEnd && st.onEnd(); } }
+    else if (m === 'alert') { const a = t < 0.2 ? t / 0.2 : t < 1.2 ? 1 : Math.max(0, 1 - (t - 1.2) / 0.3); stroke(0, 480, a); if (t > 1.5) { st.mode = 'none'; st.onEnd && st.onEnd(); } }
     c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
@@ -308,7 +308,7 @@ const hero = Stage(document.getElementById('hero')), sim = Stage(document.getEle
 document.getElementById('hero').addEventListener('click', Sound.toggle);
 
 // 04 테두리 빛
-const LN = { saved: '빛이 테두리를 계속 돈다. 받거나 끊기면 꺼진다.', unknown: '양옆만 천천히 밝아졌다 어두워진다.', alert: '테두리 전체가 2초 켜졌다 꺼진다. 전화가 아닌 소리는 모두 같은 빛이다.', none: '빛이 꺼졌고, 그동안 영화는 멈추지 않았다.' };
+const LN = { saved: '빛이 테두리를 계속 돈다. 받거나 끊기면 꺼진다.', unknown: '양옆만 천천히 밝아졌다 어두워진다.', alert: '테두리 전체가 1.5초 켜졌다 꺼진다. 전화가 아닌 소리는 모두 같은 빛이다.', none: '빛이 꺼졌고, 그동안 영화는 멈추지 않았다.' };
 const lights = document.getElementById('lights'), ln = document.getElementById('lightnote');
 lights.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; sim.set(b.dataset.mode); press(lights, b); ln.textContent = LN[b.dataset.mode]; });
 sim.onEnd = () => { press(lights, null); };
