@@ -142,7 +142,7 @@ h1,h2{letter-spacing:-0.025em}.num{letter-spacing:-0.02em}.hero .lead p{margin-t
   </div>
   <div class="v">
     <div class="frame"><img id="dockimg" src="assets/pit_stage.jpg" alt="휴대폰을 꽂은 PIT" loading="lazy" style="transition:opacity .28s"></div>
-    <div class="row" id="docks"><button data-root="0" data-tempo="92" data-src="assets/pit_stage.jpg" aria-pressed="false">내 휴대폰 꽂기</button><button data-root="5" data-tempo="118" data-src="assets/pit_stage_friend.jpg" aria-pressed="false">친구 휴대폰 꽂기</button></div>
+    <div class="row" id="docks"><button data-root="0" data-tempo="92" data-src="assets/pit_stage.jpg" aria-pressed="false">내 휴대폰 꽂기</button><button data-root="5" data-tempo="118" data-src="assets/pit_stage_friend.jpg?v=2" aria-pressed="false">친구 휴대폰 꽂기</button></div>
     <p class="note" id="docknote">꽂으면 그 휴대폰의 음악이 난다.</p>
   </div>
 </section>
@@ -260,7 +260,7 @@ h1,h2{letter-spacing:-0.025em}.num{letter-spacing:-0.02em}.hero .lead p{margin-t
 <script>
 const press = (wrap, el) => wrap.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === el));
 const img = (s) => { const i = new Image(); i.src = s; return i; };
-new Image().src = 'assets/pit_stage_friend.jpg';
+new Image().src = 'assets/pit_stage_friend.jpg?v=2';
 const IM = { stage: img('assets/pit_stage.jpg'), call: img('assets/pit_call.jpg?v=2'), alert: img('assets/pit_alert.jpg') };
 
 // 앞면 테두리 길 (사진 좌표)
