@@ -128,6 +128,11 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
 .spk{position:relative;height:78px;border-radius:10px;border:1px solid #3a2a20;background:#1b120d repeating-linear-gradient(90deg,rgba(243,181,111,.10) 0 2px,transparent 2px 6px);display:grid;place-items:center;overflow:hidden}
 .spk i{position:absolute;inset:0;background:radial-gradient(60% 140% at 50% 50%,rgba(243,181,111,.75),rgba(243,181,111,0));opacity:0}.spk b{position:relative;font-size:34px;font-weight:800;color:#fff6e6;min-height:1.2em}
 #dglow{position:relative}#dockfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.hev{margin:26px 0 0;display:grid;gap:10px;max-width:27em}.hev div{display:grid;grid-template-columns:28px 1fr;column-gap:12px;align-items:baseline}.hev dt{font-weight:800;font-size:15px;color:var(--amber)}.hev dd{margin:0;font-size:16.5px;line-height:1.65}
+.bign{font-size:clamp(56px,7.5vw,108px);font-weight:800;line-height:1;letter-spacing:-0.04em;margin:30px 0 0;max-width:none;color:inherit}.bign small{font-size:.32em;font-weight:700;margin-left:.15em;letter-spacing:0}.scene .t p.bign{font-size:clamp(56px,7.5vw,108px);line-height:1;margin-top:30px;color:inherit}
+.scene .t p.bigc{font-size:15px;line-height:1.6;margin-top:10px;color:var(--dim)}
+#mvb{width:100%;height:min(52svh,460px)}
+.merge{list-style:none;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 0;padding:0}.merge li{border:1.5px solid #6a5444;border-radius:999px;padding:9px 18px;font-size:15.5px;font-weight:600;opacity:.4;transition:opacity .3s,background .3s,color .3s}.merge li.on{opacity:1;background:var(--amber);color:#17100c;border-color:var(--amber)}
 </style>
 </head>
 <body>
@@ -140,6 +145,27 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
   </div>
   <div class="stagewrap"><canvas id="hero" width="1600" height="1195" aria-label="패드를 꽂은 PIT. 재생을 누르면 화면 속 파형과 앞면 패브릭이 소리에 맞춰 움직인다."></canvas></div>
 </header>
+
+<section class="scene" id="bigidea">
+  <div class="t">
+    <p class="kfn">Big Idea</p>
+
+    <h2>꽂는 한 번으로, 볼 준비가 끝난다.</h2>
+    <dl class="hev">
+      <div><dt>H</dt><dd>윗면의 홈에 콘텐츠 재생 기기를 세워 꽂게 해서</dd></div>
+      <div><dt>E</dt><dd>꽂는 동작 하나로 받침 · 충전 · 연결이 끝나므로</dd></div>
+      <div><dt>V</dt><dd>책상이 준비 없이 작은 극장이 됨</dd></div>
+    </dl>
+    <p class="bign">1<small>번</small></p>
+    <p class="bigc">세우고, 충전선을 꽂고, 연결하던 세 번의 준비가 꽂는 한 번이 된다.</p>
+    <p class="src">근거 F06 · To 확장, I10 · 아이디어 1</p>
+  </div>
+  <div class="v">
+    <model-viewer id="mvb" src="assets/PIT-refined.glb?v=1" touch-action="pan-y" camera-orbit="-30deg 80deg 115%" field-of-view="26deg" shadow-intensity="0.75" shadow-softness="0.85" exposure="1.15" environment-image="neutral" interaction-prompt="none" interpolation-decay="120" alt="PIT 3D 모델. 스크롤하면 돌아서 윗면의 홈이 보인다."></model-viewer>
+    <ul class="merge" id="merge"><li>받침</li><li>충전</li><li>연결</li></ul>
+    <p class="note">스크롤하면 모델이 돌아 윗면 뒤쪽의 홈이 보이고, 꽂는 동작 하나에 세 가지가 차례로 켜진다.</p>
+  </div>
+</section>
 
 <section class="scene" id="kf1">
   <div class="t">
@@ -211,6 +237,8 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
 
     <h2>영상 속 입 모양과 소리가, 딱 맞는다.</h2>
     <p>휴대폰을 꽂는 순간 스피커가 소리가 얼마나 늦는지 재서 맞추기 때문에, 설정을 건드리지 않아도 배우의 입 모양과 대사가 맞는다.</p>
+    <p class="bign" id="lagn">0.2<small>초</small></p>
+    <p class="bigc" id="lagc">맞추기 전, 입 모양보다 소리가 늦는 시간</p>
     <p class="src">근거 I05 · 요구사항 1 · 제약사항 1</p>
   </div>
   <div class="v">
@@ -267,7 +295,8 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
       <tr><td>빛</td><td>앞면 테두리 한 줄, 뒤 모서리 한 줄</td></tr>
       <tr><td>연결</td><td>꽂으면 연결. 페어링 버튼 없음</td></tr>
       <tr><td>충전</td><td>등받이 무선 충전, 뒷면 USB-C</td></tr>
-      <tr><td>휴대</td><td>배터리로 작동. 뒷면 손잡이 홈에 손가락을 걸어 한 손으로 든다. 재생 시간은 미정</td></tr>
+      <tr><td>재생 시간</td><td>음악만 틀면 약 8시간, 기기를 충전하면서는 약 5시간 (배터리 50Wh 기준 계산값, 가안)</td></tr>
+      <tr><td>휴대</td><td>배터리로 작동. 뒷면 손잡이 홈에 손가락을 걸어 한 손으로 든다</td></tr>
     </table>
   </div>
   <div class="day">
@@ -295,7 +324,7 @@ h1{font-size:clamp(36px,4.8vw,72px);font-weight:700}.hero .lead{margin-top:8svh}
   <button data-play aria-pressed="false">재생</button>
   <input data-vol type="range" min="0" max="100" value="60" aria-label="음량">
   <span>페이지 안에서 합성한 음악</span>
-  <a href="index.html">처음 화면</a><a href="reach.html">REACH 보기</a>
+  <a href="index.html">처음 화면</a><a href="reach.html">REACH 보기</a><a href="report.html">보고서</a>
 </div>
 
 <script>
@@ -373,6 +402,13 @@ document.querySelectorAll('[data-orbit]').forEach((b) => b.addEventListener('cli
     was = on; requestAnimationFrame(draw);
   })(0);
 })();
+// Big Idea: 스크롤하면 모델이 돌아 윗면의 홈이 보이고, 받침 · 충전 · 연결이 차례로 켜진다
+(function () {
+  const sec = document.getElementById('bigidea'), mv = document.getElementById('mvb'), li = document.querySelectorAll('#merge li');
+  const on = () => { const r = sec.getBoundingClientRect(), vh = innerHeight, p = Math.max(0, Math.min(1, (vh * 0.45 - r.top) / (vh * 0.6)));
+    mv.cameraOrbit = `${(-30 + 55 * p).toFixed(1)}deg ${(80 - 42 * p).toFixed(1)}deg 115%`; li.forEach((x, i) => x.classList.toggle('on', p > 0.3 + i * 0.2)); };
+  addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); on();
+})();
 const docks = document.getElementById('docks');
 docks.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const di = document.getElementById('dockimg'); di.style.opacity = 0; setTimeout(() => { di.src = b.dataset.src; di.style.opacity = 1; }, 280); dock = +b.dataset.root ? 'fast' : 'slow'; Sound.setTempo(+b.dataset.tempo); Sound.setSong(+b.dataset.root ? 1 : 0); Sound.start(); press(docks, b); document.getElementById('docknote').textContent = +b.dataset.root ? '친구 휴대폰의 밝고 빠른 곡. 뒤쪽 빛은 옅은 흰빛.' : '내 휴대폰의 차분하고 느린 곡. 뒤쪽 빛은 따뜻한 색.'; });
 
@@ -406,7 +442,7 @@ const syncb = document.getElementById('syncb');
   syncb.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
     if (b === sndb) { snd = !snd; sndb.setAttribute('aria-pressed', snd); if (snd) { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); Sound.stop && Sound.stop(); } return; }
     const after = b.dataset.s === 'after'; delay = after ? 0 : 0.2; syncb.querySelectorAll('[data-s]').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    note.textContent = after ? '입이 움직이는 순간에 소리가 난다.' : '입이 먼저 움직이고, 소리는 0.2초 뒤에 난다.'; });
+    note.textContent = after ? '입이 움직이는 순간에 소리가 난다.' : '입이 먼저 움직이고, 소리는 0.2초 뒤에 난다.'; document.getElementById('lagn').innerHTML = (after ? '0' : '0.2') + '<small>초</small>'; document.getElementById('lagc').textContent = after ? '꽂은 뒤, 입 모양과 소리의 차이' : '맞추기 전, 입 모양보다 소리가 늦는 시간'; });
 })();
 
 // 06 뒤 모서리 빛
