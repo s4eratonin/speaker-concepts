@@ -1,9 +1,10 @@
 // 페이지 안에서 합성하는 음악. 외부 음원을 쓰지 않는다.
 // 변수: level(음량), bass(저역), beat(박자) → 페이지가 제품 부위에 연결한다.
 (function () {
-  const S = { on: false, volume: 0.6, tempo: 92, root: 0, level: 0, bass: 0, beat: 0, listeners: [] };
+  const S = { on: false, volume: 0.6, tempo: 92, root: 0, song: 0, level: 0, bass: 0, beat: 0, listeners: [] };
   let ctx, master, duckGain, analyser, data, timer, nextT = 0, step = 0, raf;
   const CH = [[0, 3, 7, 10], [5, 8, 12, 15], [3, 7, 10, 14], [-2, 2, 5, 9]];
+  const CH2 = [[0, 4, 7, 12], [9, 12, 16, 21], [5, 9, 12, 17], [7, 11, 14, 19]];   // 두 번째 곡: 밝은 장조
   const hz = (n) => 110 * Math.pow(2, (n + S.root) / 12);
 
   function tone(t, f, dur, type, g, lp) {
@@ -27,7 +28,14 @@
   function schedule() {
     const spb = 60 / S.tempo / 2;
     while (nextT < ctx.currentTime + 0.15) {
-      const bar = Math.floor(step / 8) % 4, s = step % 8, ch = CH[bar];
+      const bar = Math.floor(step / 8) % 4, s = step % 8, ch = (S.song ? CH2 : CH)[bar];
+      if (S.song) {            // 두 번째 곡: 네 박 킥, 통통 튀는 아르페지오, 패드 없음
+        if (s % 2 === 0) kick(nextT); hat(nextT);
+        tone(nextT, hz(ch[0]) / 2 * (s % 2 ? 2 : 1), spb * 0.7, 'square', 0.13, 700);
+        tone(nextT, hz(ch[[0, 2, 1, 3, 2, 1, 3, 2][s]]) * 2, spb * 0.55, 'square', 0.07, 2600);
+        if (s === 0 || s === 5) tone(nextT, hz(ch[3]) * 4, spb * 1.5, 'sine', 0.07, 4000);
+        nextT += spb; step++; continue;
+      }
       if (s === 0 || s === 4) kick(nextT);
       if (s % 2 === 1) hat(nextT);
       if (s === 0 || s === 3 || s === 6) tone(nextT, hz(ch[0]) / 2, spb * 1.6, 'sawtooth', 0.22, 420);
@@ -63,6 +71,10 @@
   S.setVolume = function (v) { S.volume = Math.max(0, Math.min(1, v)); if (S.on) master.gain.setTargetAtTime(S.volume * 0.8, ctx.currentTime, 0.04); };
   S.setTempo = (bpm) => { S.tempo = bpm; };
   S.setRoot = (n) => { S.root = n; };
+  S.setSong = function (n) {     // 곡을 바꿀 때 잠깐 끊었다가 처음부터
+    if (S.song === n) return; S.song = n;
+    if (S.on) { const t = ctx.currentTime; duckGain.gain.cancelScheduledValues(t); duckGain.gain.setTargetAtTime(0, t, 0.03); duckGain.gain.setTargetAtTime(1, t + 0.42, 0.03); step = 0; nextT = t + 0.45; }
+  };
   S.duck = function (k) { if (S.on) duckGain.gain.setTargetAtTime(k, ctx.currentTime, 0.12); };
   S.onFrame = (f) => S.listeners.push(f);
   S.emit = () => document.dispatchEvent(new CustomEvent('sound', { detail: S.on }));

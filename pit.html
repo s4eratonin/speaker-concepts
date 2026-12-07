@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
-<script src="assets/sound.js"></script>
+<script src="assets/sound.js?v=2"></script>
 <style>
 :root{--pit:#17100c;--wall:#231710;--amber:#f3b56f;--ivory:#efe5d6;--dim:#a39382;--line:#3a2a20;--wine:#6d2433}
 *{box-sizing:border-box;margin:0}
@@ -142,7 +142,7 @@ h1,h2{letter-spacing:-0.025em}.num{letter-spacing:-0.02em}.hero .lead p{margin-t
   </div>
   <div class="v">
     <div class="frame"><img id="dockimg" src="assets/pit_stage.jpg" alt="휴대폰을 꽂은 PIT" loading="lazy" style="transition:opacity .28s"></div>
-    <div class="row" id="docks"><button data-root="0" data-tempo="92" data-src="assets/pit_stage.jpg" aria-pressed="false">내 휴대폰 꽂기</button><button data-root="5" data-tempo="118" data-src="assets/pit_stage_friend.jpg?v=2" aria-pressed="false">친구 휴대폰 꽂기</button></div>
+    <div class="row" id="docks"><button data-root="0" data-tempo="92" data-src="assets/pit_stage.jpg" aria-pressed="false">내 휴대폰 꽂기</button><button data-root="5" data-tempo="126" data-src="assets/pit_stage_friend.jpg?v=2" aria-pressed="false">친구 휴대폰 꽂기</button></div>
     <p class="note" id="docknote">꽂으면 그 휴대폰의 음악이 난다.</p>
   </div>
 </section>
@@ -318,7 +318,7 @@ document.querySelectorAll('[data-orbit]').forEach((b) => b.addEventListener('cli
 
 // 02 꽂으면 그 기기의 소리
 const docks = document.getElementById('docks');
-docks.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const di = document.getElementById('dockimg'); di.style.opacity = 0; setTimeout(() => { di.src = b.dataset.src; di.style.opacity = 1; }, 280); Sound.setRoot(+b.dataset.root); Sound.setTempo(+b.dataset.tempo); Sound.start(); press(docks, b); document.getElementById('docknote').textContent = b.textContent.replace(' 꽂기', '') + '의 음악으로 바로 넘어갔다.'; });
+docks.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const di = document.getElementById('dockimg'); di.style.opacity = 0; setTimeout(() => { di.src = b.dataset.src; di.style.opacity = 1; }, 280); Sound.setTempo(+b.dataset.tempo); Sound.setSong(+b.dataset.root ? 1 : 0); Sound.start(); press(docks, b); document.getElementById('docknote').textContent = +b.dataset.root ? '친구 휴대폰의 음악으로 넘어갔다. 밝고 빠른 곡.' : '내 휴대폰의 음악으로 넘어갔다. 차분하고 느린 곡.'; });
 
 // 03 스크롤하면 배터리가 찬다
 const batt = document.getElementById('batt').parentNode;
