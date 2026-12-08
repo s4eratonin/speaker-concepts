@@ -137,6 +137,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
 .xl b{font-size:16.5px;font-weight:700;line-height:1.5}.xl span{font-size:15.5px;line-height:1.7;color:#6f6b5c}
 @media (max-width:1000px){.fcards{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:560px){.fcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:821px){.scene .v .board{width:clamp(280px,calc(100svh - 350px),590px);max-width:100%;margin-left:auto;margin-right:auto}#mv0{max-width:clamp(280px,calc(100svh - 350px),640px)}.scene .v .state{margin-top:10px}}
+#design .mech{margin-bottom:clamp(28px,5svh,56px)}
 </style>
 </head>
 <body>
@@ -291,7 +292,8 @@ h1{font-size:clamp(36px,4.6vw,70px)}
       <tr><td>휴대</td><td>배터리로 작동. 끈 손잡이로 한 손에 든다</td></tr>
     </table>
   </div>
-  <div class="day">
+  <div class="mech"><p class="mhd">작동 원리</p><div class="mg"><svg viewBox="0 0 520 270" role="img" aria-label="위에서부터 돌리는 판, 알루미늄 테, 직조 패브릭 옆면, 고무 링을 벌려 놓은 그림."><defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" class="mh"/></marker></defs><path class="ln" d="M200,34 h120 v14 h-120 z"/><path class="ds" d="M240,48 v20 h40 v-20"/><path class="ln fl" d="M170,84 h180 v26 h-180 z"/><path class="ln" d="M170,128 h180 v96 h-180 z"/><path class="ds" d="M170,144 h180 M170,160 h180 M170,176 h180 M170,192 h180 M170,208 h180"/><line class="ac" x1="330" y1="128" x2="330" y2="224"/><path class="ac w3" d="M176,246 h168"/><path class="ds" d="M260,70 v12 M260,112 v14 M260,226 v16"/><circle class="cn" cx="420" cy="96" r="11"/><text class="cx" x="420" y="100.3" text-anchor="middle">1</text><polyline class="ld" points="409,96 352,96"/><circle class="cn" cx="420" cy="176" r="11"/><text class="cx" x="420" y="180.3" text-anchor="middle">2</text><polyline class="ld" points="409,176 352,176"/><circle class="cn" cx="120" cy="58" r="11"/><text class="cx" x="120" y="62.3" text-anchor="middle">3</text><polyline class="ld" points="131,58 238,60"/><circle class="cn" cx="420" cy="246" r="11"/><text class="cx" x="420" y="250.3" text-anchor="middle">4</text><polyline class="ld" points="409,246 346,246"/></svg><ol><li><b>알루미늄 테</b><span>손이 닿는 윗면을 감싼다. 결이 보이게 마감한다.</span></li><li><b>직조 패브릭</b><span>눈에 보이는 옆면을 한 바퀴 감싼다. 이음매는 한 줄뿐이다.</span></li><li><b>무게추</b><span>돌리는 판 아래에 달려 있어서 돌릴 때 묵직하게 돈다(가안).</span></li><li><b>고무 링</b><span>바닥에서 본체를 받치고 미끄러지지 않게 한다.</span></li></ol></div></div>
+    <div class="day">
     <div><b>낮</b><span>마당 탁자에 둔다. 꺼져 있는 동안 윗면이 빛을 받아 채워진다.</span></div>
     <div><b>모일 때</b><span>켜면 그 자리에 알맞은 음량에서 시작한다.</span></div>
     <div><b>이야기할 때</b><span>누가 말하면 음악이 물러서고, 끝나면 돌아온다.</span></div>
@@ -310,7 +312,6 @@ h1{font-size:clamp(36px,4.6vw,70px)}
       <tr><td><small>Key Feature 06</small>자리 한가운데 놓이는 물건</td><td>F07 · 요구사항 1</td><td>—</td></tr>
     </table>
   </details>
-<div class="mech"><p class="mhd">작동 원리</p><div class="mg"><svg viewBox="0 0 520 270" role="img" aria-label="위에서부터 돌리는 판, 알루미늄 테, 직조 패브릭 옆면, 고무 링을 벌려 놓은 그림."><defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" class="mh"/></marker></defs><path class="ln" d="M200,34 h120 v14 h-120 z"/><path class="ds" d="M240,48 v20 h40 v-20"/><path class="ln fl" d="M170,84 h180 v26 h-180 z"/><path class="ln" d="M170,128 h180 v96 h-180 z"/><path class="ds" d="M170,144 h180 M170,160 h180 M170,176 h180 M170,192 h180 M170,208 h180"/><line class="ac" x1="330" y1="128" x2="330" y2="224"/><path class="ac w3" d="M176,246 h168"/><path class="ds" d="M260,70 v12 M260,112 v14 M260,226 v16"/><circle class="cn" cx="420" cy="96" r="11"/><text class="cx" x="420" y="100.3" text-anchor="middle">1</text><polyline class="ld" points="409,96 352,96"/><circle class="cn" cx="420" cy="176" r="11"/><text class="cx" x="420" y="180.3" text-anchor="middle">2</text><polyline class="ld" points="409,176 352,176"/><circle class="cn" cx="120" cy="58" r="11"/><text class="cx" x="120" y="62.3" text-anchor="middle">3</text><polyline class="ld" points="131,58 238,60"/><circle class="cn" cx="420" cy="246" r="11"/><text class="cx" x="420" y="250.3" text-anchor="middle">4</text><polyline class="ld" points="409,246 346,246"/></svg><ol><li><b>알루미늄 테</b><span>손이 닿는 윗면을 감싼다. 결이 보이게 마감한다.</span></li><li><b>직조 패브릭</b><span>눈에 보이는 옆면을 한 바퀴 감싼다. 이음매는 한 줄뿐이다.</span></li><li><b>무게추</b><span>돌리는 판 아래에 달려 있어서 돌릴 때 묵직하게 돈다(가안).</span></li><li><b>고무 링</b><span>바닥에서 본체를 받치고 미끄러지지 않게 한다.</span></li></ol></div></div>
 </section>
 
 <div class="bar" role="region" aria-label="소리">
