@@ -19,4 +19,8 @@ document.getElementById('rotate').addEventListener('click',function(){const enab
 viewer.addEventListener('load',()=>{loaded=true;applyColor();statusText.textContent='';});
 viewer.addEventListener('error',()=>{statusText.textContent='모델을 불러오지 못했다. 인터넷 연결을 확인한 뒤 다시 연다.';statusText.classList.add('error');});
 setTimeout(()=>{if(!loaded){statusText.textContent='처음 열 때는 시간이 조금 걸린다. 계속 안 뜨면 인터넷 연결을 확인한다.';}},18000);
-</script></body></html>
+</script><script>
+// 다른 페이지로 갈 때 주소에 시각을 붙여서, 브라우저가 저장해 둔 예전 페이지 대신 항상 새 페이지를 연다
+document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href'); if (!/^[\w-]+\.html(\?[^#]*)?$/.test(h)) return; a.href = h.split('?')[0] + '?t=' + Date.now(); }, true);
+</script>
+</body></html>

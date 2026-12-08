@@ -282,7 +282,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
 <div class="bar" role="region" aria-label="소리">
   <button data-play aria-pressed="false">재생</button>
   <span>페이지 안에서 합성한 음악. 음량은 가운데 판으로 맞춘다.</span>
-  <a href="index.html">처음 화면</a><a href="pit.html">PIT 보기</a><a href="report.html?v=58">보고서</a>
+  <a href="index.html">처음 화면</a><a href="pit.html">PIT 보기</a><a href="report.html">보고서</a>
 </div>
 
 <script>
@@ -386,6 +386,10 @@ function paint(mv, name) { mv.dataset.color=name; if (!mv.model) return; mv.mode
 document.querySelectorAll('model-viewer').forEach((mv) => mv.addEventListener('load', () => { prep(mv); paint(mv, mv.dataset.color || 'sand'); }));
 const mv2 = document.getElementById('mv2'), colors = document.getElementById('colors');
 colors.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; paint(mv2, b.dataset.c); press(colors, b); });
+</script>
+<script>
+// 다른 페이지로 갈 때 주소에 시각을 붙여서, 브라우저가 저장해 둔 예전 페이지 대신 항상 새 페이지를 연다
+document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href'); if (!/^[\w-]+\.html(\?[^#]*)?$/.test(h)) return; a.href = h.split('?')[0] + '?t=' + Date.now(); }, true);
 </script>
 </body>
 </html>

@@ -28,4 +28,8 @@ jump.addEventListener('click', (e) => { const b = e.target.closest('button'); if
   jump.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
   const f = document.createElement('iframe'); f.title = '보고서 PDF'; f.src = 'assets/DRP2_PIT_REACH.pdf?v=56#page=' + b.dataset.p + '&view=FitH'; box.replaceChildren(f); document.getElementById('jump').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
 </script>
+<script>
+// 다른 페이지로 갈 때 주소에 시각을 붙여서, 브라우저가 저장해 둔 예전 페이지 대신 항상 새 페이지를 연다
+document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href'); if (!/^[\w-]+\.html(\?[^#]*)?$/.test(h)) return; a.href = h.split('?')[0] + '?t=' + Date.now(); }, true);
+</script>
 </body></html>
