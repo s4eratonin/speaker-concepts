@@ -14,19 +14,19 @@ a:focus-visible{outline:3px solid #f3b56f;outline-offset:3px}
 <body>
 <header><span>디자인 리서치&amp;기획 2 · 21901024 박새라</span><a href="index.html">처음 화면</a></header>
 <div class="top">
-  <div><h1>보고서</h1><p>두 컨셉, 근거, 제작 기록을 이 순서로 한 파일에 담았다. 90쪽.</p></div>
-  <div class="links"><a class="main" href="assets/DRP2_PIT_REACH.pdf?v=59" target="_blank" rel="noopener">새 창에서 열기</a><a href="assets/DRP2_PIT_REACH.pdf?v=59" download="DRP2_스피커컨셉2개_박새라.pdf">내려받기</a></div>
+  <div><h1>보고서</h1><p>두 컨셉, 근거, 제작 기록을 이 순서로 한 파일에 담았다. 91쪽.</p></div>
+  <div class="links"><a class="main" href="assets/DRP2_PIT_REACH.pdf?v=60" target="_blank" rel="noopener">새 창에서 열기</a><a href="assets/DRP2_PIT_REACH.pdf?v=60" download="DRP2_스피커컨셉2개_박새라.pdf">내려받기</a></div>
 </div>
 <div class="jump" id="jump" role="group" aria-label="보고서에서 볼 곳"><span>바로 가기</span><button data-p="1" aria-pressed="true">처음</button><button data-p="3">PIT</button><button data-p="23">REACH</button><button data-p="45">근거 자료</button><button data-p="79">제작 기록</button><button data-p="80">변경 기록</button>
 </div>
-<div class="pdf" id="pdf"><iframe src="assets/DRP2_PIT_REACH.pdf?v=59#page=1&view=FitH" title="보고서 PDF"></iframe></div>
+<div class="pdf" id="pdf"><iframe src="assets/DRP2_PIT_REACH.pdf?v=60#page=1&view=FitH" title="보고서 PDF"></iframe></div>
 <p class="fallback">PDF가 바로 보이지 않으면 위의 「새 창에서 열기」나 「내려받기」로 본다.</p>
 <script>
 // 버튼을 누르면 보고서의 그 쪽으로 간다. 주소의 쪽 번호만 바꾸면 뷰어가 움직이지 않아서 뷰어를 새로 만든다.
 const jump = document.getElementById('jump'), box = document.getElementById('pdf');
 jump.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
   jump.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-  const f = document.createElement('iframe'); f.title = '보고서 PDF'; f.src = 'assets/DRP2_PIT_REACH.pdf?v=59#page=' + b.dataset.p + '&view=FitH'; box.replaceChildren(f); document.getElementById('jump').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  const f = document.createElement('iframe'); f.title = '보고서 PDF'; f.src = 'assets/DRP2_PIT_REACH.pdf?v=60#page=' + b.dataset.p + '&view=FitH'; box.replaceChildren(f); document.getElementById('jump').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
 </script>
 <script>
 // 다른 페이지로 갈 때 주소에 시각을 붙여서, 브라우저가 저장해 둔 예전 페이지 대신 항상 새 페이지를 연다
