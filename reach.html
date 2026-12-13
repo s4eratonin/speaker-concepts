@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero nav{display:flex;justify-content:space-between;font-size:15px;color:var(--dim)}
 .hero nav a{color:inherit}
 .hero p{font-size:clamp(17px,1.5vw,21px);color:#4a483c;margin-top:22px}
-.hero .pic{background:url(assets/reach_scene.jpg) center/cover;min-height:52svh}
+.hero .pic{background:url(assets/reach_r_01_far.jpg?v=1) center/cover;min-height:52svh}
 
 .scene{min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:center;padding:12svh clamp(20px,5vw,72px);border-top:1px solid var(--line)}
 .scene .t p{margin-top:22px;color:#3d3b31}
@@ -148,6 +148,9 @@ h1{font-size:clamp(36px,4.6vw,70px)}
 #scenario .row{justify-content:center}
 @media (max-width:820px){.sgrid{grid-template-columns:1fr}}
 #mvb,#mv0,#mv2{background-image:radial-gradient(circle at 50% 60%,rgba(245,184,90,.55) 0,rgba(245,201,127,.28) calc(var(--glow,30%) * .6),rgba(245,217,168,0) var(--glow,30%))}
+.xf{position:relative;aspect-ratio:1672/941;overflow:hidden;background:#1a1d24}.xf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.xf #xfar{opacity:0}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}.shots figure{margin:0}.shots img{display:block;width:100%;height:auto}.shots figcaption{font-size:14px;color:var(--dim);margin-top:8px}
+@media (max-width:820px){.shots{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -176,9 +179,9 @@ h1{font-size:clamp(36px,4.6vw,70px)}
     <p class="src">근거 · DI12, DI03</p>
   </div>
   <div class="v">
-    <model-viewer id="mvb" src="assets/REACH.glb?v=9" touch-action="pan-y" camera-orbit="0deg 30deg 105%" field-of-view="26deg" shadow-intensity="0.8" exposure="1.0" shadow-softness="0.85" environment-image="neutral" interaction-prompt="none" alt="REACH 3D 모델. 스크롤하면 윗면의 빛 고리가 길어지고 색이 바뀐다."></model-viewer>
+    <div class="xf" role="img" aria-label="해 질 녘 마당의 탁자. 스크롤하면 스피커의 빛이 탁자 가운데에서 끝자리 사람까지 넓어지고, 윗면의 고리가 주황에서 초록으로 바뀐다."><img src="assets/reach_r_02_near.jpg?v=1" alt=""><img id="xfar" src="assets/reach_r_01_far.jpg?v=1" alt=""></div>
     <div class="state" id="sb"></div>
-    <p class="note">스크롤하면 음량이 올라가면서 둘레의 빛이 넓어지고 윗면의 고리가 길어진다.</p>
+    <p class="note">스크롤하면 음량이 올라가면서 빛이 끝자리까지 넓어진다.</p>
   </div>
 </section>
 
@@ -320,6 +323,11 @@ h1{font-size:clamp(36px,4.6vw,70px)}
     </table>
   </div>
   <div class="mech"><p class="mhd">작동 원리</p><div class="mg"><svg viewBox="0 0 520 270" role="img" aria-label="위에서부터 돌리는 판, 알루미늄 테, 직조 패브릭 옆면, 고무 링을 벌려 놓은 그림."><defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" class="mh"/></marker></defs><path class="ln" d="M200,34 h120 v14 h-120 z"/><path class="ds" d="M240,48 v20 h40 v-20"/><path class="ln fl" d="M170,84 h180 v26 h-180 z"/><path class="ln" d="M170,128 h180 v96 h-180 z"/><path class="ds" d="M170,144 h180 M170,160 h180 M170,176 h180 M170,192 h180 M170,208 h180"/><line class="ac" x1="330" y1="128" x2="330" y2="224"/><path class="ac w3" d="M176,246 h168"/><path class="ds" d="M260,70 v12 M260,112 v14 M260,226 v16"/><circle class="cn" cx="420" cy="96" r="11"/><text class="cx" x="420" y="100.3" text-anchor="middle">1</text><polyline class="ld" points="409,96 352,96"/><circle class="cn" cx="420" cy="176" r="11"/><text class="cx" x="420" y="180.3" text-anchor="middle">2</text><polyline class="ld" points="409,176 352,176"/><circle class="cn" cx="120" cy="58" r="11"/><text class="cx" x="120" y="62.3" text-anchor="middle">3</text><polyline class="ld" points="131,58 238,60"/><circle class="cn" cx="420" cy="246" r="11"/><text class="cx" x="420" y="250.3" text-anchor="middle">4</text><polyline class="ld" points="409,246 346,246"/></svg><ol><li><b>알루미늄 테</b><span>손이 닿는 윗면을 감싼다. 결이 보이게 마감한다.</span></li><li><b>직조 패브릭</b><span>눈에 보이는 옆면을 한 바퀴 감싼다. 이음매는 한 줄뿐이다.</span></li><li><b>무게추</b><span>돌리는 판 아래에 달려 있어서 돌릴 때 묵직하게 돈다(가안).</span></li><li><b>고무 링</b><span>바닥에서 본체를 받치고 미끄러지지 않게 한다.</span></li></ol></div></div>
+  <div class="shots">
+    <figure><img src="assets/reach_r_03_day.jpg?v=1" alt="낮의 마당 탁자 위에 놓인 샌드 베이지 REACH. 광전지에 햇빛이 닿는다." loading="lazy"><figcaption>낮에는 윗면이 빛을 받아 채워진다. 샌드 베이지</figcaption></figure>
+    <figure><img src="assets/reach_r_06_side.jpg?v=1" alt="옆에서 본 REACH. 금속 테, 패브릭 옆면, 끈 손잡이가 보인다." loading="lazy"><figcaption>옆모습. 테 아래에 빛이 나오는 띠가 있다</figcaption></figure>
+    <figure><img src="assets/reach_r_08_pair.jpg?v=1" alt="샌드 베이지와 올리브 두 색의 REACH가 나란히 놓여 있다." loading="lazy"><figcaption>샌드 베이지와 올리브</figcaption></figure>
+  </div>
 </section>
 
 <section class="scene design" id="scenario">
@@ -408,9 +416,9 @@ function ring3d() {
   bigScroll();
 }
 function bigScroll() {
-  const sec = document.getElementById('bigidea'), mv = document.getElementById('mvb'); if (!sec) return;
-  const r = sec.getBoundingClientRect(), vh = innerHeight, p = Math.max(0, Math.min(1, (vh * 0.45 - r.top) / (vh * 0.6))), L = 0.06 + p * 0.56, k = 'ok'; mv.style.setProperty('--glow', (18 + L * 60).toFixed(1) + '%');
-  setRing(mv, k, Math.max(1, Math.round(L * NSEG))); const sb = document.getElementById('sb'); sb.textContent = p > 0.9 ? '끝자리까지 닿는다' : '빛이 넓어지는 중'; sb.style.color = COL[k];
+  const sec = document.getElementById('bigidea'), far = document.getElementById('xfar'); if (!sec) return;
+  const r = sec.getBoundingClientRect(), vh = innerHeight, p = Math.max(0, Math.min(1, (vh * 0.5 - r.top) / (vh * 0.55)));
+  far.style.opacity = p; const sb = document.getElementById('sb'); sb.textContent = p > 0.9 ? '끝자리까지 닿는다' : p < 0.1 ? '끝자리에 못 미친다' : '빛이 넓어지는 중'; sb.style.color = p > 0.9 ? COL.ok : COL.low;
 }
 addEventListener('scroll', bigScroll, { passive: true });
 boards.push(ring3d);
