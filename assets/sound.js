@@ -1,8 +1,13 @@
 // 페이지 안에서 합성하는 음악. 외부 음원을 쓰지 않는다.
 // 변수: level(음량), bass(저역), beat(박자) → 페이지가 제품 부위에 연결한다.
 (function () {
-  const S = { on: false, volume: 0.6, tempo: 92, root: 0, song: 0, level: 0, bass: 0, beat: 0, listeners: [] };
-  let ctx, master, duckGain, analyser, data, timer, nextT = 0, step = 0, raf;
+  const S = { on: false, wide: 0, volume: 0.6, tempo: 92, root: 0, song: 0, level: 0, bass: 0, beat: 0, listeners: [] };
+  let ctx, master, duckGain, analyser, data, timer, nextT = 0, step = 0, raf, side = 1;
+  // wide: 0이면 한 소리(가운데), 1이면 음마다 좌우로 번갈아 놓인다. 낮은 음은 늘 가운데.
+  function out(node, f) {
+    if (!S.wide || !ctx.createStereoPanner || f < 180) { node.connect(duckGain); return; }
+    const p = ctx.createStereoPanner(); side = -side; p.pan.value = side * S.wide * 0.85; node.connect(p); p.connect(duckGain);
+  }
   const CH = [[0, 3, 7, 10], [5, 8, 12, 15], [3, 7, 10, 14], [-2, 2, 5, 9]];
   const CH2 = [[0, 4, 7, 12], [9, 12, 16, 21], [5, 9, 12, 17], [7, 11, 14, 19]];   // 두 번째 곡: 밝은 장조
   const hz = (n) => 110 * Math.pow(2, (n + S.root) / 12);
@@ -11,7 +16,7 @@
     const o = ctx.createOscillator(), a = ctx.createGain(), fl = ctx.createBiquadFilter();
     o.type = type; o.frequency.setValueAtTime(f, t); fl.type = 'lowpass'; fl.frequency.value = lp || 2400;
     a.gain.setValueAtTime(0.0001, t); a.gain.linearRampToValueAtTime(g, t + 0.02); a.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(fl); fl.connect(a); a.connect(duckGain); o.start(t); o.stop(t + dur + 0.05);
+    o.connect(fl); fl.connect(a); out(a, f); o.start(t); o.stop(t + dur + 0.05);
   }
   function kick(t) {
     const o = ctx.createOscillator(), a = ctx.createGain();
@@ -23,7 +28,7 @@
     const n = ctx.createBufferSource(), b = ctx.createBuffer(1, 2200, ctx.sampleRate), d = b.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
     const a = ctx.createGain(), f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 6000; a.gain.value = 0.12;
-    n.buffer = b; n.connect(f); f.connect(a); a.connect(duckGain); n.start(t);
+    n.buffer = b; n.connect(f); f.connect(a); out(a, 6000); n.start(t);
   }
   function schedule() {
     const spb = 60 / S.tempo / 2;
@@ -76,6 +81,12 @@
     if (S.on) { const t = ctx.currentTime; duckGain.gain.cancelScheduledValues(t); duckGain.gain.setTargetAtTime(0, t, 0.03); duckGain.gain.setTargetAtTime(1, t + 0.42, 0.03); step = 0; nextT = t + 0.45; }
   };
   S.duck = function (k) { if (S.on) duckGain.gain.setTargetAtTime(k, ctx.currentTime, 0.12); };
+  S.buzz = function () {        // 바닥으로 전하는 낮은 떨림 한 번. 음악은 그대로 둔다.
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+    const t = ctx.currentTime, o = ctx.createOscillator(), a = ctx.createGain(); o.type = 'sine'; o.frequency.value = 48;
+    a.gain.setValueAtTime(0.0001, t); a.gain.linearRampToValueAtTime(0.55, t + 0.04); a.gain.setValueAtTime(0.55, t + 0.22); a.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+    o.connect(a); a.connect(ctx.destination); o.start(t); o.stop(t + 0.4);
+  };
   S.onFrame = (f) => S.listeners.push(f);
   S.emit = () => document.dispatchEvent(new CustomEvent('sound', { detail: S.on }));
   window.Sound = S;

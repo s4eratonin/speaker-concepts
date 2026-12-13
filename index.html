@@ -11,7 +11,7 @@ a:focus-visible{outline:3px solid #f3b56f;outline-offset:3px}
 .split a{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,5vw,72px);text-decoration:none;min-height:46svh;background-size:cover;background-position:center}
 .split a{position:relative;overflow:hidden}.split a::before{content:"";position:absolute;inset:0;transition:opacity .35s ease}.split a > *{position:relative}.split a:hover::before,.split a:focus-visible::before{opacity:.55}.split a.r:hover::before,.split a.r:focus-visible::before{opacity:.7}@media (prefers-reduced-motion:reduce){.split a::before{transition:none}}
 .split span{font-size:16px;margin-bottom:10px}.split b{font-size:clamp(40px,7vw,104px);line-height:1.05}.split p{margin-top:14px;font-size:17px;max-width:30em}
-.p{color:#efe5d6;background-image:url(assets/pit_tablet.jpg?v=2)}.p::before{background:linear-gradient(rgba(23,16,12,.25),rgba(23,16,12,.92))}.p b{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-weight:900}
+.p{color:#efe5d6;background-image:url(assets/pit_a_tablet.jpg?v=1)}.p::before{background:linear-gradient(rgba(23,16,12,.25),rgba(23,16,12,.92))}.p b{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-weight:900}
 .r{color:#25241d;background-image:url(assets/reach_scene.jpg)}.r::before{background:linear-gradient(rgba(233,224,208,.35),rgba(233,224,208,.96))}.r b{font-weight:900;letter-spacing:-0.045em}
 .cmp{max-width:1080px;margin:0 auto;padding:clamp(56px,9vw,120px) clamp(16px,4vw,40px) 120px}
 .cmp h1{font-size:clamp(34px,5.4vw,72px);font-weight:900;letter-spacing:-0.045em;text-align:center;line-height:1.15}
@@ -39,49 +39,49 @@ header{gap:18px}header a{color:#f3b56f;text-underline-offset:3px}
 <body>
 <header><span>디자인 리서치&amp;기획 2 · 21901024 박새라</span><a href="report.html">보고서 보기</a></header>
 <div class="split">
-  <a class="p" href="pit.html"><span>CONCEPT 1</span><b>PIT</b><p>꽂아 보는 스피커.<br>콘텐츠 재생 기기를 세워 꽂으면 어디든 작은 극장이 된다.</p></a>
+  <a class="p" href="pit.html"><span>CONCEPT 1</span><b>PIT</b><p>눕혀 보는 스피커.<br>세우면 방 전체의 음악, 눕히면 화면 앞의 소리가 된다.</p></a>
   <a class="r" href="reach.html"><span>CONCEPT 2</span><b>REACH</b><p>닿는 거리가 보이는 스피커.<br>맨 뒷사람에게 알맞은지 빛 고리로 본다.</p></a>
 </div>
 <main class="cmp">
   <h1>두 스피커 비교하기</h1>
   <p>어디에 두고 누구와 듣는지에 따라 고른다.</p>
   <div class="cols">
-    <div><img src="assets/pit_stage.jpg?v=5" alt="휴대폰을 꽂은 PIT"><div class="dots"><button style="background:#2b2c30" data-src="assets/pit_stage.jpg?v=5" aria-pressed="true" aria-label="차콜"></button><button style="background:#d4ba96" data-src="assets/pit_stage_sand.jpg?v=5" aria-pressed="false" aria-label="샌드"></button></div><div class="cn">차콜</div><div class="nm pt">PIT</div><div class="tag">꽂아 보는 스피커</div><a class="go" href="pit.html">PIT 자세히 보기</a></div>
+    <div><img src="assets/pit_a_phone.jpg?v=1" alt="눕혀서 휴대폰을 꽂은 PIT"><div class="dots"><button style="background:#2b2c30" data-src="assets/pit_a_phone.jpg?v=1" aria-pressed="true" aria-label="차콜"></button><button style="background:#cfc7b8" data-src="assets/pit_a_phone_sand.jpg?v=1" aria-pressed="false" aria-label="샌드"></button></div><div class="cn">차콜</div><div class="nm pt">PIT</div><div class="tag">눕혀 보는 스피커</div><a class="go" href="pit.html">PIT 자세히 보기</a></div>
     <div><img src="assets/reach_quarter.jpg" alt="REACH"><div class="dots"><button style="background:#c8b08a" data-src="assets/reach_quarter.jpg" aria-pressed="true" aria-label="샌드 베이지"></button><button style="background:#565c40" data-src="assets/reach_quarter_olive.jpg?v=4" aria-pressed="false" aria-label="올리브"></button></div><div class="cn">샌드 베이지</div><div class="nm">REACH</div><div class="tag">닿는 거리가 보이는 스피커</div><a class="go" href="reach.html">REACH 자세히 보기</a></div>
 
     <div class="rowh">두는 곳</div>
-    <div class="big">책상 위</div><div class="big">자리 한가운데</div>
-    <div class="v">혼자, 화면을 보면서</div><div class="v">여럿이, 둘러앉아서</div>
+    <div class="big">선반 위, 책상 위</div><div class="big">자리 한가운데</div>
+    <div class="v">세워서 음악을, 눕혀서 영상을</div><div class="v">여럿이, 둘러앉아서</div>
 
     <div class="rowh">크기</div>
-    <div class="v">폭 300 × 깊이 95 × 높이 60mm<small>약 900g (가안)</small></div><div class="v">지름 150 × 높이 126mm<small>약 900g (가안)</small></div>
+    <div class="v">길이 240 × 72 × 72mm<small>약 900g (가안)</small></div><div class="v">지름 150 × 높이 126mm<small>약 900g (가안)</small></div>
 
     <div class="rowh">재생 시간</div>
-    <div class="v">약 8시간<small>기기를 충전하면서는 약 5시간 (계산값, 가안)</small></div><div class="v">약 8시간<small>햇빛 1시간에 약 15분이 더해진다 (계산값, 가안)</small></div>
+    <div class="v">약 8시간<small>음악만 틀 때 (계산값, 가안)</small></div><div class="v">약 8시간<small>햇빛 1시간에 약 15분이 더해진다 (계산값, 가안)</small></div>
 
     <div class="rowh">소리가 나는 곳</div>
-    <div class="v">앞면<small>꽂은 화면 바로 아래에서 난다</small></div><div class="v">옆면 한 바퀴<small>어디에 앉아도 똑같이 들린다</small></div>
+    <div class="v">양 끝<small>세우면 둘레로, 눕히면 화면 좌우로 난다</small></div><div class="v">옆면 한 바퀴<small>어디에 앉아도 똑같이 들린다</small></div>
 
     <div class="rowh">빛이 알려 주는 것</div>
-    <div class="v">전화와 알림이 왔다는 것<small>앞면 테두리 빛. 소리는 끊기지 않는다</small></div><div class="v">맨 뒷사람에게 들리는 크기<small>윗면 빛 고리. 주황, 초록, 빨강</small></div>
+    <div class="v">전화와 알림이 왔다는 것<small>눕히면 앞면 아래 빛 띠, 세우면 낮은 떨림</small></div><div class="v">맨 뒷사람에게 들리는 크기<small>윗면 빛 고리. 주황, 초록, 빨강</small></div>
 
     <div class="rowh">음량 맞추기</div>
-    <div class="v">윗면 버튼 3개</div><div class="v">윗면 가운데 판 돌리기<small>켜면 그 자리에 맞는 음량에서 시작한다</small></div>
+    <div class="v">연결한 기기에서<small>본체에 버튼이 없다</small></div><div class="v">윗면 가운데 판 돌리기<small>켜면 그 자리에 맞는 음량에서 시작한다</small></div>
 
     <div class="rowh">연결</div>
-    <div class="v">꽂으면 그 기기와 연결<small>블루투스 목록을 열지 않는다</small></div><div class="v">블루투스</div>
+    <div class="v">블루투스<small>홈에 놓인 기기와 바로 이어진다</small></div><div class="v">블루투스</div>
 
     <div class="rowh">충전</div>
-    <div class="v">꽂은 기기를 무선 충전<small>본체는 뒷면 USB-C</small></div><div class="v">윗면 광전지<small>놓아 두면 채워진다</small></div>
+    <div class="v">뒷면 USB-C<small>같은 단자로 기기도 채운다</small></div><div class="v">윗면 광전지<small>놓아 두면 채워진다</small></div>
 
     <div class="rowh">분위기</div>
-    <div class="v">뒤 모서리 빛<small>영상을 볼 때 벽에 번진다</small></div><div class="v">말하면 음악이 물러선다<small>말이 끝나고 2초 뒤에 돌아온다</small></div>
+    <div class="v">서면 기둥, 누우면 받침<small>영상을 볼 때는 화면 아래로 물러난다</small></div><div class="v">말하면 음악이 물러선다<small>말이 끝나고 2초 뒤에 돌아온다</small></div>
 
     <div class="rowh">들고 다니기</div>
-    <div class="v">뒷면 손잡이 홈</div><div class="v">옆면 끈 손잡이</div>
+    <div class="v">한 손에 잡히는 긴 몸</div><div class="v">옆면 끈 손잡이</div>
 
     <div class="rowh">재질과 색</div>
-    <div class="v">무광 수지, 직조 패브릭<small>차콜, 샌드</small></div><div class="v">알루미늄, 굵은 직조 패브릭<small>샌드 베이지, 올리브</small></div>
+    <div class="v">직조 패브릭, 무광 수지<small>차콜, 샌드</small></div><div class="v">알루미늄, 굵은 직조 패브릭<small>샌드 베이지, 올리브</small></div>
   </div>
 </main>
 <script>document.querySelectorAll('.dots button').forEach((b)=>b.addEventListener('click',()=>{const col=b.closest('.cols > div');col.querySelector('img').src=b.dataset.src;col.querySelector('.cn').textContent=b.getAttribute('aria-label');b.parentNode.querySelectorAll('button').forEach((x)=>x.setAttribute('aria-pressed',x===b));}));new Image().src='assets/pit_stage_sand.jpg?v=5';new Image().src='assets/reach_quarter_olive.jpg?v=4';</script>
