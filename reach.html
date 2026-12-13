@@ -200,6 +200,12 @@ h1{font-size:clamp(36px,4.6vw,70px)}
     <div class="row" id="noise1"><button data-n="0" aria-pressed="true">조용할 때</button><button data-n="1" aria-pressed="false">주변이 시끄러워짐</button></div>
     <p class="note" id="note1">가운데 판을 끌어 돌리거나 막대를 움직인다. 빛이 맨 끝 사람(짙은 점)에게 닿으면 된다.</p>
   </div>
+<div class="mech"><p class="mhd">작동 원리</p><div class="mg"><svg viewBox="0 0 520 310" role="img" aria-label="REACH를 옆에서 본 그림. 금속 테 아래의 빛 띠에서 빛이 양옆으로 퍼지고, 테 옆면에 마이크가 있다."><defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" class="mh"/></marker></defs>
+<path class="ln fl" d="M170,122 h180 v128 h-180 z"/><path class="ln" d="M160,96 h200 v20 h-200 z"/><path class="ln" d="M214,80 h92 v16 h-92 z"/><rect class="acf" x="170" y="116" width="180" height="7"/><path class="ac" style="opacity:0.9" d="M168,128 L60,150"/><path class="ac" style="opacity:0.6" d="M168,134 L40,190"/><path class="ac" style="opacity:0.35" d="M168,140 L70,236"/><path class="ac" style="opacity:0.9" d="M352,128 L460,150"/><path class="ac" style="opacity:0.6" d="M352,134 L480,190"/><path class="ac" style="opacity:0.35" d="M352,140 L450,236"/>
+<circle class="lnf" cx="196" cy="106" r="3"/><circle class="lnf" cx="324" cy="106" r="3"/><line class="ln w3" x1="150" y1="256" x2="370" y2="256"/>
+<path class="ac w3" d="M226,72 q34,-14 68,0"/>
+<text class="ts" x="20" y="292">내는 소리의 크기 + 주변 소음</text><line class="ld" x1="196" y1="288" x2="232" y2="288" marker-end="url(#mk)"/><text class="ts" x="240" y="292">소리가 닿는 거리</text><line class="ld" x1="338" y1="288" x2="374" y2="288" marker-end="url(#mk)"/><text class="ts" x="382" y="292">빛의 밝기, 고리 길이</text>
+<circle class="cn" cx="120" cy="96" r="11"/><text class="cx" x="120" y="100.3" text-anchor="middle">1</text><polyline class="ld" points="131,100 168,118"/><circle class="cn" cx="410" cy="80" r="11"/><text class="cx" x="410" y="84.3" text-anchor="middle">2</text><polyline class="ld" points="399,84 328,104"/><circle class="cn" cx="260" cy="196" r="11"/><text class="cx" x="260" y="200.3" text-anchor="middle">3</text><circle class="cn" cx="330" cy="48" r="11"/><text class="cx" x="330" y="52.3" text-anchor="middle">4</text><polyline class="ld" points="319,52 292,66"/></svg><ol><li><b>테 아래의 빛 띠</b><span>금속 테 바로 아래, 옆면 한 바퀴에 빛이 나오는 띠가 있다. 빛은 바닥과 둘레로 은은하게 퍼진다.</span></li><li><b>마이크 네 개</b><span>스피커가 내는 음악을 빼고 남은 소리를 주변 소음으로 잰다. 사람이 말하고 있지 않아도 잰다.</span></li><li><b>닿는 거리 계산</b><span>내는 소리의 크기와 주변 소음으로, 음악이 소음에 묻히지 않고 들리는 거리를 구한다. 벽이 가까운 실내에서는 덜 맞는다(가안).</span></li><li><b>빛과 고리</b><span>구한 거리만큼 빛이 밝아지고 윗면의 고리가 길어진다. 사람이 맞춰 둔 거리보다 줄면 고리가 주황이 된다.</span></li></ol></div></div>
 </section>
 
 <section class="scene" id="kf2">
@@ -222,6 +228,11 @@ h1{font-size:clamp(36px,4.6vw,70px)}
     <div class="row" id="places"><button data-n="0" aria-pressed="false">조용한 방에서 켜기</button><button data-n="1" aria-pressed="false">시끄러운 마당에서 켜기</button></div>
     <p class="note" id="placenote">장소를 바꿔 켜 본다.</p>
   </div>
+<div class="mech"><p class="mhd">작동 원리</p><div class="mg"><svg viewBox="0 0 520 230" role="img" aria-label="조용한 방과 시끄러운 마당을 견준 그림. 주변 소음이 클수록 첫 음량이 크고, 소리가 닿는 거리는 같다."><defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" class="mh"/></marker></defs>
+<text class="ts" x="130" y="52">주변 소음</text><text class="ts" x="262" y="52">첫 음량</text><text class="ts" x="408" y="52">닿는 거리</text>
+<circle class="cn" cx="208" cy="48" r="11"/><text class="cx" x="208" y="52.3" text-anchor="middle">1</text><circle class="cn" cx="326" cy="48" r="11"/><text class="cx" x="326" y="52.3" text-anchor="middle">2</text><circle class="cn" cx="486" cy="48" r="11"/><text class="cx" x="486" y="52.3" text-anchor="middle">3</text>
+<text class="ts" x="14" y="108">조용한 방</text><path class="ds" d="M130,104 h36"/><path class="ac w5" d="M262,104 h56"/><path class="ln" d="M408,104 h96 M504,96 v16"/><text class="ts" x="14" y="180">시끄러운 마당</text><path class="ds" d="M130,176 h96"/><path class="ac w5" d="M262,176 h110"/><path class="ln" d="M408,176 h96 M504,168 v16"/>
+<path class="ld" d="M10,140 h500"/></svg><ol><li><b>주변 소음</b><span>켜고 2초 동안 마이크가 잰다.</span></li><li><b>첫 음량</b><span>소음이 클수록 큰 소리로 시작한다.</span></li><li><b>닿는 거리</b><span>지난번에 사람이 판을 돌려 맞춰 둔 거리 그대로다. 그래서 빛이 닿는 자리가 지난번과 같다.</span></li></ol></div></div>
 </section>
 
 <section class="scene" id="kf3">

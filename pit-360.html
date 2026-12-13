@@ -10,7 +10,7 @@
 const viewer=document.getElementById('speaker');
 const statusText=document.getElementById('status');
 const palettes={charcoal:{Mat_Fabric:[.07,.07,.078,1],Mat_Body:[.024,.0225,.021,1],Mat_Grille:[.02,.02,.022,1],Mat_Silicone:[.01,.01,.01,1],Mat_Light:[.05,.05,.05,1]},sand:{Mat_Fabric:[.52,.47,.40,1],Mat_Body:[.60,.56,.50,1],Mat_Grille:[.30,.27,.23,1],Mat_Silicone:[.20,.18,.16,1],Mat_Light:[.62,.58,.52,1]}};
-let selectedColor='charcoal',loaded=false;
+let selectedColor='sand',loaded=false;
 function applyColor(){if(!viewer.model)return;for(const material of viewer.model.materials){const color=palettes[selectedColor][material.name.replace(/_(L|R|\d\d)$/,'')];if(color)material.pbrMetallicRoughness.setBaseColorFactor(color);if(/Phone|Tablet/.test(material.name)){const f=material.pbrMetallicRoughness.baseColorFactor;material.pbrMetallicRoughness.setBaseColorFactor([f[0],f[1],f[2],0]);material.setEmissiveFactor([0,0,0]);}}}
 function select(button,attribute){document.querySelectorAll('['+attribute+']').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));}
 document.querySelectorAll('[data-color]').forEach(button=>button.addEventListener('click',()=>{selectedColor=button.dataset.color;select(button,'data-color');applyColor();}));
