@@ -147,6 +147,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
 .steps span{font-size:16px;line-height:1.65;color:#3d3b31}
 #scenario .row{justify-content:center}
 @media (max-width:820px){.sgrid{grid-template-columns:1fr}}
+#mvb,#mv0,#mv2{background-image:radial-gradient(circle at 50% 60%,rgba(245,184,90,.55) 0,rgba(245,201,127,.28) calc(var(--glow,30%) * .6),rgba(245,217,168,0) var(--glow,30%))}
 </style>
 </head>
 <body>
@@ -156,7 +157,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
     <nav><a href="index.html">처음 화면으로</a><span>CONCEPT 2 · REACH</span><a href="pit.html">PIT 보기</a></nav>
     <div>
       <h1>끝자리까지 들리는지, 보인다.</h1>
-      <p>둘러앉은 자리 한가운데에 놓으면, 가장 먼 사람에게 소리가 어떻게 들리는지를 윗면의 빛 고리가 보여 준다. 그래서 들어 보러 일어나지 않고 앉은 채로 음량을 맞출 수 있다.</p>
+      <p>둘러앉은 자리 한가운데에 놓으면, 소리가 닿는 데까지 빛이 퍼진다. 맨 끝 사람에게 빛이 닿아 있으면 소리도 닿는다. 그래서 들어 보러 일어나지 않고 앉은 채로 음량을 맞출 수 있다.</p>
     </div>
   </div>
   <div class="pic" role="img" aria-label="해 질 녘 나무 탁자 위에 놓인 REACH와 둘러앉은 사람들"></div>
@@ -168,8 +169,8 @@ h1{font-size:clamp(36px,4.6vw,70px)}
 
     <h2>걸어가 들어 보지 않고, 앉은 자리에서 맞춘다.</h2>
     <dl class="hev">
-      <div><dt>H</dt><dd>가장 먼 자리에서 들리는 크기를 윗면의 빛 고리로 보여 줘서</dd></div>
-      <div><dt>E</dt><dd>음량을 맡은 사람이 걸어가 들어 보지 않고 앉은 자리에서 맞추므로</dd></div>
+      <div><dt>H</dt><dd>소리가 닿는 거리만큼 빛이 퍼지게 해서</dd></div>
+      <div><dt>E</dt><dd>음량을 맡은 사람이 걸어가 들어 보지 않고 끝자리에 빛이 닿았는지만 보면 되므로</dd></div>
       <div><dt>V</dt><dd>둘러앉은 모두가 알맞은 크기로 음악을 듣게 됨</dd></div>
     </dl>
     <p class="src">근거 I02 · 요구사항 1 · 2</p>
@@ -177,7 +178,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
   <div class="v">
     <model-viewer id="mvb" src="assets/REACH.glb?v=9" touch-action="pan-y" camera-orbit="0deg 30deg 105%" field-of-view="26deg" shadow-intensity="0.8" exposure="1.0" shadow-softness="0.85" environment-image="neutral" interaction-prompt="none" alt="REACH 3D 모델. 스크롤하면 윗면의 빛 고리가 길어지고 색이 바뀐다."></model-viewer>
     <div class="state" id="sb"></div>
-    <p class="note">스크롤하면 음량이 올라가면서 고리가 길어지고, 두 줄 사이에 들어오면 초록이 된다.</p>
+    <p class="note">스크롤하면 음량이 올라가면서 둘레의 빛이 넓어지고 윗면의 고리가 길어진다.</p>
   </div>
 </section>
 
@@ -185,9 +186,9 @@ h1{font-size:clamp(36px,4.6vw,70px)}
   <div class="t">
     <p class="kfn">Key Design Insight 01</p>
 
-    <h2>맨 뒷사람에게 들리는 크기를, 빛 고리로 본다.</h2>
-    <p>판을 돌리면 고리가 길어지면서 색이 바뀌는데, 두 줄에 못 미치면 주황, 두 줄 사이면 초록, 넘어가면 빨강이다. 길이도 같이 바뀌기 때문에 색을 구분하기 어려운 사람도 읽을 수 있다.</p>
-    <dl class="hev kh"><div><dt>H</dt><dd>가장 먼 자리에서 들리는 크기를 윗면의 빛 고리로 보여 줘서</dd></div><div><dt>E</dt><dd>음량을 맡은 사람이 걸어가 들어 보지 않고 앉은 자리에서 맞추므로</dd></div><div><dt>V</dt><dd>둘러앉은 모두가 알맞은 크기로 음악을 듣게 됨</dd></div></dl>
+    <h2>소리가 닿는 데까지, 빛이 닿는다.</h2>
+    <p>판을 돌려 음량을 올리면 테 아래에서 퍼지는 빛도 같이 넓어진다. 맨 끝 사람에게 빛이 닿아 있으면 소리도 닿는 것이다. 주변이 시끄러워지면 같은 음량이어도 소리가 덜 닿으므로 빛도 물러나고, 윗면의 고리가 주황으로 바뀐다. 해가 있는 낮에는 고리의 길이로 같은 것을 본다.</p>
+    <dl class="hev kh"><div><dt>H</dt><dd>소리가 닿는 거리만큼 빛이 퍼지게 해서</dd></div><div><dt>E</dt><dd>음량을 맡은 사람이 걸어가 들어 보지 않고 끝자리에 빛이 닿았는지만 보면 되므로</dd></div><div><dt>V</dt><dd>둘러앉은 모두가 알맞은 크기로 음악을 듣게 됨</dd></div></dl>
     <p class="src">근거 I02 · 요구사항 1 · 2</p>
   </div>
   <div class="v">
@@ -196,9 +197,9 @@ h1{font-size:clamp(36px,4.6vw,70px)}
     <model-viewer id="mv0" hidden src="assets/REACH.glb?v=9" camera-controls touch-action="pan-y" camera-orbit="0deg 38deg 130%" field-of-view="26deg" shadow-intensity="0.8" exposure="1.0" shadow-softness="0.85" environment-image="neutral" interaction-prompt="none" alt="REACH 3D 모델. 막대를 움직이면 윗면의 빛 고리가 바뀐다."></model-viewer>
     <div class="state" id="s1"></div>
     <div class="row"><input id="vol1" type="range" min="0" max="100" value="30" aria-label="판 돌리기 (음량)"></div>
-    <p class="note" id="note1">가운데 판을 끌어 돌리거나 막대를 움직인다. 원이 맨 뒷사람에게 닿으면 알맞다.</p>
+    <div class="row" id="noise1"><button data-n="0" aria-pressed="true">조용할 때</button><button data-n="1" aria-pressed="false">주변이 시끄러워짐</button></div>
+    <p class="note" id="note1">가운데 판을 끌어 돌리거나 막대를 움직인다. 빛이 맨 끝 사람(짙은 점)에게 닿으면 된다.</p>
   </div>
-<div class="mech"><p class="mhd">작동 원리</p><div class="mg"><svg viewBox="0 0 520 310" role="img" aria-label="위에서 본 빛 고리와 눈금, 금속 테와 판 사이 홈의 단면, 음량과 거리로 고리 길이를 정하는 흐름."><defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" class="mh"/></marker></defs><circle class="ln fl" cx="150" cy="150" r="112"/><circle class="ln" cx="150" cy="150" r="96"/><circle class="ln" cx="150" cy="150" r="80"/><path class="ac w5" d="M150,238 A88,88 0 1 1 226.2,194"/><line class="ln w3" x1="150" y1="250" x2="150" y2="262"/><line class="ln w3" x1="236" y1="200" x2="247" y2="206"/><line class="ln w3" x1="237" y1="100" x2="248" y2="94"/><text class="ts" x="150" y="154" text-anchor="middle">돌리는 판</text><g transform="translate(300,70)"><path class="ln fl" d="M0,60 h70 v-40 h-22 v-20 h-48"/><rect class="acf" x="52" y="10" width="14" height="6"/><rect class="ac" x="50" y="4" width="18" height="6" rx="3"/><path class="ln" d="M78,20 h100 v-34 h-100 z"/><text class="ts" x="128" y="8" text-anchor="middle">판</text><text class="ts" x="24" y="44" text-anchor="middle">금속 테</text></g><text class="ts" x="390" y="160" text-anchor="middle">테와 판 사이의 홈(단면)</text><circle class="cn" cx="359" cy="40" r="11"/><text class="cx" x="359" y="44.3" text-anchor="middle">1</text><polyline class="ld" points="359,51 359,72"/><circle class="cn" cx="268" cy="82" r="11"/><text class="cx" x="268" y="86.3" text-anchor="middle">2</text><polyline class="ld" points="258,86 250,92"/><g transform="translate(300,196)"><rect class="ln" x="0" y="0" width="62" height="34" rx="6"/><rect class="ln" x="0" y="46" width="62" height="34" rx="6"/><rect class="ac" x="120" y="22" width="80" height="36" rx="6"/><text class="ts" x="31" y="21" text-anchor="middle">음량</text><text class="ts" x="31" y="67" text-anchor="middle">거리</text><text class="ts" x="160" y="44" text-anchor="middle">고리 길이</text><line class="ln" x1="64" y1="17" x2="116" y2="34" marker-end="url(#mk)"/><line class="ln" x1="64" y1="63" x2="116" y2="46" marker-end="url(#mk)"/></g><circle class="cn" cx="388" cy="290" r="11"/><text class="cx" x="388" y="294.3" text-anchor="middle">3</text></svg><ol><li><b>빛 띠와 확산 고리</b><span>금속 테와 돌리는 판 사이의 홈에 들어 있다. 폭 6mm의 한 줄로 보인다.</span></li><li><b>각인 두 줄</b><span>금속 테에 새긴 ‘알맞음’ 구간이다. 고리 끝이 두 줄 사이에 오면 초록, 못 미치면 주황, 넘으면 빨강이 된다.</span></li><li><b>길이를 셈한다</b><span>지금 음량과 가장 먼 자리까지의 거리로 그 자리에서 들리는 크기를 셈해서 고리의 길이와 색으로 바꾼다. 판을 돌리면 바로 따라 움직인다.</span></li></ol></div></div>
 </section>
 
 <section class="scene" id="kf2">
@@ -206,22 +207,21 @@ h1{font-size:clamp(36px,4.6vw,70px)}
     <p class="kfn">Key Design Insight 02</p>
 
     <h2>켜면, 그 자리에 맞는 음량으로 시작한다.</h2>
-    <p>켜면 스피커가 그 자리에 맞는 음량에서 시작하기 때문에, 거기서 조금만 돌리면 된다. 자리를 재는 일은 금속 테 옆면의 마이크 구멍 네 개가 한다.</p>
+    <p>켜면 지난번에 맞춰 둔 거리까지 닿는 음량에서 시작한다. 조용한 방에서는 작게, 시끄러운 마당에서는 크게 시작해서 빛이 닿는 자리는 같다. 주변이 얼마나 시끄러운지는 금속 테 옆면의 마이크 구멍 네 개가 잰다. 사람이 말하고 있지 않아도 된다.</p>
     <ol class="how" id="how2">
-      <li><b>듣는다</b><span>켜는 순간, 사방을 향한 마이크 네 개로 주변 소리와 울림을 듣는다.</span></li>
-      <li><b>가장 먼 자리를 잡는다</b><span>말소리가 들려오는 방향 가운데 가장 먼 쪽을 맨 뒷사람의 자리로 잡는다.</span></li>
-      <li><b>시작 음량을 정한다</b><span>그 자리에서 알맞게 들리는 음량으로 시작하고, 그 뒤로는 사람이 돌린 값이 우선이다.</span></li>
+      <li><b>듣는다</b><span>켜는 순간 2초 동안, 마이크 네 개로 주변이 얼마나 시끄러운지 잰다.</span></li>
+      <li><b>지난번 거리를 꺼낸다</b><span>지난번에 사람이 판을 돌려 맞춰 둔, 소리가 닿는 거리를 기억하고 있다.</span></li>
+      <li><b>시작 음량을 정한다</b><span>지금의 소음 속에서 그 거리까지 닿는 음량으로 시작한다. 그 뒤로는 사람이 돌린 값이 우선이다.</span></li>
     </ol>
-    <dl class="hev kh"><div><dt>H</dt><dd>켜는 순간 그 공간에 맞는 음량을 스피커가 먼저 잡게 해서</dd></div><div><dt>E</dt><dd>낮췄다가 조금씩 올리지 않으므로</dd></div><div><dt>V</dt><dd>어디서 켜도 놀라지 않음</dd></div></dl>
+    <dl class="hev kh"><div><dt>H</dt><dd>켜는 순간 주변 소음을 재고 지난번 거리까지 닿는 음량을 먼저 잡게 해서</dd></div><div><dt>E</dt><dd>낮췄다가 조금씩 올리지 않으므로</dd></div><div><dt>V</dt><dd>어디서 켜도 놀라지 않음</dd></div></dl>
     <p class="src">근거 I09 · 요구사항 2, I02 · 아이디어 1</p>
   </div>
   <div class="v">
     <div class="board" id="b2"></div>
     <div class="state" id="s2"></div>
-    <div class="row" id="places"><button data-far="120" aria-pressed="false">작은 방에서 켜기</button><button data-far="225" aria-pressed="false">마당에서 켜기</button></div>
+    <div class="row" id="places"><button data-n="0" aria-pressed="false">조용한 방에서 켜기</button><button data-n="1" aria-pressed="false">시끄러운 마당에서 켜기</button></div>
     <p class="note" id="placenote">장소를 바꿔 켜 본다.</p>
   </div>
-<div class="mech"><p class="mhd">작동 원리</p><div class="mg"><svg viewBox="0 0 520 290" role="img" aria-label="위에서 본 그림. 금속 테의 마이크 네 개가 가장 먼 사람의 말소리가 오는 방향과 거리를 잡는다."><defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" class="mh"/></marker></defs><circle class="ln fl" cx="150" cy="160" r="58"/><circle class="ln" cx="150" cy="160" r="40"/><circle class="acf" cx="191.0" cy="201.0" r="5"/><circle class="acf" cx="109.0" cy="201.0" r="5"/><circle class="acf" cx="191.0" cy="119.0" r="5"/><circle class="acf" cx="109.0" cy="119.0" r="5"/><circle class="ln" cx="440" cy="60" r="13"/><text class="ts" x="440" y="34" text-anchor="middle">가장 먼 사람</text><path class="ds" d="M398,66 a44,44 0 0 0 20,36 M360,62 a84,84 0 0 0 36,70 M320,56 a126,126 0 0 0 54,106 M280,50 a170,170 0 0 0 70,142"/><path class="ac" d="M191,119 L427,64" stroke-dasharray="2 5"/><circle class="ln" cx="60" cy="250" r="11"/><circle class="ln" cx="250" cy="262" r="11"/><circle class="ln" cx="40" cy="90" r="11"/><circle class="cn" cx="150" cy="78" r="11"/><text class="cx" x="150" y="82.3" text-anchor="middle">1</text><polyline class="ld" points="160,86 186,114"/><circle class="cn" cx="300" cy="112" r="11"/><text class="cx" x="300" y="116.3" text-anchor="middle">2</text><circle class="cn" cx="400" cy="130" r="11"/><text class="cx" x="400" y="134.3" text-anchor="middle">3</text><g transform="translate(330,206)"><path class="ln" d="M0,56 h150"/><path class="ac w3" d="M0,56 C40,56 50,14 150,14"/><text class="ts" x="75" y="76" text-anchor="middle">시작 음량</text></g><circle class="cn" cx="498" cy="220" r="11"/><text class="cx" x="498" y="224.3" text-anchor="middle">4</text></svg><ol><li><b>마이크 네 개</b><span>금속 테 옆면에 사방으로 있다. 켜는 순간 주변 소리와 울림을 듣는다.</span></li><li><b>방향</b><span>말소리가 네 마이크에 닿는 시간의 차이로 그 소리가 들려오는 방향을 안다.</span></li><li><b>거리</b><span>그 방향에서 온 말소리의 크기와 울림으로 가장 먼 사람까지의 거리를 가늠한다(가안).</span></li><li><b>시작 음량</b><span>그 자리에서 알맞게 들리는 음량에서 시작한다. 그 뒤로는 사람이 판을 돌린 값이 우선이다.</span></li></ol></div></div>
 </section>
 
 <section class="scene" id="kf3">
@@ -301,7 +301,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
       <tr><td>윗면 테</td><td>결이 보이는 알루미늄, 각인 두 줄</td></tr>
       <tr><td>가운데 판</td><td>테 위로 8mm 올라온 돌리는 판. 옆면에 세로 홈이 있어 손가락에 걸린다. 표면이 광전지</td></tr>
       <tr><td>조작</td><td>판을 돌려서 켜고, 끄고, 음량을 맞춘다. 누르는 버튼 없음. 재생과 곡 넘기기는 이어진 기기에서</td></tr>
-      <tr><td>빛</td><td>빛 고리 하나. 음량은 주황 · 초록 · 빨강, 충전은 따뜻한 흰색</td></tr>
+      <tr><td>빛</td><td>테 아래에서 사방으로 퍼지는 따뜻한 빛. 소리가 닿는 만큼 넓어진다. 윗면의 빛 고리는 같은 것을 길이와 색으로 보여 준다</td></tr>
       <tr><td>마이크</td><td>테 아래 구멍 네 개</td></tr>
       <tr><td>충전</td><td>윗면 광전지, 바닥 쪽 단자</td></tr>
       <tr><td>재생 시간</td><td>약 8시간. 햇빛 아래 1시간을 두면 약 15분이 더해진다 (배터리 37Wh 기준 계산값, 가안)</td></tr>
@@ -321,9 +321,9 @@ h1{font-size:clamp(36px,4.6vw,70px)}
     </div>
     <ol class="steps" id="steps">
       <li data-s="0" class="on"><b>낮</b><span>마당 탁자에 둔다. 꺼져 있는 동안 윗면이 빛을 받아 채워진다.</span></li>
-      <li data-s="1"><b>모일 때</b><span>판을 돌려 켠다. 그 자리에 알맞은 음량에서 시작하고, 고리가 초록으로 켜진다.</span></li>
+      <li data-s="1"><b>모일 때</b><span>판을 돌려 켠다. 지난번 거리까지 닿는 음량에서 시작하고, 빛이 맨 끝 사람에게 닿는지 본다.</span></li>
       <li data-s="2"><b>이야기할 때</b><span>누가 말하면 음악이 물러서고, 말이 끝나면 돌아온다.</span></li>
-      <li data-s="3"><b>자리가 커질 때</b><span>늦게 온 사람이 멀리 앉는다. 고리가 주황으로 줄어든다. 판을 돌려 초록이 되는 데서 멈춘다.</span></li>
+      <li data-s="3"><b>시끄러워질 때</b><span>사람이 늘어 떠드는 소리가 커진다. 빛이 물러나고 고리가 주황이 된다. 판을 돌려 빛이 다시 끝자리에 닿게 한다.</span></li>
     </ol>
   </div>
   <details>
@@ -349,18 +349,20 @@ h1{font-size:clamp(36px,4.6vw,70px)}
 
 <script>
 const press = (wrap, el) => wrap.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === el));
-const COL = { low: '#dc9a4e', ok: '#6fa67d', high: '#d4705f' }, WORD = { low: '작음', ok: '알맞음', high: '큼' };
-const ST = { v: 0.30, far: 225, duck: 1, level: 0 }, boards = [];
-// 고리가 보여 주는 것은 '가장 먼 자리에서 들리는 크기'. 0.5~0.7이 알맞음(각인 두 줄 사이).
-const farLevel = () => Math.min(1, (ST.v * ST.duck) * 0.5 / ((ST.far - 70) / 300));
-const kind = (L) => (L < 0.5 ? 'low' : L <= 0.7 ? 'ok' : 'high');
+const COL = { low: '#dc9a4e', ok: '#6fa67d', high: '#d4705f' }, WORD = { low: '닿는 거리가 줄었다', ok: '맞춰 둔 데까지 닿는다', high: '가까운 사람에게 크다' };
+const ST = { v: 0.30, far: 225, duck: 1, level: 0, noise: 0, set: 0.30 }, boards = [];
+// 빛과 고리가 보여 주는 것은 '소리가 닿는 거리'. 스피커가 아는 것은 자기 음량과 주변 소음뿐이다.
+// set: 사람이 마지막으로 판을 돌려 맞춰 둔 거리. 주변이 시끄러워져 닿는 거리가 그보다 줄면 주황.
+const NF = () => 1 + ST.noise * 0.45;
+const farLevel = () => Math.min(1, ST.v * ST.duck / NF());
+const kind = () => (ST.v * ST.duck > 0.86 ? 'high' : farLevel() < ST.set * 0.9 && ST.duck === 1 ? 'low' : 'ok');
 const pol = (r, deg) => { const a = (deg + 90) * Math.PI / 180; return [300 + r * Math.cos(a), 300 + r * Math.sin(a)]; };   // 0° = 아래, 시계 방향
 const arc = (r, d0, d1) => { const [x0, y0] = pol(r, d0), [x1, y1] = pol(r, d1); return `M${x0} ${y0}A${r} ${r} 0 ${d1 - d0 > 180 ? 1 : 0} 1 ${x1} ${y1}`; };
 
 function Board(el, stateEl, opts) {
   const seats = [[120, 40], [120, 150], [120, 265], [ST.far, 205], [170, 320], [150, 95]];
   el.innerHTML = `<svg viewBox="0 0 600 600" role="img" aria-label="위에서 본 자리. 가운데가 스피커, 둘레의 점이 사람.">
-    <circle class="wave" cx="300" cy="300" r="80" fill="none" stroke-width="2"/><circle class="reach" cx="300" cy="300" r="80" fill-opacity=".16"/>
+    <defs><radialGradient id="glow${Board.n = (Board.n || 0) + 1}"><stop offset="0" stop-color="#f5b85a" stop-opacity=".85"/><stop offset=".72" stop-color="#f5c27a" stop-opacity=".6"/><stop offset="1" stop-color="#f5d9a8" stop-opacity="0"/></radialGradient></defs><circle class="wave" cx="300" cy="300" r="80" fill="none" stroke-width="2"/><circle class="reach" cx="300" cy="300" r="80" fill="url(#glow${Board.n})"/>
     ${seats.map((s, i) => `<g class="seat" data-i="${i}"><circle r="15"/></g>`).join('')}
     <g class="mics">${[45, 135, 225, 315].map((d) => { const [x, y] = pol(77, d); return `<circle cx="${x}" cy="${y}" r="3.2"/><circle class="ear" cx="${x}" cy="${y}" r="9"/>`; }).join('')}</g>
     <circle cx="300" cy="300" r="74" fill="#b7b6b0"/><path d="${arc(62, 4, 356)}" fill="none" stroke="#d9d6cd" stroke-width="8" stroke-linecap="round"/>
@@ -369,9 +371,9 @@ function Board(el, stateEl, opts) {
     <g class="dial"><circle cx="300" cy="300" r="52" fill="#1c1d22"/><path d="M300 300V256" stroke="#55565c" stroke-width="3" stroke-linecap="round"/></g></svg>`;
   const q = (s) => el.querySelector(s), ring = q('.ring'), reach = q('.reach'), wave = q('.wave'), dial = q('.dial'), sg = el.querySelectorAll('.seat');
   function draw() {
-    const L = farLevel(), k = kind(L), r = 70 + ST.v * ST.duck * 300;
+    const L = farLevel(), k = kind(), r = 70 + L * 300;
     ring.setAttribute('d', arc(62, 4, 4 + Math.max(2, L * 344))); ring.setAttribute('stroke', COL[k]);
-    reach.setAttribute('r', r); reach.setAttribute('fill', COL[k]); wave.setAttribute('r', r + 6 + ST.level * 22); wave.setAttribute('stroke', COL[k]);
+    reach.setAttribute('r', r * 1.12); wave.setAttribute('r', r + 6 + ST.level * 22); wave.setAttribute('stroke', COL[k]);
     dial.setAttribute('transform', `rotate(${-150 + ST.v * 300} 300 300)`);
     seats[3][0] = ST.far;
     sg.forEach((g, i) => { const [x, y] = pol(seats[i][0], seats[i][1]); g.setAttribute('transform', `translate(${x} ${y})`); const far = i === 3; g.firstChild.setAttribute('fill', far ? '#25241d' : (seats[i][0] <= r ? '#565c40' : '#b9b19f')); g.firstChild.setAttribute('r', far ? 19 : 14); });
@@ -396,21 +398,23 @@ function setRing(mv, k, n) {
   mv._k = k; mv._n = n;
 }
 function ring3d() {
-  const L = farLevel(), k = kind(L), n = Math.max(1, Math.min(NSEG, Math.round(L * NSEG)));
+  const L = farLevel(), k = kind(), n = Math.max(1, Math.min(NSEG, Math.round(L * NSEG)));
+  document.querySelectorAll('#mv0,#mv2').forEach((mv) => mv.style.setProperty('--glow', (18 + L * 60).toFixed(1) + '%'));
   document.querySelectorAll('model-viewer').forEach((mv) => { if (mv.id !== 'mvb' && mv.id !== 'mvs') setRing(mv, k, n); });
   bigScroll();
 }
 function bigScroll() {
   const sec = document.getElementById('bigidea'), mv = document.getElementById('mvb'); if (!sec) return;
-  const r = sec.getBoundingClientRect(), vh = innerHeight, p = Math.max(0, Math.min(1, (vh * 0.45 - r.top) / (vh * 0.6))), L = 0.06 + p * 0.56, k = kind(L);
-  setRing(mv, k, Math.max(1, Math.round(L * NSEG))); const sb = document.getElementById('sb'); sb.textContent = WORD[k]; sb.style.color = COL[k];
+  const r = sec.getBoundingClientRect(), vh = innerHeight, p = Math.max(0, Math.min(1, (vh * 0.45 - r.top) / (vh * 0.6))), L = 0.06 + p * 0.56, k = 'ok'; mv.style.setProperty('--glow', (18 + L * 60).toFixed(1) + '%');
+  setRing(mv, k, Math.max(1, Math.round(L * NSEG))); const sb = document.getElementById('sb'); sb.textContent = p > 0.9 ? '끝자리까지 닿는다' : '빛이 넓어지는 중'; sb.style.color = COL[k];
 }
 addEventListener('scroll', bigScroll, { passive: true });
 boards.push(ring3d);
 const view1 = document.getElementById('view1'), mv0 = document.getElementById('mv0'), b1 = document.getElementById('b1');
-view1.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d3 = b.dataset.view === '3d'; b1.hidden = d3; mv0.hidden = !d3; press(view1, b); document.getElementById('note1').textContent = d3 ? '막대를 움직이면 윗면의 빛 고리가 길어지고 색이 바뀐다. 모델은 끌어서 돌려 볼 수 있다.' : '가운데 판을 끌어 돌리거나 막대를 움직인다. 원이 맨 뒷사람에게 닿으면 알맞다.'; });
-const vol1 = document.getElementById('vol1');
-function setV(v) { ST.v = Math.max(0.02, Math.min(1, v)); Sound.setVolume(ST.v); vol1.value = Math.round(ST.v * 100); boards.forEach((f) => f()); }
+view1.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d3 = b.dataset.view === '3d'; b1.hidden = d3; mv0.hidden = !d3; press(view1, b); document.getElementById('note1').textContent = d3 ? '막대를 움직이면 둘레의 빛이 넓어지고 윗면의 고리가 길어진다. 모델은 끌어서 돌려 볼 수 있다.' : '가운데 판을 끌어 돌리거나 막대를 움직인다. 빛이 맨 끝 사람(짙은 점)에게 닿으면 된다.'; });
+const vol1 = document.getElementById('vol1'), noise1 = document.getElementById('noise1');
+noise1.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ST.noise = +b.dataset.n; press(noise1, b); boards.forEach((f) => f()); document.getElementById('note1').textContent = ST.noise ? '같은 음량인데 빛이 물러났다. 판을 돌려 다시 맨 끝 사람에게 닿게 한다.' : '가운데 판을 끌어 돌리거나 막대를 움직인다. 빛이 맨 끝 사람(짙은 점)에게 닿으면 된다.'; });
+function setV(v, auto) { ST.v = Math.max(0.02, Math.min(1, v)); if (!auto) ST.set = Math.min(1, ST.v / NF()); Sound.setVolume(ST.v); vol1.value = Math.round(ST.v * 100); boards.forEach((f) => f()); }
 Board(document.getElementById('b1'), document.getElementById('s1'), { drag: true });
 Board(document.getElementById('b2'), document.getElementById('s2'));
 Board(document.getElementById('b4'), document.getElementById('s4'));
@@ -422,11 +426,11 @@ Sound.onFrame((s) => { ST.level = s.level; boards.forEach((f) => f()); document.
 // 02 장소를 바꿔 켜기
 const places = document.getElementById('places');
 const how2 = document.querySelectorAll('#how2 li'), b2el = document.getElementById('b2'); let howT = [];
-places.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; press(places, b); Sound.start(); howT.forEach(clearTimeout); const pn = document.getElementById('placenote'), far = +b.dataset.far;
+places.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; press(places, b); Sound.start(); howT.forEach(clearTimeout); const pn = document.getElementById('placenote'), n = +b.dataset.n, keep = 0.52;
   const step = (i) => how2.forEach((li, k) => li.classList.toggle('on', k === i));
-  setV(0.04); ST.far = far; boards.forEach((f) => f()); b2el.classList.add('listen'); step(0); pn.textContent = '마이크 네 개가 주변 소리와 울림을 듣는다.';
-  howT = [setTimeout(() => { step(1); b2el.classList.remove('listen'); b2el.classList.add('found'); pn.textContent = '말소리가 들려온 가장 먼 쪽을 맨 뒷사람의 자리로 잡았다.'; }, 1100),
-          setTimeout(() => { step(2); b2el.classList.remove('found'); setV(((far - 70) / 300) * 1.2); pn.textContent = (far < 200 ? '가까이 앉은 작은 방. 작은 소리로 시작했다.' : '멀리 앉은 마당. 더 큰 소리로 시작했다.') + ' 고리는 처음부터 초록이다.'; }, 2200),
+  ST.noise = n; press(noise1, noise1.querySelector('[data-n="' + n + '"]')); setV(0.04, true); ST.set = keep; boards.forEach((f) => f()); b2el.classList.add('listen'); step(0); pn.textContent = '마이크 네 개가 주변이 얼마나 시끄러운지 잰다.';
+  howT = [setTimeout(() => { step(1); b2el.classList.remove('listen'); pn.textContent = '지난번에 맞춰 둔 거리를 꺼냈다.'; }, 1100),
+          setTimeout(() => { step(2); setV(keep * NF(), true); pn.textContent = (n ? '시끄러운 마당. 더 큰 소리로 시작했다.' : '조용한 방. 작은 소리로 시작했다.') + ' 빛이 닿는 자리는 지난번과 같다.'; }, 2200),
           setTimeout(() => step(-1), 4200)]; });
 
 // 04 말하면 물러선다
