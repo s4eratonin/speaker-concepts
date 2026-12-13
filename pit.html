@@ -22,7 +22,8 @@ p{max-width:30em;text-wrap:pretty}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-model-viewer{display:block;width:100%;height:min(60svh,540px);background:radial-gradient(52% 50% at 50% 60%,#5d4838,#17100c 100%);--poster-color:transparent}
+model-viewer{display:block;width:100%;height:min(60svh,540px);background:#2a221c;--poster-color:transparent}
+.heroimg{display:block;width:100%;height:auto}
 
 .hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto 1fr;column-gap:clamp(16px,3vw,48px);padding:28px var(--m) 40px}
 .hero nav{grid-column:1/-1;display:flex;justify-content:space-between;font-size:15px;color:var(--dim)}
@@ -30,7 +31,7 @@ model-viewer{display:block;width:100%;height:min(60svh,540px);background:radial-
 .hero .name{font-size:15px;font-weight:600;color:var(--amber);margin-bottom:16px}
 .hero .lead p:last-child{font-size:clamp(17px,1.4vw,20px);color:var(--soft);margin-top:22px;max-width:25em}
 .hero .stage{align-self:center}
-.hero model-viewer{height:min(72svh,680px)}
+
 
 .scene{min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:center;padding:11svh var(--m);border-top:1px solid var(--line)}
 .kfn{font-size:15px;font-weight:600;color:var(--amber);margin-bottom:14px}
@@ -81,7 +82,7 @@ details table{margin-top:22px}
 .bar a{margin-left:auto;font-size:15px;white-space:nowrap}.bar a + a{margin-left:22px}
 @media (max-width:820px){
   .hero,.scene,.design .grid,.sgrid,.shots{grid-template-columns:1fr}
-  .hero{grid-template-rows:auto auto auto;row-gap:28px}.hero model-viewer{height:52svh}
+  .hero{grid-template-rows:auto auto auto;row-gap:28px}
   .scene{min-height:0;padding:72px 20px;gap:32px}
   model-viewer{height:46svh}
   .bar{gap:10px;padding:10px 14px}.bar span{display:none}.bar button{padding:9px 16px;min-width:64px}.bar input{max-width:64px}.bar a{font-size:13px}.bar a + a{margin-left:10px}
@@ -98,7 +99,7 @@ details table{margin-top:22px}
     <h1>세우면 음악,<br>눕히면 영상.</h1>
     <p>세워 두면 방 전체에 음악을 낸다. 눕히면 위로 온 홈에 화면이 서고, 소리는 화면 앞 자리에 맞춰진다. 누르는 버튼은 없다.</p>
   </div>
-  <div class="stage"><model-viewer id="mv0" data-pit data-pose="0" data-dev="tablet" src="assets/PIT-B.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="24deg 76deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="0.9" shadow-softness="0.9" exposure="1.0" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" environment-image="neutral" interaction-prompt="none" alt="패드를 꽂은 PIT. 재생을 누르면 양 끝의 울림판이 저음에 맞춰 밝아진다."></model-viewer></div>
+  <div class="stage"><img class="heroimg" src="assets/pit_r_sand_kitchen.jpg" alt="주방 조리대에 눕혀 둔 샌드 색 PIT. 위로 온 홈에 휴대폰이 서 있다." width="1672" height="941"></div>
 </header>
 
 <section class="scene" id="bigidea">
@@ -379,7 +380,6 @@ steps.addEventListener('click', (e) => { const li = e.target.closest('li'); if (
 $('runall').addEventListener('click', () => { clearInterval(runTimer); let i = 0; scene(0, true); runTimer = setInterval(() => { i++; if (i > 4) { clearInterval(runTimer); return; } scene(i); }, 4200); });
 
 // 첫 화면은 몇 초마다 서고 눕는다
-let heroT = 0; setInterval(() => { if (!seen.has('mv0') || still) return; heroT++; pits.mv0.to(heroT % 2 ? 1 : 0); }, 5200);
 
 function frame(now) {
   for (const id in pits) { if (!seen.has(id)) continue; const p = pits[id]; p.bass = bs; p.level = lv; lampDraw(id, now); p.step(); }
