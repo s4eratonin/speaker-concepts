@@ -72,6 +72,7 @@ td:first-child{color:var(--dim);white-space:nowrap}
 details{margin-top:64px;border-top:1px solid var(--line);padding-top:24px}
 summary{cursor:pointer;color:var(--amber)}
 details table{margin-top:22px}
+.trace{margin-top:40px}.trace small{display:block;font-size:13px;color:var(--dim)}.trace td:first-child{color:var(--ivory);white-space:normal;font-weight:600;width:36%}.trace td:nth-child(2){white-space:nowrap;color:var(--amber)}
 .bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;padding:12px var(--m);background:rgba(23,16,12,.94);border-top:1px solid var(--line);z-index:10}
 .bar button{background:var(--amber);color:#1b120c;border:0;padding:10px 26px;font-weight:600;min-width:86px}
 .bar input{flex:1;max-width:240px;min-width:60px;accent-color:var(--amber)}
@@ -109,7 +110,7 @@ details table{margin-top:22px}
       <div><dt>E</dt><dd>세우면 둘레의 모두에게, 눕히면 화면 앞 한 사람에게 소리가 맞춰지므로</dd></div>
       <div><dt>V</dt><dd>버튼을 누르지 않아도 음악에서 영상으로 넘어감</dd></div>
     </dl>
-    <p class="src">혁신 유형 · 이질적 속성의 변화</p>
+    <p class="src">혁신 유형 · 이질적 속성의 변화<br>근거 · DI08, DI06, DI12</p>
   </div>
   <div class="v">
     <model-viewer id="mvb" data-pit data-pose="1" src="assets/PIT-A.glb?v=1" camera-orbit="24deg 76deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="0.9" shadow-softness="0.9" exposure="1.3" environment-image="neutral" interaction-prompt="none" loading="lazy" alt="스크롤하면 세워져 있던 PIT이 눕고, 위로 온 홈에 패드가 선다."></model-viewer>
@@ -124,7 +125,7 @@ details table{margin-top:22px}
     <p>긴 면의 앞과 뒤, 패브릭 안쪽에 소리 나는 면이 둘씩 있다. 세우면 넷이 한 소리로 둘레에 퍼진다. 눕히면 화면 쪽 둘만 남아서 왼쪽과 오른쪽 소리를 화면 앞 사람에게 바로 보낸다. 양 끝은 저음을 받쳐 주는 울림판이다.</p>
     <p class="bign">360<small>°</small></p>
     <p class="bigc">세웠을 때 소리가 퍼지는 범위. 눕히면 화면 쪽 좌우 두 소리만 남는다.</p>
-    <p class="src">근거 · <span data-di="F06 F02">F06, F02</span></p>
+    <p class="src">근거 · DI12</p>
   </div>
   <div class="v">
     <canvas id="field" width="1200" height="640" aria-label="위에서 본 그림. 세우면 소리가 둥글게 퍼지고, 눕히면 앞면의 좌우에서 나온 소리가 화면 앞 사람에게 간다."></canvas>
@@ -140,7 +141,7 @@ details table{margin-top:22px}
     <p>눕히면 위로 오는 면에 끝에서 끝까지 홈이 나 있다. 양끝이 열려 있어 휴대폰도, 몸보다 긴 패드도 같은 홈에 선다. 기대어 볼 때는 몸을 뒤로 한 번 넘긴다. 뒤 모서리의 비스듬한 면으로 앉으면서 화면이 더 눕는다.</p>
     <p class="bign">15<small>°</small> · 29<small>°</small></p>
     <p class="bigc">앉아서 볼 때와 기대어 볼 때의 화면 각도 (가안)</p>
-    <p class="src">근거 · <span data-di="F06 I10">F06, I10</span></p>
+    <p class="src">근거 · DI06</p>
   </div>
   <div class="v">
     <model-viewer id="mv2" data-pit data-pose="0" data-dev="tablet" src="assets/PIT-A.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="62deg 80deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="0.9" shadow-softness="0.9" exposure="1.3" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" environment-image="neutral" interaction-prompt="none" loading="lazy" alt="홈에 선 기기와 두 가지 화면 각도"></model-viewer>
@@ -156,7 +157,7 @@ details table{margin-top:22px}
     <p>알림 소리를 스피커로 내지 않는다. 대신 듣던 소리가 한 번 숨을 쉰다. 음량이 짧게 내려갔다 돌아와서, 스피커를 보고 있지 않아도 귀로 안다. 같은 순간 빛 띠가 켜지고, 놓친 연락은 확인할 때까지 약하게 남는다. 세워 두면 빛 띠는 옆면의 세로 줄이 된다.</p>
     <p class="bign">1.5<small>초</small></p>
     <p class="bigc">알림이 왔을 때 빛 띠가 켜져 있는 시간. 소리가 작아지는 것은 0.5초다.</p>
-    <p class="src">근거 · <span data-di="I03">I03</span></p>
+    <p class="src">근거 · DI13</p>
   </div>
   <div class="v" id="v3">
     <model-viewer id="mv3" data-pit data-pose="0" data-dev="tablet" src="assets/PIT-A.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="16deg 78deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="0.9" shadow-softness="0.9" exposure="1.3" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" environment-image="neutral" interaction-prompt="none" loading="lazy" alt="연락이 오면 음악이 짧게 작아졌다 돌아오고 빛 띠가 켜진다."></model-viewer>
@@ -173,7 +174,7 @@ details table{margin-top:22px}
     <p>모드를 고르는 버튼이 없다. 한 손으로 눕히면 홈이 위로 오고 소리가 화면 좌우로 갈린다. 다시 세우면 방 전체의 음악으로 돌아간다. 세워 두면 기기를 받던 홈은 옆면의 세로 선 하나로 남는다.</p>
     <p class="bign">0<small>개</small></p>
     <p class="bigc">음악과 영상을 오갈 때 누르는 버튼</p>
-    <p class="src">근거 · <span data-di="F03 F07">F03, F07</span></p>
+    <p class="src">근거 · DI08, DI03</p>
   </div>
   <div class="v">
     <model-viewer id="mv4" data-pit data-pose="1" src="assets/PIT-A.glb?v=1" camera-orbit="24deg 76deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="0.9" shadow-softness="0.9" exposure="1.3" environment-image="neutral" interaction-prompt="none" loading="lazy" alt="막대를 끌면 PIT이 눕고 선다."></model-viewer>
@@ -238,6 +239,8 @@ details table{margin-top:22px}
       <tr><td>비슷한 제품과 다른 점</td><td>Sonos Five는 눕히면 좌우 두 소리, 세우면 한 소리로 바뀐다. 다만 집에 꽂아 두는 스피커이고 소리는 늘 앞으로만 나간다. Echo Show 10은 카메라와 모터로 화면과 소리를 사람 쪽으로 돌린다. PIT은 들고 다니는 스피커이고, 자세에 따라 소리가 퍼지는 범위와 기기를 받는 자리, 연락을 알리는 방식이 함께 바뀐다</td></tr>
       <tr><td>음원</td><td>이 페이지 안에서 합성한 음악. 외부 음원을 쓰지 않았다</td></tr>
     </table>
+    <table class="trace"><tr><th>Key Design Insight</th><th>출처 Design Insight</th><th>Concept Design Direction의 핵심 값</th></tr><tr><td><small>Key Design Insight 01</small>세우면 방 전체에, 눕히면 화면 앞에.</td><td>DI12</td><td>소리 › 커버리지: 세우면 둘레에, 눕히면 화면 앞에</td></tr><tr><td><small>Key Design Insight 02</small>비어 있던 면에, 화면이 선다.</td><td>DI06</td><td>형태 › 면의 쓰임: 눕혔을 때 위로 오는 면이 기기를 받는다</td></tr><tr><td><small>Key Design Insight 03</small>연락은, 듣던 소리를 끊지 않고 온다.</td><td>DI13</td><td>정보 › 정보를 전하는 방식: 소리가 짧게 작아지고 빛이 남는다</td></tr><tr><td><small>Key Design Insight 04</small>눕히는 동작이, 영상의 시작.</td><td>DI08 · DI03</td><td>형태 › 구조: 두 자세 · 시퀀스 › 재생 내용 바꾸기</td></tr></table>
+    <p style="margin-top:18px"><a href="direction.html" style="color:inherit">Concept Design Direction 보기</a></p>
   </details>
 </section>
 
