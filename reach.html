@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero nav{display:flex;justify-content:space-between;font-size:15px;color:var(--dim)}
 .hero nav a{color:inherit}
 .hero p{font-size:clamp(17px,1.5vw,21px);color:#4a483c;margin-top:22px}
-.hero .pic{background:url(assets/reach_r_01_far.jpg?v=1) center/cover;min-height:52svh}
+.hero .pic{min-height:52svh;display:flex;align-items:center;justify-content:center;padding:4vw}.hero .pic .spin{width:100%}
 
 .scene{min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:center;padding:12svh clamp(20px,5vw,72px);border-top:1px solid var(--line)}
 .scene .t p{margin-top:22px;color:#3d3b31}
@@ -151,6 +151,9 @@ h1{font-size:clamp(36px,4.6vw,70px)}
 .xf{position:relative;aspect-ratio:1672/941;overflow:hidden;background:#1a1d24}.xf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.xf #xfar{opacity:0}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:56px}.shots figure{margin:0}.shots img{display:block;width:100%;height:auto}.shots figcaption{font-size:14px;color:var(--dim);margin-top:8px}
 @media (max-width:820px){.shots{grid-template-columns:1fr}}
+.spin{position:relative;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.spin:active{cursor:grabbing}
+.spin img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(closest-side at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 52%,#000 62%,transparent 100%);pointer-events:none}
+.spinhint{position:absolute;left:0;right:0;bottom:4%;text-align:center;font-size:14px;color:var(--dim);margin:0;transition:opacity .4s}.spin.used .spinhint{opacity:0}
 </style>
 </head>
 <body>
@@ -163,7 +166,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
       <p>둘러앉은 자리 한가운데에 놓으면, 소리가 닿는 데까지 빛이 퍼진다. 맨 끝 사람에게 빛이 닿아 있으면 소리도 닿는다. 그래서 들어 보러 일어나지 않고 앉은 채로 음량을 맞출 수 있다.</p>
     </div>
   </div>
-  <div class="pic" role="img" aria-label="해 질 녘 나무 탁자 위에 놓인 REACH와 둘러앉은 사람들"></div>
+  <div class="pic"><div class="spin" data-frames='["assets/spin_reach_00.jpg","assets/spin_reach_01.jpg","assets/spin_reach_02.jpg","assets/spin_reach_03.jpg","assets/spin_reach_04.jpg","assets/spin_reach_05.jpg","assets/spin_reach_06.jpg","assets/spin_reach_07.jpg","assets/spin_reach_08.jpg","assets/spin_reach_09.jpg","assets/spin_reach_10.jpg","assets/spin_reach_11.jpg","assets/spin_reach_12.jpg","assets/spin_reach_13.jpg","assets/spin_reach_14.jpg","assets/spin_reach_15.jpg","assets/spin_reach_16.jpg","assets/spin_reach_17.jpg","assets/spin_reach_18.jpg","assets/spin_reach_19.jpg","assets/spin_reach_20.jpg","assets/spin_reach_21.jpg","assets/spin_reach_22.jpg","assets/spin_reach_23.jpg"]' role="img" aria-label="탁자 가운데에 놓인 샌드 색 REACH. 끌어서 돌려 볼 수 있다." tabindex="0"><img src="assets/spin_reach_00.jpg" alt="" width="1024" height="640"><p class="spinhint">끌어서 돌려 보기</p></div></div>
 </header>
 
 <section class="scene" id="bigidea">
@@ -197,7 +200,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
   <div class="v">
     <div class="row view" id="view1"><button data-view="top" aria-pressed="true">위에서 본 자리</button><button data-view="3d" aria-pressed="false">3D 모델</button></div>
     <div class="board" id="b1"></div>
-    <model-viewer id="mv0" hidden src="assets/REACH.glb?v=10" camera-controls touch-action="pan-y" camera-orbit="0deg 38deg 130%" field-of-view="26deg" shadow-intensity="0.8" exposure="1.0" shadow-softness="0.85" environment-image="assets/studio_light.hdr" tone-mapping="neutral" interaction-prompt="none" alt="REACH 3D 모델. 막대를 움직이면 윗면의 빛 고리가 바뀐다."></model-viewer>
+    <model-viewer id="mv0" hidden src="assets/REACH-HD.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="0deg 38deg 130%" field-of-view="26deg" shadow-intensity="0.8" exposure="1.0" shadow-softness="0.85" environment-image="assets/studio_light.hdr" tone-mapping="neutral" interaction-prompt="none" alt="REACH 3D 모델. 막대를 움직이면 윗면의 빛 고리가 바뀐다."></model-viewer>
     <div class="state" id="s1"></div>
     <div class="row"><input id="vol1" type="range" min="0" max="100" value="30" aria-label="판 돌리기 (음량)"></div>
     <div class="row" id="noise1"><button data-n="0" aria-pressed="true">조용할 때</button><button data-n="1" aria-pressed="false">주변이 시끄러워짐</button></div>
@@ -250,7 +253,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
     <p class="src">근거 · DI02</p>
   </div>
   <div class="v">
-    <div id="shake"><model-viewer id="mv1" src="assets/REACH.glb?v=10" camera-controls auto-rotate rotation-per-second="10deg" touch-action="pan-y" camera-orbit="30deg 55deg 115%" field-of-view="26deg" shadow-intensity="0.8" exposure="1.0" shadow-softness="0.85" min-camera-orbit="auto 20deg 95%" max-camera-orbit="auto 110deg 200%" environment-image="assets/studio_light.hdr" tone-mapping="neutral" interaction-prompt="none" alt="REACH 3D 모델. 끌어서 돌려 볼 수 있다."></model-viewer></div>
+    <div id="shake"><model-viewer id="mv1" src="assets/REACH-HD.glb?v=1" camera-controls auto-rotate rotation-per-second="10deg" touch-action="pan-y" camera-orbit="30deg 55deg 115%" field-of-view="26deg" shadow-intensity="0.8" exposure="1.0" shadow-softness="0.85" min-camera-orbit="auto 20deg 95%" max-camera-orbit="auto 110deg 200%" environment-image="assets/studio_light.hdr" tone-mapping="neutral" interaction-prompt="none" alt="REACH 3D 모델. 끌어서 돌려 볼 수 있다."></model-viewer></div>
     <div class="row"><a class="pill" href="reach-360.html">크게 돌려 보기</a></div>
     <p class="note">끌어서 돌려 볼 수 있다. 재생하면 저역에 맞춰 옆면이 떨린다.</p>
   </div>
@@ -303,7 +306,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
     <dl class="hev kh"><div><dt>H</dt><dd>윗면 테는 금속으로, 옆면은 직조 패브릭으로 감싸서</dd></div><div><dt>E</dt><dd>손에 닿는 곳과 눈에 보이는 곳의 느낌이 달라지므로</dd></div><div><dt>V</dt><dd>꺼 두어도 자리 한가운데 두고 싶음</dd></div></dl>
   <div class="grid">
     <div>
-      <model-viewer id="mv2" src="assets/REACH.glb?v=10" camera-controls touch-action="pan-y" camera-orbit="30deg 55deg 115%" field-of-view="26deg" shadow-intensity="0.8" exposure="1.0" shadow-softness="0.85" min-camera-orbit="auto 20deg 95%" max-camera-orbit="auto 110deg 200%" environment-image="assets/studio_light.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="REACH 컬러웨이"></model-viewer>
+      <model-viewer id="mv2" src="assets/REACH-HD.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="30deg 55deg 115%" field-of-view="26deg" shadow-intensity="0.8" exposure="1.0" shadow-softness="0.85" min-camera-orbit="auto 20deg 95%" max-camera-orbit="auto 110deg 200%" environment-image="assets/studio_light.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="REACH 컬러웨이"></model-viewer>
       <div class="row" id="colors"><button data-c="sand" aria-pressed="true">샌드 베이지</button><button data-c="olive" aria-pressed="false">올리브</button></div>
       <p class="note">손이 닿는 테와 돌리는 판 옆면은 금속으로, 눈에 보이는 옆면은 굵은 직조 패브릭으로 감쌌다.</p>
       <p class="src">근거 · DI07</p>
@@ -327,6 +330,9 @@ h1{font-size:clamp(36px,4.6vw,70px)}
     <figure><img src="assets/reach_r_03_day.jpg?v=1" alt="낮의 마당 탁자 위에 놓인 샌드 베이지 REACH. 광전지에 햇빛이 닿는다." loading="lazy"><figcaption>낮에는 윗면이 빛을 받아 채워진다. 샌드 베이지</figcaption></figure>
     <figure><img src="assets/reach_r_06_side.jpg?v=1" alt="옆에서 본 REACH. 금속 테, 패브릭 옆면, 끈 손잡이가 보인다." loading="lazy"><figcaption>옆모습. 테 아래에 빛이 나오는 띠가 있다</figcaption></figure>
     <figure><img src="assets/reach_r_08_pair.jpg?v=1" alt="샌드 베이지와 올리브 두 색의 REACH가 나란히 놓여 있다." loading="lazy"><figcaption>샌드 베이지와 올리브</figcaption></figure>
+    <figure><img src="assets/r_reach_hero.jpg?v=1" alt="스튜디오에 놓인 샌드 베이지 REACH" loading="lazy"><figcaption>샌드 베이지. 3D 모델 렌더</figcaption></figure>
+    <figure><img src="assets/r_reach_glow.jpg?v=1" alt="테 아래 빛 띠가 켜진 REACH" loading="lazy"><figcaption>테 아래 빛이 켜졌을 때. 3D 모델 렌더</figcaption></figure>
+    <figure><img src="assets/r_reach_side.jpg?v=1" alt="옆에서 본 REACH 3D 모델" loading="lazy"><figcaption>옆모습. 3D 모델 렌더</figcaption></figure>
   </div>
 </section>
 
@@ -335,7 +341,7 @@ h1{font-size:clamp(36px,4.6vw,70px)}
   <h2>마당에 모인 저녁, 아무도 일어나지 않는다.</h2>
   <div class="sgrid">
     <div>
-      <model-viewer id="mvs" src="assets/REACH.glb?v=10" touch-action="pan-y" camera-orbit="0deg 34deg 105%" field-of-view="26deg" shadow-intensity="0.8" exposure="1.0" shadow-softness="0.85" environment-image="assets/studio_light.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="네 장면에 따라 윗면 빛 고리가 바뀐다."></model-viewer>
+      <model-viewer id="mvs" src="assets/REACH-HD.glb?v=1" touch-action="pan-y" camera-orbit="0deg 34deg 105%" field-of-view="26deg" shadow-intensity="0.8" exposure="1.0" shadow-softness="0.85" environment-image="assets/studio_light.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="네 장면에 따라 윗면 빛 고리가 바뀐다."></model-viewer>
       <div class="row"><button id="runall">처음부터 보기</button></div>
     </div>
     <ol class="steps" id="steps">
@@ -482,6 +488,18 @@ colors.addEventListener('click', (e) => { const b = e.target.closest('button'); 
 <script>
 // 다른 페이지로 갈 때 주소에 시각을 붙여서, 브라우저가 저장해 둔 예전 페이지 대신 항상 새 페이지를 연다
 document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href'); if (!/^[\w-]+\.html(\?[^#]*)?$/.test(h)) return; a.href = h.split('?')[0] + '?t=' + Date.now(); }, true);
+</script>
+<script>
+document.querySelectorAll('.spin').forEach((el) => {
+  const F = JSON.parse(el.dataset.frames), img = el.querySelector('img'), pre = F.map((s) => { const i = new Image(); i.src = s; return i; });
+  let k = 0, drag = null, idle = 0; const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = (i) => { k = ((i % F.length) + F.length) % F.length; img.src = pre[k].src; };
+  el.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, k }; el.setPointerCapture(e.pointerId); idle = performance.now(); el.classList.add('used'); });
+  el.addEventListener('pointermove', (e) => { if (drag) show(drag.k + Math.round((drag.x - e.clientX) / 16)); });
+  el.addEventListener('pointerup', () => { drag = null; idle = performance.now(); });
+  el.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { show(k - 1); idle = performance.now(); } if (e.key === 'ArrowRight') { show(k + 1); idle = performance.now(); } });
+  setInterval(() => { if (!drag && !still && performance.now() - idle > 3000) show(k + 1); }, 150);
+});
 </script>
 </body>
 </html>
