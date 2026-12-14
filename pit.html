@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PIT, 눕혀 보는 스피커</title>
 <script type="module" src="assets/model-viewer.min.js?v=410"></script>
-<script src="assets/sound.js?v=6"></script>
+<script src="assets/sound.js?v=7"></script>
 <style>
 :root{--pit:#17100c;--amber:#f3b56f;--ivory:#efe5d6;--soft:#d9cdbc;--dim:#a39382;--line:#3a2a20;--edge:#6a5444;--m:clamp(20px,5vw,72px)}
 *{box-sizing:border-box;margin:0}
@@ -386,17 +386,17 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
   <div class="t">
     <p class="kfn">Key Design Insight 03</p>
     <h2>알림음 대신 음악이 잠깐 작아지고 빛 띠가 켜진다.</h2>
-    <p>알림 소리를 스피커로 따로 내지 않는다. 대신 듣던 음악 소리가 0.5초 동안 작아졌다가 돌아온다. 그래서 스피커를 보고 있지 않아도 귀로 안다. 같은 순간 빛 띠가 켜지고, 놓친 연락은 확인할 때까지 약하게 남는다. 세워 두면 빛 띠는 옆면의 세로 줄이 된다.</p>
-    <dl class="hev kh"><div><dt>H</dt><dd>알림이 오면 알림음을 따로 내지 않고, 음악 음량을 0.5초 낮췄다가 되돌리며 빛 띠를 켜서</dd></div><div><dt>E</dt><dd>듣던 소리가 끊기지 않으면서 연락이 왔다는 것이 귀와 눈으로 전해지므로</dd></div><div><dt>V</dt><dd>영상이나 음악을 멈추지 않고도 확인할 연락이 있는지 안다</dd></div></dl>
+    <p>알림 소리를 스피커로 따로 내지 않는다. 알림이 오면 듣던 음악이 두 번 짧게 작아졌다 돌아온다. 전화는 받거나 끌 때까지 음악이 작아진 채로, 벨 박자에 맞춰 더 작아졌다 돌아오기를 반복한다. 그래서 스피커를 보고 있지 않아도 귀로 알고, 알림인지 전화인지도 구분된다.</p>
+    <dl class="hev kh"><div><dt>H</dt><dd>알림음을 따로 내지 않고, 듣던 음악을 알림은 두 번 짧게, 전화는 받을 때까지 벨 박자에 맞춰 낮추며 빛 띠를 켜서</dd></div><div><dt>E</dt><dd>듣던 소리가 끊기지 않으면서, 화면을 보지 않아도 연락이 왔는지와 알림인지 전화인지가 귀로 전해지므로</dd></div><div><dt>V</dt><dd>영상이나 음악을 멈추지 않고도 놓치면 안 되는 전화를 알아챈다</dd></div></dl>
     <p class="bign">1.5<small>초</small></p>
-    <p class="bigc">알림이 왔을 때 빛 띠가 켜져 있는 시간. 소리가 작아지는 것은 0.5초다.</p>
+    <p class="bigc">알림이 왔을 때 빛 띠가 켜져 있는 시간. 음악은 0.4초씩 두 번 작아진다.</p>
     <p class="src">근거 · DI13</p>
   </div>
   <div class="v" id="v3">
     <model-viewer id="mv3" data-pit data-pose="0" data-dev="tablet" src="assets/PIT-E.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="16deg 78deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="연락이 오면 음악이 짧게 작아졌다 돌아오고 빛 띠가 켜진다."></model-viewer>
     <div class="row" id="poses3"><button data-p="0" aria-pressed="true">영상 보는 중</button><button data-p="1" aria-pressed="false">음악만 듣는 중</button></div>
     <div class="row" id="alerts"><button data-k="note">알림 오기</button><button data-k="call">전화 오기</button><button data-k="ok">확인</button></div>
-    <p class="note" id="n3">재생을 누른 채 알림을 보내 본다. 음악이 0.5초 작아졌다 돌아오고, 빛 띠가 켜진다.</p>
+    <p class="note" id="n3">재생을 누른 채 알림과 전화를 보내 본다. 알림은 음악이 두 번 짧게, 전화는 받을 때까지 벨 박자로 작아진다.</p>
   </div>
 </section>
 
@@ -569,7 +569,17 @@ function lampDraw(id, now) {
     else if (L.kind === 'missed') f = (i) => (i > 9 && i < 14 ? 0.22 : 0); }
   for (let i = 0; i < 24; i++) p.lights[i] = f(i);
 }
-function breath() { Sound.duck(0.25); setTimeout(() => Sound.duck(1), 480); }   // 듣던 소리가 짧게 작아졌다 돌아온다
+let ringT = null;
+function ringStop(keep) { clearInterval(ringT); ringT = null; if (!keep) Sound.duck(1); }
+// 알림: 듣던 음악이 두 번 짧게 작아졌다 돌아온다. 전화: 받거나 끌 때까지 음악이 작아진 채로, 벨 박자에 맞춰 더 작아졌다 돌아오기를 반복한다.
+function breath(k) {
+  ringStop(true);
+  if (k === 'call') {
+    const beat = () => { Sound.duck(0.12); setTimeout(() => Sound.duck(0.4), 350); setTimeout(() => Sound.duck(0.12), 600); setTimeout(() => Sound.duck(0.4), 950); };
+    beat(); ringT = setInterval(beat, 2200); return;
+  }
+  Sound.duck(0.2); setTimeout(() => Sound.duck(1), 400); setTimeout(() => Sound.duck(0.2), 650); setTimeout(() => Sound.duck(1), 1050);
+}
 
 // 소리 → 제품: 저역은 양 끝 울림판, 음량은 긴 면 패브릭
 let lv = 0, bs = 0, beat = 0; Sound.onFrame((s) => { lv = s.level; bs = s.bass; beat = s.beat; });
@@ -618,8 +628,8 @@ $('tilts').addEventListener('click', (e) => { const b = e.target.closest('button
 // 03 알림
 $('poses3').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pits.mv3.to(+b.dataset.p); press($('poses3'), b); lamp.mv3 = null; $('n3').textContent = +b.dataset.p ? '세워 두고 음악만 듣는 중. 빛 띠는 옆면의 세로 줄로 보인다.' : '눕혀서 영상을 보는 중. 빛 띠는 화면 아래에 있다.'; });
 $('alerts').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k, up = pits.mv3.goal > 0.5, n = $('n3');
-  if (k === 'ok') { lamp.mv3 = null; n.textContent = '확인했다. 빛이 꺼진다.'; return; }
-  breath(); lampSet('mv3', k); n.textContent = k === 'note' ? '음악이 0.5초 작아졌다 돌아왔다. 빛 띠는 1.5초 켜졌다 꺼지고, 확인할 때까지 가운데만 약하게 켜져 있다.' : '음악이 0.5초 작아졌다 돌아왔다. 전화를 받을 때까지 빛이 띠를 따라 흐른다. 누구의 전화인지는 띠에 나타나지 않는다.'; });
+  if (k === 'ok') { ringStop(); lamp.mv3 = null; n.textContent = '확인했다. 음악이 원래 크기로 돌아오고 빛이 꺼진다.'; return; }
+  breath(k); lampSet('mv3', k); n.textContent = k === 'note' ? '음악이 두 번 짧게 작아졌다 돌아왔다. 빛 띠는 1.5초 켜졌다 꺼지고, 확인할 때까지 가운데만 약하게 켜져 있다.' : '받거나 끌 때까지 음악이 작아진 채로 벨 박자에 맞춰 더 작아진다. 빛은 띠를 따라 흐른다. 확인을 누르면 멈춘다.'; });
 
 // 04 손으로 눕히기
 $('hand').addEventListener('input', (e) => { const k = e.target.value / 100, p = pits.mv4; p.dev = 'tablet'; p.goal = p.pose = 1 - k; p.apply(); Sound.wide = k > 0.6 ? 1 : 0; $('n4').textContent = k < 0.1 ? '세움. 여러 방향으로 퍼지는 음악.' : k > 0.9 ? '눕힘. 홈이 위로 오고, 소리가 화면 앞을 채우도록 바뀌었다.' : '눕히는 중'; });
@@ -637,15 +647,15 @@ function pgSync() {
   [['pg-pose', PG.pose], ['pg-dev', PG.dev], ['pg-tilt', PG.tilt], ['pg-col', PG.col]].forEach(([id, v]) => $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v) === String(v))));
   $('lv-pose').textContent = PG.pose ? '세움. 홈은 옆면의 세로 선이 된다.' : (PG.dev === 'none' ? '눕힘. 홈이 위로 왔다.' : '눕힘. 홈에 ' + (PG.dev === 'tablet' ? '패드' : '휴대폰') + '가 섰다. 화면 ' + (PG.tilt ? '29°' : '15°') + '.');
   $('lv-snd').textContent = !Sound.on ? '재생을 누르면 소리가 난다.' : PG.pose ? '음악. 네 면이 같은 소리로 여러 방향에 퍼진다.' : '영상 시청용 소리. 앞면은 대사와 좌우, 양 끝은 저음, 뒷면은 잔향.';
-  $('lv-lamp').textContent = PG.msg === 'note' ? '알림. 1.5초 켜졌다가 가운데만 남는다.' : PG.msg === 'call' ? '전화. 받을 때까지 빛이 흐른다.' : '꺼져 있다.';
+  $('lv-lamp').textContent = PG.msg === 'note' ? '알림. 1.5초 켜졌다가 가운데만 남는다.' : PG.msg === 'call' ? '전화. 받을 때까지 음악이 벨 박자로 작아지고, 빛이 흐른다.' : '꺼져 있다.';
 }
 function pgApply() {
   const p = P6(); if (!p) return;
   p.to(PG.pose); p.dev = PG.dev; p.show(); p.tgoal = PG.pose ? 0 : PG.tilt; Sound.wide = PG.pose ? 0 : 1; pgSync();
 }
 function pgMsg(k) {
-  if (k === 'ok') { lamp.mv6 = null; PG.msg = null; pgSync(); return; }
-  breath(); lampSet('mv6', k); PG.msg = k; pgSync();
+  if (k === 'ok') { ringStop(); lamp.mv6 = null; PG.msg = null; pgSync(); return; }
+  breath(k); lampSet('mv6', k); PG.msg = k; pgSync();
 }
 $('pg-pose').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; PG.pose = +b.dataset.v; if (PG.pose) PG.tilt = 0; pgApply(); });
 $('pg-dev').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; PG.dev = b.dataset.v; PG.pose = 0; pgApply(); });

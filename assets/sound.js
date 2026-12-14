@@ -133,6 +133,7 @@
     cancelAnimationFrame(raf); S.level = S.bass = S.beat = 0; S.listeners.forEach((f) => f(S)); S.emit();
   };
   S.toggle = () => (S.on ? S.stop() : S.start());
+  S.gainNow = () => (duckGain ? duckGain.gain.value : 1);
   S.setVolume = function (v) { S.volume = Math.max(0, Math.min(1, v)); if (S.on) master.gain.setTargetAtTime(S.volume * 0.8, ctx.currentTime, 0.04); };
   S.setTempo = (bpm) => { S.tempo = bpm; };
   S.setRoot = (n) => { S.root = n; };
@@ -142,7 +143,7 @@
     if (bgmBuf) return;
     if (S.on) { const t = ctx.currentTime; duckGain.gain.cancelScheduledValues(t); duckGain.gain.setTargetAtTime(0, t, 0.08); duckGain.gain.setTargetAtTime(1, t + 0.5, 0.06); step = 0; nextT = t + 0.5; }
   };
-  S.duck = function (k) { if (S.on) duckGain.gain.setTargetAtTime(k, ctx.currentTime, 0.12); };
+  S.duck = function (k) { if (!S.on) return; const t = ctx.currentTime, g = duckGain.gain; const v = g.value; g.cancelScheduledValues(t); g.setValueAtTime(v, t); g.setTargetAtTime(k, t, 0.06); };
   S.buzz = function () {        // 바닥으로 전하는 낮은 떨림 한 번. 음악은 그대로 둔다.
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
     const t = ctx.currentTime, o = ctx.createOscillator(), a = ctx.createGain(); o.type = 'sine'; o.frequency.value = 48;
