@@ -287,11 +287,24 @@ p,dd,li,td,figcaption{text-wrap:pretty}
 @media (min-width:821px) and (max-height:760px){body .scene p.bign{font-size:56px !important;margin-top:10px !important}}
 @media (min-width:821px) and (max-height:760px){body .scene .v .spin{height:calc(100svh - 400px)}body #kf3 .t > p:not(.kfn):not(.bign):not(.bigc):not(.src){font-size:14px !important}}
 @media (min-width:821px) and (max-height:700px){body #kf3 .bigc{display:none}}
+@media all{
+body.pit [data-tone="light"],body.pit .bar[data-tone="light"]{--t-bg:#ececeb}
+body.pit .hero{background:linear-gradient(180deg,#b7b7b7 0%,#bbbbbb 30%,#dcdcdc 62%,#f5f5f5 100%) !important}
+body.pit .hero .spin{background:transparent !important}
+body.pit .hero .spin img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%) !important;mask-image:linear-gradient(90deg,transparent 0,#000 22%) !important}
+body.pit .hero .name{color:#9a4a12 !important}
+}
+@media (min-width:821px){body.pit .hero .stage{width:58% !important}}
+h1,h2,h3,dd,td,th,figcaption,.big,.v,b,small,.bigc,.note,.pglead,.steps span,summary,.state,.mg li span,.src{text-wrap:balance}
+.wm,.bar a,.bar summary,header a{white-space:nowrap}
+@media (max-width:1700px){.bar .wm small{display:none}}
+body #scenario .steps li{grid-template-columns:7.6em 1fr !important}
+body.pit .scene.design model-viewer{background:none !important}
 /* ---- /fit ---- */
 </style>
 <style id="selffonts">@font-face{font-family:"Pretendard Variable";font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/pit-pret.woff2?v=1) format("woff2")}@font-face{font-family:"IBM Plex Sans KR";font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/pit-plex4.woff2?v=1) format("woff2")}@font-face{font-family:"IBM Plex Sans KR";font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/pit-plex5.woff2?v=1) format("woff2")}@font-face{font-family:"IBM Plex Sans KR";font-weight:600;font-style:normal;font-display:swap;src:url(assets/fonts/pit-plex6.woff2?v=1) format("woff2")}</style>
 </head>
-<body>
+<body class="pit">
 
 <header class="hero" id="top" data-tone="light">
   <nav><a href="index.html">처음 화면으로</a><span>CONCEPT 1 · PIT</span></nav>
@@ -389,7 +402,7 @@ p,dd,li,td,figcaption{text-wrap:pretty}
   <p class="why">세우고 눕히려면 평평한 면이 넷 있어야 하고, 어느 쪽으로 놓아도 같은 물건으로 보여야 한다. 그래서 단면을 둥근 사각으로 잡고 한 방향으로 길게 만들었다. 소리가 나가는 긴 면은 패브릭으로 감싸고, 양 끝은 무광 캡으로 막았다. 켜기, 음량, 곡 넘기기는 연결한 휴대폰에서 한다.</p>
   <div class="grid">
     <div>
-      <model-viewer id="mv5" data-pit data-pose="1" src="assets/PIT-E.glb?v=1" camera-controls auto-rotate rotation-per-second="12deg" touch-action="pan-y" camera-orbit="-25deg 74deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="PIT의 두 컬러웨이"></model-viewer>
+      <model-viewer id="mv5" data-pit data-pose="1" src="assets/PIT-E.glb?v=1" camera-controls auto-rotate rotation-per-second="12deg" touch-action="pan-y" camera-orbit="-25deg 74deg 0.62m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="PIT의 두 컬러웨이"></model-viewer>
       <div class="row" id="colors"><button data-c="sand" aria-pressed="true">샌드</button><button data-c="charcoal" aria-pressed="false">차콜</button></div>
       <div class="row" id="poses5"><button data-p="1" aria-pressed="true">세움</button><button data-p="0" aria-pressed="false">눕힘</button></div>
     </div>
@@ -484,7 +497,7 @@ const press = (box, b) => box.querySelectorAll('button').forEach((x) => x.setAtt
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const CW = {
   charcoal: { Mat_Fabric: [0.073, 0.076, 0.084], Mat_Body: [0.033, 0.033, 0.036], Mat_Grille: [0.015, 0.015, 0.017], Mat_Silicone: [0.013, 0.013, 0.015], Mat_Light: [0.04, 0.04, 0.043] },
-  sand: { Mat_Fabric: [0.933, 0.848, 0.711], Mat_Body: [0.911, 0.879, 0.787], Mat_Grille: [0.604, 0.538, 0.448], Mat_Silicone: [0.393, 0.367, 0.319], Mat_Light: [0.147, 0.133, 0.113] } };
+  sand: { Mat_Fabric: [0.55, 0.45, 0.30], Mat_Body: [0.67, 0.63, 0.55], Mat_Grille: [0.35, 0.29, 0.20], Mat_Silicone: [0.393, 0.367, 0.319], Mat_Light: [0.147, 0.133, 0.113] } };
 
 // 3D 한 대를 다루는 묶음: 자세(0 눕힘 ~ 1 세움), 놓인 기기, 기울기, 빛 띠, 색
 class Pit {
