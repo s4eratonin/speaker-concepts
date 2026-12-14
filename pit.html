@@ -340,7 +340,7 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
     <p>음악은 방 여기저기에서 듣고, 영상은 화면 앞에 앉아서 본다. PIT은 세워 두면 주변 여러 방향으로 소리를 내고, 눕혀서 화면을 꽂으면 화면 앞 자리에 맞춰 출력을 바꾼다. 바꾸는 방법은 스피커를 세우거나 눕히는 것 하나다.</p>
     <dl class="hev">
       <div><dt>H</dt><dd>본체의 기울기 센서로 세움과 눕힘을 감지하고, 자세에 따라 앞뒤 스피커와 양 끝 울림판의 출력을 전환해서</dd></div><div><dt>E</dt><dd>세우면 주변 여러 방향으로 소리를 나누고, 눕히면 화면 앞에서 듣기에 맞춘 출력 구성이 되므로</dd></div><div><dt>V</dt><dd>음악에서 영상으로 넘어갈 때 음향 모드를 따로 설정하지 않고, 본체를 눕혀 화면을 거치하는 것으로 볼 환경을 갖춘다</dd></div></dl>
-    <p class="src">혁신 유형 · 이질적 속성의 변화<br>근거 · DI08(확장 적용), DI06, DI12-b</p>
+    <p class="src">혁신 유형 · 이질적 속성의 변화<br>근거 · DI08(확장 적용), DI06, DI21</p>
   </div>
   <div class="v">
     <model-viewer id="mvb" data-pit data-pose="1" src="assets/PIT-E.glb?v=1" camera-orbit="24deg 76deg 0.66m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="스크롤하면 세워져 있던 PIT이 눕고, 위로 온 홈에 패드가 선다."></model-viewer>
@@ -356,7 +356,7 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
     <dl class="hev kh"><div><dt>H</dt><dd>긴 면의 앞뒤 안쪽에 소리 나는 면을 둘씩, 양 끝에 울림판을 두고, 자세에 따라 각 면이 맡는 소리를 바꿔서</dd></div><div><dt>E</dt><dd>세우면 네 면이 같은 소리로 여러 방향에 퍼지고, 눕히면 앞면은 대사와 좌우, 양 끝은 저음, 뒷면은 잔향을 내므로</dd></div><div><dt>V</dt><dd>방에서 음악을 틀 때도, 화면 앞에서 영상을 볼 때도 같은 스피커로 알맞은 소리를 듣는다</dd></div></dl>
     <p class="bign">360<small>°</small></p>
     <p class="bigc">세웠을 때 소리가 퍼지는 범위. 눕히면 앞면, 양 끝, 뒷면이 나눠 맡는다.</p>
-    <p class="src">근거 · DI12-b</p>
+    <p class="src">근거 · DI21</p>
   </div>
   <div class="v">
     <canvas id="field" width="1200" height="640" aria-label="위에서 본 그림. 세우면 소리가 둥글게 퍼지고, 눕히면 앞면은 대사와 좌우, 양 끝은 저음, 뒷면은 잔향을 낸다."></canvas>
@@ -499,7 +499,7 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
       <tr><td>비슷한 제품과 다른 점</td><td>Sonos Five는 눕히면 좌우 두 소리, 세우면 한 소리로 바뀐다. 다만 집에 꽂아 두는 스피커이고 소리는 늘 앞으로만 나간다. Echo Show 10은 카메라와 모터로 화면과 소리를 사람 쪽으로 돌린다. PIT은 들고 다니는 스피커이고, 자세에 따라 소리가 퍼지는 범위와 기기를 받는 자리, 연락을 알리는 방식이 함께 바뀐다</td></tr>
       <tr><td>음원</td><td>이 음악은 UXTIONARY 홍보 영상에 쓴 곡</td></tr>
     </table>
-    <table class="trace"><tr><th>Key Design Insight</th><th>출처 Design Insight</th><th>Concept Design Direction의 핵심 값</th></tr><tr><td><small>Key Design Insight 01</small>세우면 여러 방향으로, 눕히면 화면 앞으로 소리가 나온다.</td><td>DI12-b</td><td>소리 › 커버리지: 세우면 둘레로, 눕히면 화면 앞에 맞춰</td></tr><tr><td><small>Key Design Insight 02</small>눕히면 위쪽 홈이 거치대가 된다.</td><td>DI06</td><td>형태 › 면의 쓰임: 눕혔을 때 위로 오는 면이 기기를 받는다</td></tr><tr><td><small>Key Design Insight 03</small>알림음 대신 음악이 잠깐 작아지고 빛 띠가 켜진다.</td><td>DI13</td><td>정보 › 정보를 전하는 방식: 소리가 짧게 작아지고 빛이 남는다</td></tr><tr><td><small>Key Design Insight 04</small>눕히면 화면 거치와 영상용 소리가 함께 준비된다.</td><td>DI08(확장 적용) · DI06 · DI03</td><td>형태 › 구조: 두 자세 · 시퀀스 › 음향 모드 바꾸기</td></tr></table>
+    <table class="trace"><tr><th>Key Design Insight</th><th>출처 Design Insight</th><th>Concept Design Direction의 핵심 값</th></tr><tr><td><small>Key Design Insight 01</small>세우면 여러 방향으로, 눕히면 화면 앞으로 소리가 나온다.</td><td>DI21</td><td>소리 › 커버리지: 세우면 둘레로, 눕히면 화면 앞에 맞춰</td></tr><tr><td><small>Key Design Insight 02</small>눕히면 위쪽 홈이 거치대가 된다.</td><td>DI06</td><td>형태 › 면의 쓰임: 눕혔을 때 위로 오는 면이 기기를 받는다</td></tr><tr><td><small>Key Design Insight 03</small>알림음 대신 음악이 잠깐 작아지고 빛 띠가 켜진다.</td><td>DI13</td><td>정보 › 정보를 전하는 방식: 소리가 짧게 작아지고 빛이 남는다</td></tr><tr><td><small>Key Design Insight 04</small>눕히면 화면 거치와 영상용 소리가 함께 준비된다.</td><td>DI08(확장 적용) · DI06 · DI03</td><td>형태 › 구조: 두 자세 · 시퀀스 › 음향 모드 바꾸기</td></tr></table>
     <p style="margin-top:18px"><a href="direction.html" style="color:inherit">Concept Design Direction 보기</a></p>
   </details>
 </section>
@@ -509,7 +509,7 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
   <button data-play aria-pressed="false">재생</button>
   <input data-vol type="range" min="0" max="100" value="60" aria-label="음량">
   <span>UXTIONARY 홍보 영상 음악</span>
-  <a href="index.html">처음 화면</a><details class="more"><summary>다른 페이지</summary><nav><a href="index.html">홈<small>두 컨셉 한눈에 보기</small></a><a href="direction.html">Concept Design Direction<small>Design Insight 20개와 고른 방향</small></a><a href="reach.html">REACH 보기<small>다른 컨셉</small></a><a href="report.html">보고서</a></nav></details><a href="report.html">보고서</a>
+  <a href="index.html">처음 화면</a><details class="more"><summary>다른 페이지</summary><nav><a href="index.html">홈<small>두 컨셉 한눈에 보기</small></a><a href="direction.html">Concept Design Direction<small>Design Insight 21개와 고른 방향</small></a><a href="reach.html">REACH 보기<small>다른 컨셉</small></a><a href="report.html">보고서</a></nav></details><a href="report.html">보고서</a>
 </div>
 
 <script>
