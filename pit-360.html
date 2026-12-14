@@ -10,7 +10,7 @@
 <script>
 const viewer=document.getElementById('speaker');
 const statusText=document.getElementById('status');
-const palettes={charcoal:{Mat_Fabric:[0.073,0.076,0.084,1],Mat_Body:[0.033,0.033,0.036,1],Mat_Grille:[0.015,0.015,0.017,1],Mat_Silicone:[0.013,0.013,0.015,1],Mat_Light:[0.107,0.107,0.113,1]},sand:{Mat_Fabric:[0.604,0.554,0.462,1],Mat_Body:[0.911,0.879,0.787,1],Mat_Grille:[0.342,0.307,0.253,1],Mat_Silicone:[0.393,0.367,0.319,1],Mat_Light:[0.933,0.911,0.848,1]}};
+const palettes={charcoal:{Mat_Fabric:[0.073,0.076,0.084,1],Mat_Body:[0.033,0.033,0.036,1],Mat_Grille:[0.015,0.015,0.017,1],Mat_Silicone:[0.013,0.013,0.015,1],Mat_Light:[0.107,0.107,0.113,1]},sand:{Mat_Fabric:[0.99,0.845,0.65,1],Mat_Body:[0.911,0.879,0.787,1],Mat_Grille:[0.342,0.307,0.253,1],Mat_Silicone:[0.393,0.367,0.319,1],Mat_Light:[0.933,0.911,0.848,1]}};
 let selectedColor='sand',loaded=false;
 function applyColor(){if(!viewer.model)return;for(const material of viewer.model.materials){const color=palettes[selectedColor][material.name.replace(/_(L|R|\d\d)$/,'')];if(color)material.pbrMetallicRoughness.setBaseColorFactor(color);if(/Phone|Tablet/.test(material.name)){const f=material.pbrMetallicRoughness.baseColorFactor;material.pbrMetallicRoughness.setBaseColorFactor([f[0],f[1],f[2],0]);material.setEmissiveFactor([0,0,0]);}}}
 function select(button,attribute){document.querySelectorAll('['+attribute+']').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));}
