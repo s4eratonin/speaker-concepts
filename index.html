@@ -9,8 +9,8 @@ a:focus-visible{outline:3px solid #f3b56f;outline-offset:3px}
 .split a{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,5vw,72px);text-decoration:none;min-height:46svh;background-size:cover;background-position:center}
 .split a{position:relative;overflow:hidden}.split a::before{content:"";position:absolute;inset:0;transition:opacity .35s ease}.split a > *{position:relative}.split a:hover::before,.split a:focus-visible::before{opacity:.55}.split a.r:hover::before,.split a.r:focus-visible::before{opacity:.7}@media (prefers-reduced-motion:reduce){.split a::before{transition:none}}
 .split span{font-size:16px;margin-bottom:10px}.split b{font-size:clamp(40px,7vw,104px);line-height:1.05}.split p{margin-top:14px;font-size:17px;max-width:30em}
-.p{color:#efe5d6;background-image:url(assets/pit_r_movie.jpg?v=1)}.p::before{background:linear-gradient(rgba(23,16,12,.25),rgba(23,16,12,.92))}.p b{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-weight:900}
-.r{color:#25241d;background-image:url(assets/reach_r_03_day.jpg?v=1)}.r::before{background:linear-gradient(rgba(233,224,208,.35),rgba(233,224,208,.96))}.r b{font-weight:900;letter-spacing:-0.045em}
+.p{color:#efe5d6;background-image:url(assets/pit_r_movie.jpg)}.p::before{background:linear-gradient(rgba(23,16,12,.25),rgba(23,16,12,.92))}.p b{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-weight:900}
+.r{color:#25241d;background-image:url(assets/reach_r_03_day.jpg)}.r::before{background:linear-gradient(rgba(233,224,208,.35),rgba(233,224,208,.96))}.r b{font-weight:900;letter-spacing:-0.045em}
 .cmp{max-width:1080px;margin:0 auto;padding:clamp(56px,9vw,120px) clamp(16px,4vw,40px) 120px}
 .cmp h1{font-size:clamp(34px,5.4vw,72px);font-weight:900;letter-spacing:-0.045em;text-align:center;line-height:1.15}
 .cmp > p{text-align:center;color:#6f6b5c;margin-top:14px;font-size:17px}
@@ -37,20 +37,40 @@ header{gap:18px}header a{color:#f3b56f;text-underline-offset:3px}
 h1,h2,h3,dd,td,th,figcaption,.big,.v,b,small,.bigc,.note,.pglead,.steps span,summary,.state,.mg li span,.src{text-wrap:balance}
 .wm,.bar a,.bar summary,header a{white-space:nowrap}
 .big{font-size:clamp(28px,3.4vw,48px) !important}
-</style><style id="selffonts">@font-face{font-family:"Pretendard Variable";font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/index-pret.woff2?v=1) format("woff2")}</style>
-</head>
-<body>
+</style><style>body.index{padding:0;background:#f8f7f3;color:#24231f}
+.index header{position:relative;height:auto;min-height:62px;background:#101010;color:#faf9f5;justify-content:flex-start;gap:28px;padding:15px 4vw;flex-wrap:wrap;font-size:14px}
+.index header span{margin-right:auto}
+.index header a{color:inherit;text-decoration:none}
+.index header a:hover{text-decoration:underline}
+.index .split{min-height:calc(100svh - 62px);gap:1px;background:#53504b}
+.index .split a{padding:4.6vw 4vw;justify-content:flex-end;color:white;isolation:isolate;background-position:52% center}
+.index .split a.r{background-image:url(assets/ks_reach_dusk.jpg)}
+.index .split a:before{background:linear-gradient(180deg,#08090977 0%,transparent 24%,transparent 45%,#070707d9 100%);opacity:1!important}
+.index .split a span{position:absolute;top:7%;font-size:13px;letter-spacing:.14em;font-weight:500}
+.index .split a:after{position:absolute;content:"↗";right:8%;top:5%;font-size:32px;font-weight:300;transition:translate .35s}
+.index .split a:hover:after{translate:5px -5px}
+.index .split a b{font-size:clamp(58px,7.3vw,132px);line-height:.96;font-weight:560;letter-spacing:-.06em}
+.index .split p{margin-top:18px;line-height:1.7;font-size:clamp(14px,1.12vw,18px);min-height:5.6em;color:#f6f5f2}
+.index .split p:first-line{font-size:1.28em;font-weight:650}
+.index .cmp{max-width:1220px}
+.index .cmp h1{font-size:clamp(32px,4.5vw,70px);font-weight:630}
+.index .cols img{border-radius:0}
+.index .go{background:#201f1c;color:white;border-radius:0}
+.index .nm,.index .cols .big{font-weight:620}
+@media(max-width:760px){.index header{gap:8px 18px;padding:14px 6vw;font-size:13px}.index header span{width:100%}.index .split a{padding:6vw;min-height:52svh}.index .split p{min-height:0}.index .split a:before{background:linear-gradient(#0008,transparent 32%,#000c)}}
+</style><style>@font-face{font-family:LocalPret;src:local("Pretendard Variable"),local("PretendardVariable");font-weight:100 900}@font-face{font-family:LocalStatic;src:local("Pretendard-Thin");font-weight:100}@font-face{font-family:LocalStatic;src:local("Pretendard-ExtraLight");font-weight:200}@font-face{font-family:LocalStatic;src:local("Pretendard-Light");font-weight:300}@font-face{font-family:LocalStatic;src:local("Pretendard-Regular");font-weight:400}@font-face{font-family:LocalStatic;src:local("Pretendard-Medium");font-weight:500}@font-face{font-family:LocalStatic;src:local("Pretendard-SemiBold");font-weight:600}@font-face{font-family:LocalStatic;src:local("Pretendard-Bold");font-weight:700}@font-face{font-family:LocalStatic;src:local("Pretendard-ExtraBold");font-weight:800}@font-face{font-family:LocalStatic;src:local("Pretendard-Black");font-weight:900}@font-face{font-family:Pretindex;src:url(assets/fonts/index-pret.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Pretdirection;src:url(assets/fonts/direction-pret.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Pretreach;src:url(assets/fonts/reach-pret.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Pretpit;src:url(assets/fonts/pit-pret.woff2) format("woff2");font-weight:100 900;font-display:swap}html body,html body *,body *::before,body *::after{font-family:LocalPret,LocalStatic,Pretindex,Pretdirection,Pretreach,Pretpit,Pretendard,sans-serif!important}</style></head>
+<body class="index">
 <header><span>디자인 리서치&amp;기획 2 · 21901024 박새라</span><a href="direction.html">Concept Design Direction</a><a href="report.html">보고서 보기</a></header>
 <div class="split">
   <a class="p" href="pit.html"><span>CONCEPT 1</span><b>PIT</b><p>눕혀 보는 스피커.<br>세우면 여러 방향으로 퍼지는 음악, 눕히면 화면 앞의 소리가 된다.</p></a>
-  <a class="r" href="reach.html"><span>CONCEPT 2</span><b>REACH</b><p>닿는 거리가 보이는 스피커.<br>소리가 닿는 데까지 빛이 퍼진다.</p></a>
+  <a class="r" href="reach.html"><span>CONCEPT 2</span><b>REACH</b><p>닿는 거리가 보이는 스피커.<br>음량과 주변 소음에 따라 빛이 예상 청취 범위를 보여 준다.</p></a>
 </div>
 <main class="cmp">
   <h1>두 스피커 비교하기</h1>
   <p>어디에 두고 누구와 듣는지에 따라 고른다.</p>
   <div class="cols">
-    <div><img src="assets/pit_c_sand.jpg?v=1" alt="눕혀서 휴대폰을 꽂은 샌드 색 PIT"><div class="dots"><button style="background:#cfc7b8" data-src="assets/pit_c_sand.jpg?v=1" aria-pressed="true" aria-label="샌드"></button><button style="background:#2b2c30" data-src="assets/pit_c_charcoal.jpg?v=1" aria-pressed="false" aria-label="차콜"></button></div><div class="cn">샌드</div><div class="nm pt">PIT</div><div class="tag">눕혀 보는 스피커</div><a class="go" href="pit.html">PIT 자세히 보기</a></div>
-    <div><img src="assets/reach_c_sand.jpg?v=1" alt="테 아래 빛 띠가 켜진 샌드 베이지 REACH"><div class="dots"><button style="background:#c8b08a" data-src="assets/reach_c_sand.jpg?v=1" aria-pressed="true" aria-label="샌드 베이지"></button><button style="background:#565c40" data-src="assets/reach_c_olive.jpg?v=1" aria-pressed="false" aria-label="올리브"></button></div><div class="cn">샌드 베이지</div><div class="nm">REACH</div><div class="tag">닿는 거리가 보이는 스피커</div><a class="go" href="reach.html">REACH 자세히 보기</a></div>
+    <div><img src="assets/pit_c_sand.jpg" alt="눕혀서 휴대폰을 꽂은 샌드 색 PIT"><div class="dots"><button style="background:#cfc7b8" data-src="assets/pit_c_sand.jpg" aria-pressed="true" aria-label="샌드"></button><button style="background:#2b2c30" data-src="assets/pit_c_charcoal.jpg" aria-pressed="false" aria-label="차콜"></button></div><div class="cn">샌드</div><div class="nm pt">PIT</div><div class="tag">눕혀 보는 스피커</div><a class="go" href="pit.html">PIT 자세히 보기</a></div>
+    <div><img src="assets/reach_c_sand.jpg" alt="테 아래 빛 띠가 켜진 샌드 베이지 REACH"><div class="dots"><button style="background:#c8b08a" data-src="assets/reach_c_sand.jpg" aria-pressed="true" aria-label="샌드 베이지"></button><button style="background:#565c40" data-src="assets/reach_c_olive.jpg" aria-pressed="false" aria-label="올리브"></button></div><div class="cn">샌드 베이지</div><div class="nm">REACH</div><div class="tag">닿는 거리가 보이는 스피커</div><a class="go" href="reach.html">REACH 자세히 보기</a></div>
 
     <div class="rowh">두는 곳</div>
     <div class="big">선반 위, 책상 위</div><div class="big">자리 한가운데</div>
@@ -63,10 +83,10 @@ h1,h2,h3,dd,td,th,figcaption,.big,.v,b,small,.bigc,.note,.pglead,.steps span,sum
     <div class="v">약 8시간<small>음악만 틀 때 (계산값, 가안)</small></div><div class="v">약 8시간<small>햇빛 1시간에 약 15분이 더해진다 (계산값, 가안)</small></div>
 
     <div class="rowh">소리가 나는 곳</div>
-    <div class="v">긴 면의 앞과 뒤<small>세우면 넷이 둘레로, 눕히면 화면 쪽 둘이 좌우로</small></div><div class="v">옆면 한 바퀴<small>어디에 앉아도 똑같이 들린다</small></div>
+    <div class="v">긴 면의 앞과 뒤<small>세우면 네 개가 사방으로, 눕히면 화면 쪽 두 개가 좌우로 소리를 낸다</small></div><div class="v">옆면 한 바퀴<small>정면을 맞추지 않아도 소리가 사방으로 퍼진다</small></div>
 
     <div class="rowh">빛이 알려 주는 것</div>
-    <div class="v">전화와 알림이 왔다는 것<small>음악이 잠깐 작아지고, 빛 띠가 켜진다</small></div><div class="v">소리가 닿는 거리<small>둘레로 퍼지는 빛과 윗면의 빛 고리</small></div>
+    <div class="v">전화와 알림이 왔다는 것<small>음악이 잠깐 작아지고, 빛 띠가 켜진다</small></div><div class="v">예상 청취 범위<small>바닥에 퍼지는 빛과 윗면의 빛 고리로 표시한다</small></div>
 
     <div class="rowh">음량 맞추기</div>
     <div class="v">연결한 기기에서<small>켜기, 음량, 곡 넘기기</small></div><div class="v">윗면 가운데 판 돌리기<small>돌려서 켜고, 끄고, 음량을 맞춘다</small></div>
@@ -75,10 +95,10 @@ h1,h2,h3,dd,td,th,figcaption,.big,.v,b,small,.bigc,.note,.pglead,.steps span,sum
     <div class="v">블루투스<small>홈에 놓인 기기와 바로 이어진다</small></div><div class="v">블루투스</div>
 
     <div class="rowh">충전</div>
-    <div class="v">뒷면 USB-C<small>같은 단자로 기기도 채운다</small></div><div class="v">윗면 광전지<small>놓아 두면 채워진다</small></div>
+    <div class="v">뒷면 USB-C<small>같은 단자로 기기도 채운다</small></div><div class="v">바닥 쪽 충전 단자와 윗면 태양광 패널<small>햇빛이 닿으면 배터리를 보조 충전한다</small></div>
 
-    <div class="rowh">분위기</div>
-    <div class="v">서면 기둥, 누우면 받침<small>영상을 볼 때는 화면 바로 아래에 온다</small></div><div class="v">말하면 음악 소리가 작아진다<small>말이 끝나고 2초 뒤에 돌아온다</small></div>
+    <div class="rowh">사용 상황</div>
+    <div class="v">서면 기둥, 누우면 받침<small>영상을 볼 때는 화면 바로 아래에 온다</small></div><div class="v">말하면 음악 소리가 작아진다<small>말이 끝나고 2초 뒤부터 원래 음량으로 서서히 돌아온다</small></div>
 
     <div class="rowh">들고 다니기</div>
     <div class="v">한 손에 잡히는 긴 몸</div><div class="v">옆면 끈 손잡이</div>
@@ -87,7 +107,7 @@ h1,h2,h3,dd,td,th,figcaption,.big,.v,b,small,.bigc,.note,.pglead,.steps span,sum
     <div class="v">직조 패브릭, 무광 수지<small>샌드, 차콜</small></div><div class="v">알루미늄, 굵은 직조 패브릭<small>샌드 베이지, 올리브</small></div>
   </div>
 </main>
-<script>document.querySelectorAll('.dots button').forEach((b)=>b.addEventListener('click',()=>{const col=b.closest('.cols > div');col.querySelector('img').src=b.dataset.src;col.querySelector('.cn').textContent=b.getAttribute('aria-label');b.parentNode.querySelectorAll('button').forEach((x)=>x.setAttribute('aria-pressed',x===b));}));new Image().src='assets/pit_stage_sand.jpg?v=5';new Image().src='assets/reach_c_olive.jpg?v=1';</script>
+<script>document.querySelectorAll('.dots button').forEach((b)=>b.addEventListener('click',()=>{const col=b.closest('.cols > div');col.querySelector('img').src=b.dataset.src;col.querySelector('.cn').textContent=b.getAttribute('aria-label');b.parentNode.querySelectorAll('button').forEach((x)=>x.setAttribute('aria-pressed',x===b));}));new Image().src='assets/pit_stage_sand.jpg';new Image().src='assets/reach_c_olive.jpg';</script>
 <script>
 // 다른 페이지로 갈 때 주소에 시각을 붙여서, 브라우저가 저장해 둔 예전 페이지 대신 항상 새 페이지를 연다
 document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href'); if (!/^[\w-]+\.html(\?[^#]*)?$/.test(h)) return; a.href = h.split('?')[0] + '?t=' + Date.now(); }, true);

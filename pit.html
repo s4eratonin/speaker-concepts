@@ -1,11 +1,177 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>window.fileglb="assets/PIT-E.glb";window.filehdr="assets/studio.hdr";window.BGM_URL="assets/bgm.m4a"</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PIT, 눕혀 보는 스피커</title>
 <script type="module" src="assets/model-viewer.min.js?v=410"></script>
-<script src="assets/sound.js?v=7"></script>
+<script>// 음악: 팀이 UXTIONARY 홍보 영상용으로 직접 만든 음악()을 반복 재생한다. 영상 모드 소리는 페이지 안에서 합성한다.
+// 변수: level(음량), bass(저역), beat(박자) → 페이지가 제품 부위에 연결한다.
+(function () {
+  const S = { on: false, volume: 0.6, tempo: 86, root: 0, song: 0, level: 0, bass: 0, beat: 0, listeners: [] };
+  let _wide = 0;
+  Object.defineProperty(S, 'wide', { get: () => _wide, set: (v) => { _wide = v; if (S.setSong) S.setSong(v ? 1 : 0); } });
+  let bgmShelf = null, bgmBuf = null, bgmSrc = null, bgmGain = null, bgmLoading = false, bgmPos = 0, bgmT0 = 0;
+  const BGM_LEN = 62;
+  function loadBgm() {
+    if (bgmBuf || bgmLoading) return; bgmLoading = true;
+    fetch(window.BGM_URL || '').then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no))).then((buf) => { bgmBuf = buf; }).catch(() => { bgmLoading = false; });
+  }
+  function playBgm() {
+    if (!bgmBuf || bgmSrc) return;
+    if (!bgmGain) { bgmGain = ctx.createGain(); bgmShelf = ctx.createBiquadFilter(); bgmShelf.type = 'lowshelf'; bgmShelf.frequency.value = 160; bgmShelf.gain.value = S.song ? 3 : 0; bgmGain.connect(bgmShelf); bgmShelf.connect(duckGain); }
+    const t = ctx.currentTime, off = bgmPos % BGM_LEN;
+    bgmSrc = ctx.createBufferSource(); bgmSrc.buffer = bgmBuf; bgmSrc.loop = true; bgmSrc.loopStart = 0; bgmSrc.loopEnd = BGM_LEN;
+    bgmGain.gain.cancelScheduledValues(t); bgmGain.gain.setValueAtTime(0, t); bgmGain.gain.linearRampToValueAtTime(0.9, t + 0.5);
+    bgmSrc.connect(bgmGain); bgmSrc.start(t, off); bgmT0 = t - off;
+  }
+  function stopBgm() {
+    if (!bgmSrc) return; const t = ctx.currentTime; bgmPos = t - bgmT0;
+    bgmGain.gain.cancelScheduledValues(t); bgmGain.gain.setTargetAtTime(0, t, 0.08); const src = bgmSrc; src.stop(t + 0.5); bgmSrc = null;
+  }
+  let ctx, master, duckGain, analyser, data, timer, nextT = 0, step = 0, raf, side = 1;
+  // wide: 0이면 한 소리(가운데), 1이면 음마다 좌우로 번갈아 놓인다. 낮은 음은 늘 가운데.
+  function out(node, f) {
+    if (!S.wide || !ctx.createStereoPanner || f < 180) { node.connect(duckGain); return; }
+    const p = ctx.createStereoPanner(); side = -side; p.pan.value = side * S.wide * 0.85; node.connect(p); p.connect(duckGain);
+  }
+  // 음악: F장조, 4마디씩 A(Fmaj7 Em7 Dm7 Cmaj7)와 B(Bbmaj7 Am7 Gm7 C7). 32마디 한 바퀴.
+  const A = [[-4, 0, 3, 7], [-5, -2, 2, 5], [-7, -4, 0, 3], [-9, -5, -2, 2]], B = [[1, 5, 8, 12], [0, 3, 7, 10], [-2, 1, 5, 8], [-9, -5, -2, 1]];
+  const FORM = ['A', 'A', 'B', 'A'];
+  // 멜로디: 마디마다 8칸(8분음표). null은 쉼. 숫자는 110Hz 기준 반음.
+  const MEL = {
+    A: [[15, null, 12, 10, null, 12, null, null], [10, null, 7, null, 5, 7, null, null], [12, null, 10, 8, null, 7, 8, null], [7, null, null, 3, 5, null, null, null]],
+    B: [[13, null, 12, null, 8, 10, null, 12], [12, null, 10, null, 7, null, 3, 5], [8, null, 10, 12, null, 13, null, 12], [10, null, null, null, 8, null, 10, null]] };
+  // 영상: D단조 느린 화성, 대사, 큰 울림
+  const MV = [[-7, -4, 0, 3], [-11, -7, -4, 0], [-4, 0, 3, 7], [-9, -5, -2, 2]];
+  const hz = (n) => 110 * Math.pow(2, (n + S.root) / 12);
+  let echo, noiseBuf;
+  function fx() {
+    if (echo) return;
+    echo = ctx.createDelay(1); echo.delayTime.value = 60 / S.tempo * 0.75; const fb = ctx.createGain(), wet = ctx.createGain(), lp = ctx.createBiquadFilter();
+    fb.gain.value = 0.32; wet.gain.value = 0.28; lp.type = 'lowpass'; lp.frequency.value = 2600; echo.connect(lp); lp.connect(fb); fb.connect(echo); lp.connect(wet); wet.connect(duckGain);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  function tone(t, f, dur, type, g, lp, atk, send) {
+    const o = ctx.createOscillator(), a = ctx.createGain(), fl = ctx.createBiquadFilter();
+    o.type = type; o.frequency.setValueAtTime(f, t); fl.type = 'lowpass'; fl.frequency.value = lp || 2400;
+    a.gain.setValueAtTime(0.0001, t); a.gain.linearRampToValueAtTime(g, t + (atk || 0.012)); a.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(fl); fl.connect(a); out(a, f); if (send) a.connect(echo); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function keys(t, ch, dur, g) { ch.forEach((n, i) => { const f = hz(n) * 2; tone(t + i * 0.008, f, dur, 'triangle', g, 1900, 0.01, true); tone(t + i * 0.008, f * 2, dur * 0.6, 'sine', g * 0.35, 3000, 0.01); }); }
+  function kick(t, g) {
+    const o = ctx.createOscillator(), a = ctx.createGain();
+    o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.14);
+    a.gain.setValueAtTime(g || 0.85, t); a.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+    o.connect(a); a.connect(duckGain); o.start(t); o.stop(t + 0.36);
+  }
+  function noise(t, dur, type, freq, q, g, pan) {
+    const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), a = ctx.createGain(); n.buffer = noiseBuf;
+    f.type = type; f.frequency.value = freq; f.Q.value = q; a.gain.setValueAtTime(g, t); a.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    n.connect(f); f.connect(a); if (pan) out(a, 6000); else a.connect(duckGain); n.start(t, Math.random() * 0.5); n.stop(t + dur + 0.02);
+  }
+  function snare(t) { noise(t, 0.16, 'bandpass', 1900, 0.8, 0.22); tone(t, 190, 0.09, 'triangle', 0.12, 1200); }
+  function hat(t, g) { noise(t, 0.045, 'highpass', 7000, 0.7, g, true); }
+  function voice(t) {          // 대사처럼 들리는 짧은 음절들. 가운데(앞면)에서만 난다.
+    const V = [[800, 1200], [500, 900], [320, 2300], [450, 1800], [650, 1100]], n = 3 + Math.floor(Math.random() * 4);
+    let x = t;
+    for (let i = 0; i < n; i++) {
+      const d = 0.11 + Math.random() * 0.12, o = ctx.createOscillator(), a = ctx.createGain(), [f1, f2] = V[Math.floor(Math.random() * V.length)];
+      o.type = 'sawtooth'; const p = 130 + Math.random() * 40; o.frequency.setValueAtTime(p, x); o.frequency.linearRampToValueAtTime(p * (0.9 + Math.random() * 0.2), x + d);
+      [f1, f2].forEach((ff, k) => { const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = ff; bp.Q.value = 7; o.connect(bp); bp.connect(a); });
+      a.gain.setValueAtTime(0.0001, x); a.gain.linearRampToValueAtTime(0.5, x + 0.025); a.gain.exponentialRampToValueAtTime(0.0001, x + d);
+      a.connect(duckGain); o.start(x); o.stop(x + d + 0.03); x += d + 0.03 + (Math.random() < 0.25 ? 0.18 : 0);
+    }
+  }
+  function schedule() {
+    fx();
+    if (bgmBuf) { playBgm(); return; }   // 노래 파일이 준비되면 세움 · 눕힘 모두 같은 노래를 튼다
+    if (S.song) {            // 영상: 느린 화성 패드, 큰 울림(양 끝), 대사(앞면), 잔향 반짝임(뒷면)
+      const spb = 60 / 64 / 2;
+      while (nextT < ctx.currentTime + 0.2) {
+        const bar = Math.floor(step / 8) % 8, s = step % 8, ch = MV[Math.floor(bar / 2) % 4];
+        if (s === 0 && bar % 2 === 0) { ch.forEach((n) => [-6, 0, 6].forEach((dt) => { const o = hz(n) * Math.pow(2, dt / 1200); tone(nextT, o, spb * 16, 'sawtooth', 0.022, 900, 1.2); })); tone(nextT, hz(ch[0]) / 2, spb * 16, 'sine', 0.22, 300, 0.6); }
+        if (s === 0 && bar % 4 === 0) { kick(nextT, 0.95); tone(nextT, 46, 1.8, 'sine', 0.5, 200, 0.01); noise(nextT, 1.4, 'lowpass', 400, 0.5, 0.18); }
+        if (s === 1 && bar % 2 === 1) voice(nextT);
+        if (s === 4 && bar % 4 === 2) voice(nextT);
+        if (s === 6 && Math.random() < 0.6) tone(nextT, hz(ch[1 + Math.floor(Math.random() * 3)]) * 4, spb * 6, 'sine', 0.035, 5000, 0.3, true);
+        nextT += spb; step++;
+      }
+      return;
+    }
+    const spb = 60 / S.tempo / 2, sw = spb * 0.16;
+    while (nextT < ctx.currentTime + 0.15) {
+      const bar = Math.floor(step / 8) % 32, s = step % 8, sec = FORM[Math.floor(bar / 8)], ch = (sec === 'A' ? A : B)[bar % 4], t = nextT + (s % 2 ? sw : 0);
+      const intro = step < 32, pass = Math.floor(bar / 8);
+      if (s === 0) keys(t, ch, spb * 3.2, 0.05); if (s === 3) keys(t, ch, spb * 2.4, 0.035); if (s === 6 && bar % 2) keys(t, ch, spb * 1.6, 0.03);
+      if (!intro) {
+        if (s === 0) kick(t, 0.8); if (s === 5 && bar % 2 === 0) kick(t, 0.5); if (s === 7 && bar % 4 === 3) kick(t, 0.45);
+        if (s === 2 || s === 6) snare(t);
+        hat(t, s % 2 ? 0.05 : 0.09);
+        const r = ch[0] - 12;
+        if (s === 0) tone(t, hz(r), spb * 2.6, 'triangle', 0.3, 520); if (s === 3) tone(t, hz(r + 7), spb * 1.4, 'triangle', 0.22, 520); if (s === 6) tone(t, hz(bar % 2 ? r + 12 : r), spb * 1.4, 'triangle', 0.24, 520);
+        if (pass >= 1) { const m = MEL[sec][bar % 4][s]; if (m !== null) tone(t, hz(m) * 2, spb * 1.7, 'sine', 0.085, 3200, 0.008, true); }
+      }
+      nextT += spb; step++;
+    }
+  }
+  function loop() {
+    analyser.getByteFrequencyData(data);
+    let lo = 0, all = 0;
+    for (let i = 0; i < data.length; i++) { all += data[i]; if (i < 6) lo += data[i]; }
+    const lv = all / data.length / 110, bs = lo / 6 / 255;
+    S.level += (Math.min(1, lv) - S.level) * 0.25; S.beat = Math.max(0, bs - S.bass) * 4; S.bass += (bs - S.bass) * 0.5;
+    S.listeners.forEach((f) => f(S)); raf = requestAnimationFrame(loop);
+  }
+  S.start = function () {
+    if (S.on) return;
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (!master) {
+      master = ctx.createGain(); duckGain = ctx.createGain(); analyser = ctx.createAnalyser(); analyser.fftSize = 128; data = new Uint8Array(analyser.frequencyBinCount);
+      duckGain.connect(master); master.connect(analyser); analyser.connect(ctx.destination);
+    }
+    loadBgm();
+    ctx.resume(); master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(S.volume * 0.8, ctx.currentTime);
+    S.on = true; nextT = ctx.currentTime + 0.05; step = 0; timer = setInterval(schedule, 40); cancelAnimationFrame(raf); loop(); S.emit();
+  };
+  S.stop = function () {            // 멈춤을 누르면 바로 멈춘다
+    if (!S.on) return; S.on = false; clearInterval(timer);
+    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(0, ctx.currentTime); ctx.suspend();
+    cancelAnimationFrame(raf); S.level = S.bass = S.beat = 0; S.listeners.forEach((f) => f(S)); S.emit();
+  };
+  S.toggle = () => (S.on ? S.stop() : S.start());
+  S.gainNow = () => (duckGain ? duckGain.gain.value : 1);
+  S.setVolume = function (v) { S.volume = Math.max(0, Math.min(1, v)); if (S.on) master.gain.setTargetAtTime(S.volume * 0.8, ctx.currentTime, 0.04); };
+  S.setTempo = (bpm) => { S.tempo = bpm; };
+  S.setRoot = (n) => { S.root = n; };
+  S.setSong = function (n) {     // 곡을 바꿀 때 잠깐 끊었다가 처음부터
+    if (S.song === n) return; S.song = n;
+    if (bgmShelf) bgmShelf.gain.setTargetAtTime(n ? 3 : 0, ctx.currentTime, 0.2);   // 눕히면 같은 노래에 저음을 조금 더한다
+    if (bgmBuf) return;
+    if (S.on) { const t = ctx.currentTime; duckGain.gain.cancelScheduledValues(t); duckGain.gain.setTargetAtTime(0, t, 0.08); duckGain.gain.setTargetAtTime(1, t + 0.5, 0.06); step = 0; nextT = t + 0.5; }
+  };
+  S.duck = function (k) { if (!S.on) return; const t = ctx.currentTime, g = duckGain.gain; const v = g.value; g.cancelScheduledValues(t); g.setValueAtTime(v, t); g.setTargetAtTime(k, t, 0.06); };
+  S.buzz = function () {        // 바닥으로 전하는 낮은 떨림 한 번. 음악은 그대로 둔다.
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+    const t = ctx.currentTime, o = ctx.createOscillator(), a = ctx.createGain(); o.type = 'sine'; o.frequency.value = 48;
+    a.gain.setValueAtTime(0.0001, t); a.gain.linearRampToValueAtTime(0.55, t + 0.04); a.gain.setValueAtTime(0.55, t + 0.22); a.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+    o.connect(a); a.connect(ctx.destination); o.start(t); o.stop(t + 0.4);
+  };
+  S.onFrame = (f) => S.listeners.push(f);
+  S.emit = () => document.dispatchEvent(new CustomEvent('sound', { detail: S.on }));
+  window.Sound = S;
+
+  // 공통: 재생 막대, 화면에 들어온 장면 표시
+  document.addEventListener('DOMContentLoaded', () => {
+    const b = document.querySelector('[data-play]'), v = document.querySelector('[data-vol]');
+    if (b) b.addEventListener('click', S.toggle);
+    if (v) v.addEventListener('input', () => { S.setVolume(v.value / 100); document.dispatchEvent(new CustomEvent('volume', { detail: v.value / 100 })); });
+    document.addEventListener('sound', (e) => { document.body.classList.toggle('playing', e.detail); if (b) { b.textContent = e.detail ? '멈춤' : '재생'; b.setAttribute('aria-pressed', e.detail); } });
+    document.querySelectorAll('[data-start]').forEach((x) => x.addEventListener('click', S.start));
+  });
+})();
+
+</script>
 <style>
 :root{--pit:#17100c;--amber:#f3b56f;--ivory:#efe5d6;--soft:#d9cdbc;--dim:#a39382;--line:#3a2a20;--edge:#6a5444;--m:clamp(20px,5vw,72px)}
 *{box-sizing:border-box;margin:0}
@@ -349,19 +515,92 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
 .sndmap.sc .w,.sndmap.sc .w.c{stroke:#ff9b3d}.sndmap.sc .w.b{stroke:#e0a46a}
 @media (max-width:820px){.sndmap.sc{position:static;width:100%;max-width:300px;margin:8px auto 0}}
 </style>
-<style id="selffonts">@font-face{font-family:"Pretendard Variable";font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/pit-pret.woff2?v=1) format("woff2")}</style>
-</head>
+
+<style>body{background:#10100f;--gold:#d9c2a3}
+html body [data-tone=light]{--t-bg:#f6f5f1;--t-fg:#201f1d;--t-acc:#735332;--t-soft:#46443f;--t-dim:#69645e;--t-barbg:#f6f5f1f5}
+html body [data-tone=dark]{--t-bg:#121211;--t-fg:#f7f5f0;--t-soft:#d0cdc6;--t-dim:#aba69c;--t-acc:var(--gold);--t-barbg:#121211f5}
+html body .bar{height:62px;padding:0 3.6vw;gap:14px}
+html body .bar .wm{font-weight:690!important;letter-spacing:-.04em!important;font-size:22px!important}
+html body .bar .wm small{display:none}
+html body .bar a.on:after{background:currentColor!important}
+html body .bar button[data-play]{background:var(--t-fg)!important;color:var(--t-bg)!important;border-radius:30px!important;font-weight:590!important;padding:8px 16px}
+.bar input[type=range]{accent-color:var(--t-fg)!important}
+html body #top.hero{position:relative;isolation:isolate;overflow:hidden;display:flex!important;align-items:center;min-height:100svh!important;padding:100px 0 52px 6.5vw!important;background:#090b10!important}
+html body.reach #top.hero{background:#19110f!important}
+#top .film{position:absolute;inset:62px 0 0 auto;width:79%;height:calc(100% - 62px);object-fit:cover;object-position:54% 50%;mask-image:linear-gradient(90deg,transparent,#000 47%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 47%);z-index:-1}
+.reach #top .film{width:69%;object-position:center}
+#top .intro{width:min(36vw,560px);color:#fff}
+#top .brand{font-size:clamp(76px,9.2vw,170px);font-weight:570;line-height:.92;letter-spacing:-.065em;margin:0 0 clamp(22px,4vh,52px)}
+html body #top.hero h1{font-size:clamp(28px,3vw,54px)!important;font-weight:590!important;letter-spacing:-.05em!important;line-height:1.22!important;text-wrap:balance;color:#fff}
+#top .intro p.copy{margin:18px 0 30px!important;color:#e0dedb!important;font-size:clamp(15px,1.14vw,19px)!important;line-height:1.72;max-width:26em;text-wrap:pretty}
+#top .intro .subtitle{color:#dfd3c0!important;font-size:14px!important;letter-spacing:.025em;margin:0 0 16px!important}
+.turn{display:inline-flex;align-items:center;gap:18px;background:transparent;border:0;border-bottom:1px solid #fff9;color:white;padding:8px 0;font-size:15px;font-weight:550;cursor:pointer}
+.turn:after{content:"↗";font-size:20px}
+.turn:hover{border-color:white}
+.dialog360{margin:auto;padding:0;border:0;width:min(92vw,105vh,1100px);background:#eee;color:#141414;overflow:hidden}
+.dialog360::backdrop{background:#090909d9}
+.dialog360 img{display:block;width:100%;max-height:82vh;object-fit:contain;touch-action:pan-y;cursor:grab;user-select:none}
+.dialog360 .close{position:absolute;right:14px;top:14px;background:#161613;color:white;border:none;border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}
+.dialog360 footer{display:flex;gap:14px;align-items:center;background:#fafafa;padding:18px 5%;font-size:14px}
+.dialog360 input{flex:1;min-width:50px;accent-color:#292929}
+html body .scene h2{letter-spacing:-.045em!important;font-weight:650!important;line-height:1.21!important;font-size:clamp(29px,3.1vw,55px)!important}
+html body .scene .t .kfn{font-size:14px!important;font-weight:550!important;letter-spacing:.01em;color:var(--t-acc)!important}
+html body .scene .src,html body .scene .note{font-size:14px!important;line-height:1.65!important}
+html body .scene .hev dt{font-weight:650}
+html body .scene .shots img{border-radius:0!important}
+html body .scene.sub .shots{width:100%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:28px 18px!important}
+html body .scene.sub .shots img{height:auto!important;aspect-ratio:4/3!important;object-fit:contain!important}
+html body .scene td,html body .scene th{vertical-align:middle!important;text-align:left}
+@media(max-width:820px){
+html body .bar{gap:7px;padding:0 10px}
+html body #top.hero{flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0!important;min-height:0!important}
+#top .film,.reach #top .film{position:relative;inset:auto;margin-top:62px;height:clamp(270px,47svh,540px);width:100%;object-position:center;mask-image:linear-gradient(0deg,transparent,#000 24%);-webkit-mask-image:linear-gradient(0deg,transparent,#000 24%)}
+#top .intro{width:100%;padding:0 6vw 46px;margin-top:-28px}
+#top .brand{font-size:15vw;margin:0 0 18px}
+html body #top.hero h1 br{display:none}
+#top .intro p.copy{margin:14px 0 18px!important}
+html body .scene.sub .shots{grid-template-columns:1fr!important}
+}
+</style><style>@font-face{font-family:LocalPret;src:local("Pretendard Variable"),local("PretendardVariable");font-weight:100 900}@font-face{font-family:LocalStatic;src:local("Pretendard-Thin");font-weight:100}@font-face{font-family:LocalStatic;src:local("Pretendard-ExtraLight");font-weight:200}@font-face{font-family:LocalStatic;src:local("Pretendard-Light");font-weight:300}@font-face{font-family:LocalStatic;src:local("Pretendard-Regular");font-weight:400}@font-face{font-family:LocalStatic;src:local("Pretendard-Medium");font-weight:500}@font-face{font-family:LocalStatic;src:local("Pretendard-SemiBold");font-weight:600}@font-face{font-family:LocalStatic;src:local("Pretendard-Bold");font-weight:700}@font-face{font-family:LocalStatic;src:local("Pretendard-ExtraBold");font-weight:800}@font-face{font-family:LocalStatic;src:local("Pretendard-Black");font-weight:900}@font-face{font-family:Pretpit;src:url(assets/fonts/pit-pret.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Pretdirection;src:url(assets/fonts/direction-pret.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Pretreach;src:url(assets/fonts/reach-pret.woff2) format("woff2");font-weight:100 900;font-display:swap}@font-face{font-family:Pretindex;src:url(assets/fonts/index-pret.woff2) format("woff2");font-weight:100 900;font-display:swap}html body,html body *,body *::before,body *::after{font-family:LocalPret,LocalStatic,Pretpit,Pretdirection,Pretreach,Pretindex,Pretendard,sans-serif!important}</style><style>html body .bar button[data-play]{flex:0 0 auto!important;white-space:nowrap!important;width:auto!important;min-width:64px!important;height:36px!important;padding:0 14px!important;line-height:1.2!important;word-break:keep-all}
+html body .bar .toc{min-width:0;flex:1 1 0;gap:2px;justify-content:safe center}
+html body .bar .toc a{flex:none;padding-inline:clamp(5px,.65vw,12px)}
+@media(max-width:1190px){html body .bar{gap:9px;padding-inline:2vw}html body .bar .toc a{font-size:13px!important;padding-inline:5px}html body .bar .more summary{padding-inline:5px!important}html body .bar input[type=range]{max-width:76px}}
+@media(max-width:670px){html body .bar{padding-inline:10px;gap:6px}html body .bar button[data-play]{min-width:54px!important;padding-inline:9px!important}html body .bar input[type=range]{max-width:56px;min-width:40px}}
+html body.pit #design table{table-layout:fixed;width:100%}
+html body.pit #design table :is(th,td){white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty!important}
+html body.pit #design th:first-child{width:27%}
+html body.pit #design th:last-child{width:25%}
+html body.pit #design td[data-cw] .swatchText{display:grid;align-items:center}
+.swatchText>span{grid-area:1/1}
+.swatchText>span[aria-hidden=true]{visibility:hidden}
+html body.pit #design .dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html body.pit #design .dims p.bign{white-space:nowrap}
+html body.reach #form .fcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+html body.reach #form .fcards li{display:grid;grid-template-rows:auto 96px auto 1fr;row-gap:10px;align-content:start;padding:clamp(14px,1.55vw,24px);min-width:0}
+html body.reach #form .fcards li .fk{line-height:1.45;min-height:1.45em;margin:0}
+html body.reach #form .fcards li svg{display:block;width:100%;height:90px;align-self:center;margin:0}
+html body.reach #form .fcards li b{margin:0;line-height:1.45;font-size:17px}
+html body.reach #form .fcards li span{margin:0;line-height:1.65;font-size:15px}
+@supports(grid-template-rows:subgrid){html body.reach #form .fcards li{grid-row:span 4;grid-template-rows:subgrid}}
+@media(min-width:1600px){html body.reach #form .fcards{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:860px){html body.reach #form .fcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){html body.reach #form .fcards{grid-template-columns:1fr}}
+html body #design-shots .shots{align-items:start!important;grid-auto-rows:auto!important}
+html body #design-shots .shots figure{display:block!important;width:100%;min-width:0;height:auto!important;margin:0}
+html body #design-shots .shots figure img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:8/5!important;object-fit:cover!important;object-position:50% 50%;margin:0}
+html body #design-shots .shots figure figcaption{margin:10px 0 0!important;padding:0!important;text-align:left!important}
+html body.reach #kf1 .lightStage{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 54%,#594534,#2a211b 66%,#191614);width:100%;height:clamp(260px,48svh,540px)}
+.lightStage[hidden]{display:none!important}
+.lightStage::before{content:"";position:absolute;pointer-events:none;top:60%;left:50%;transform:translate(-50%,-50%);width:var(--spread,75%);aspect-ratio:1.25;opacity:var(--strength,.9);background:radial-gradient(ellipse closest-side,#fff6d7 0%,#ffdf96 36%,#ffb44de8 52%,#f49538a1 67%,#f296353b 84%,transparent 100%);transition:width .16s ease-out,opacity .16s ease-out}
+html body.reach #kf1 .lightStage #mv0{position:relative;width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;aspect-ratio:auto;background:transparent!important;--poster-color:transparent}
+html body.reach #kf1 .row.view{margin:0 0 12px}
+html body.reach #kf1 .v{min-width:0}
+@media(max-width:820px){html body.reach #kf1 .lightStage{height:min(86vw,440px)}}
+</style></head>
 <body class="pit">
 
-<header class="hero" id="top" data-tone="light">
-  <nav><a href="index.html">처음 화면으로</a><span>CONCEPT 1 · PIT</span></nav>
-  <div class="lead">
-    <p class="name">PIT · 눕혀 보는 스피커</p>
-    <h1>세우면 음악,<br>눕히면 영상.</h1>
-    <p>세워 두면 주변 여러 방향으로 음악을 낸다. 눕히면 위로 온 홈에 화면이 서고, 소리는 화면 앞에 앉은 사람에게 맞춰진다.</p>
-  </div>
-  <div class="stage"><div class="spin" data-frames='["assets/spin_pit_00.jpg","assets/spin_pit_01.jpg","assets/spin_pit_02.jpg","assets/spin_pit_03.jpg","assets/spin_pit_04.jpg","assets/spin_pit_05.jpg","assets/spin_pit_06.jpg","assets/spin_pit_07.jpg","assets/spin_pit_08.jpg","assets/spin_pit_09.jpg","assets/spin_pit_10.jpg","assets/spin_pit_11.jpg","assets/spin_pit_12.jpg","assets/spin_pit_13.jpg","assets/spin_pit_14.jpg","assets/spin_pit_15.jpg","assets/spin_pit_16.jpg","assets/spin_pit_17.jpg","assets/spin_pit_18.jpg","assets/spin_pit_19.jpg","assets/spin_pit_20.jpg","assets/spin_pit_21.jpg","assets/spin_pit_22.jpg","assets/spin_pit_23.jpg","assets/spin_pit_24.jpg","assets/spin_pit_25.jpg","assets/spin_pit_26.jpg","assets/spin_pit_27.jpg","assets/spin_pit_28.jpg","assets/spin_pit_29.jpg","assets/spin_pit_30.jpg","assets/spin_pit_31.jpg","assets/spin_pit_32.jpg","assets/spin_pit_33.jpg","assets/spin_pit_34.jpg","assets/spin_pit_35.jpg"]' role="img" aria-label="패드를 꽂은 샌드 색 PIT. 끌어서 한 바퀴 돌려 볼 수 있다." tabindex="0"><img src="assets/spin_pit_00.jpg" alt="" width="960" height="720"><p class="spinhint">끌어서 돌려 보기</p></div></div>
-</header>
+<header class="hero" id="top" data-tone="dark"><img class="film" src="assets/pit_r_movie.jpg" alt="밤에 영화 화면을 받치는 PIT" fetchpriority="high"><div class="intro"><p class="subtitle">눕혀 보는 스피커</p><div class="brand">PIT</div><h1>세우면 음악, <br>눕히면 영상.</h1><p class="copy">세워 두면 주변 여러 방향으로 음악을 낸다. 눕히면 위로 온 홈에 화면이 서고, 소리는 화면 앞에 앉은 사람에게 맞춰진다.</p><button type="button" class="turn">360° 돌려보기</button></div></header>
+ <dialog class="dialog360" aria-label="PIT 360도"><button class="close" aria-label="닫기">×</button><img draggable="false" alt="PIT"><footer>끌어서 돌려 보기<input type="range" min="0" max="35" value="0" aria-label="회전 각도"></footer></dialog>
 
 <section class="scene" id="bigidea" data-tone="light">
   <div class="t">
@@ -373,7 +612,7 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
     <p class="src">혁신 유형 · 이질적 속성의 변화<br>근거 · DI08(확장 적용), DI06, DI21</p>
   </div>
   <div class="v">
-    <model-viewer id="mvb" data-pit data-pose="1" src="assets/PIT-E.glb?v=1" camera-orbit="24deg 76deg 0.66m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="스크롤하면 세워져 있던 PIT이 눕고, 위로 온 홈에 패드가 선다."></model-viewer>
+    <model-viewer id="mvb" poster="assets/ks_pit_stand.jpg" data-pit data-pose="1" data-file-glb="" camera-orbit="24deg 76deg 0.66m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" data-file-hdr="" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="스크롤하면 세워져 있던 PIT이 눕고, 위로 온 홈에 패드가 선다."></model-viewer>
 <figure class="sndmap" aria-label="위에서 본 소리 방향"><svg viewBox="0 4 200 148"><g id="sm-up"><rect x="82" y="52" width="36" height="36" rx="7" class="body"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(121 70) rotate(0)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(121 70) rotate(0)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(121 70) rotate(0)"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(79 70) rotate(180)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(79 70) rotate(180)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(79 70) rotate(180)"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(100 91) rotate(90)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(100 91) rotate(90)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(100 91) rotate(90)"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(100 49) rotate(-90)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(100 49) rotate(-90)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(100 49) rotate(-90)"/><text x="100" y="146" class="lb">세움 · 네 면이 같은 소리로 여러 방향에</text></g><g id="sm-down"><rect x="40" y="56" width="120" height="30" rx="8" class="body"/><rect x="58" y="60" width="84" height="3" class="scr"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(100 89) rotate(90)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(100 89) rotate(90)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(100 89) rotate(90)"/><path class="w b" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(163 71) rotate(0)"/><path class="w b" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(163 71) rotate(0)"/><path class="w b" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(163 71) rotate(0)"/><path class="w b" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(37 71) rotate(180)"/><path class="w b" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(37 71) rotate(180)"/><path class="w b" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(37 71) rotate(180)"/><path class="w c" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(100 53) rotate(-90)"/><path class="w c" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(100 53) rotate(-90)"/><path class="w c" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(100 53) rotate(-90)"/><text x="100" y="128" class="lb2">앞 · 대사와 좌우</text><text x="196" y="104" class="lb3 r">저음</text><text x="4" y="104" class="lb3 l">저음</text><text x="100" y="18" class="lb3">뒤 · 잔향</text><text x="100" y="146" class="lb">눕힘 · 화면 앞에 맞춘 소리</text></g></svg></figure>
     <p class="note" id="bnote">아래로 내리면 눕는다.</p>
   </div>
@@ -407,7 +646,7 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
     <p class="src">근거 · DI06</p>
   </div>
   <div class="v">
-    <model-viewer id="mv2" data-pit data-pose="0" data-dev="tablet" src="assets/PIT-E.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="62deg 80deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="홈에 선 기기와 두 가지 화면 각도"></model-viewer>
+    <model-viewer id="mv2" poster="assets/ks_pit_tablet.jpg" data-pit data-pose="0" data-dev="tablet" data-file-glb="" camera-controls touch-action="pan-y" camera-orbit="62deg 80deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" data-file-hdr="" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="홈에 선 기기와 두 가지 화면 각도"></model-viewer>
     <div class="row" id="devs"><button data-d="tablet" aria-pressed="true">패드</button><button data-d="phone" aria-pressed="false">휴대폰</button><button data-d="none" aria-pressed="false">빈 홈</button></div>
     <div class="row" id="tilts"><button data-a="0" aria-pressed="true">앉아서 볼 때</button><button data-a="1" aria-pressed="false">기대어 볼 때</button></div>
   </div>
@@ -424,7 +663,7 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
     <p class="src">근거 · DI13</p>
   </div>
   <div class="v" id="v3">
-    <model-viewer id="mv3" data-pit data-pose="0" data-dev="tablet" src="assets/PIT-E.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="16deg 78deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="연락이 오면 음악이 짧게 작아졌다 돌아오고 빛 띠가 켜진다."></model-viewer>
+    <model-viewer id="mv3" poster="assets/pit_r_alert.jpg" data-pit data-pose="0" data-dev="tablet" data-file-glb="" camera-controls touch-action="pan-y" camera-orbit="16deg 78deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" data-file-hdr="" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="연락이 오면 음악이 짧게 작아졌다 돌아오고 빛 띠가 켜진다."></model-viewer>
     <div class="row" id="poses3"><button data-p="0" aria-pressed="true">영상 보는 중</button><button data-p="1" aria-pressed="false">음악만 듣는 중</button></div>
     <div class="row" id="alerts"><button data-k="note">알림 오기</button><button data-k="call">전화 오기</button><button data-k="ok">확인</button></div>
     <p class="note" id="n3">재생을 누른 채 알림과 전화를 보내 본다. 알림은 음악이 두 번 짧게, 전화는 받을 때까지 벨 박자로 작아진다.</p>
@@ -442,7 +681,7 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
     <p class="src">근거 · DI08(확장 적용), DI06</p>
   </div>
   <div class="v">
-    <model-viewer id="mv4" data-pit data-pose="1" src="assets/PIT-E.glb?v=1" camera-orbit="24deg 76deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="막대를 끌면 PIT이 눕고 선다."></model-viewer>
+    <model-viewer id="mv4" poster="assets/spin_pit_00.jpg" data-pit data-pose="1" data-file-glb="" camera-orbit="24deg 76deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" data-file-hdr="" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="막대를 끌면 PIT이 눕고 선다."></model-viewer>
     <label class="slide"><span>세움</span><input id="hand" type="range" min="0" max="100" value="0" aria-label="눕히기"><span>눕힘</span></label>
     <p class="note" id="n4">막대를 끌어서 직접 눕혀 본다.</p>
   </div>
@@ -454,17 +693,17 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
   <p class="why">세우고 눕히려면 평평한 면이 넷 있어야 하고, 어느 쪽으로 놓아도 같은 물건으로 보여야 한다. 그래서 단면을 둥근 사각으로 잡고 한 방향으로 길게 만들었다. 소리가 나가는 긴 면은 패브릭으로 감싸고, 양 끝은 무광 캡으로 막았다. 켜기, 음량, 곡 넘기기는 연결한 휴대폰에서 한다.</p>
   <div class="grid">
     <div>
-      <model-viewer id="mv5" data-pit data-pose="1" src="assets/PIT-E.glb?v=1" camera-controls auto-rotate rotation-per-second="12deg" touch-action="pan-y" camera-orbit="-25deg 74deg 0.62m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="PIT의 두 컬러웨이"></model-viewer>
+      <model-viewer id="mv5" poster="assets/ks_pit_stand.jpg" data-pit data-pose="1" data-file-glb="" camera-controls auto-rotate rotation-per-second="12deg" touch-action="pan-y" camera-orbit="-25deg 74deg 0.62m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" data-file-hdr="" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="PIT의 두 컬러웨이"></model-viewer>
       <div class="row" id="colors"><button data-c="sand" aria-pressed="true">샌드</button><button data-c="charcoal" aria-pressed="false">차콜</button></div>
       <div class="row" id="poses5"><button data-p="1" aria-pressed="true">세움</button><button data-p="0" aria-pressed="false">눕힘</button></div>
     </div>
     <div>
       <table>
         <tr><th>부위</th><th>재질 · 마감</th><th id="cwname">샌드</th></tr>
-        <tr><td>긴 면</td><td>직조 패브릭. 앞과 뒤 안쪽에 소리 나는 면</td><td data-cw="짙은 회색|모래색">모래색</td></tr>
-        <tr><td>양 끝 캡</td><td>수지, 고운 무광</td><td data-cw="검정|아이보리">아이보리</td></tr>
-        <tr><td>양 끝 울림판</td><td>촘촘한 직조 그릴</td><td data-cw="검정|짙은 모래색">짙은 모래색</td></tr>
-        <tr><td>홈 바닥 · 받침 · 발</td><td>실리콘. 끝 캡마다 높이 3mm 발 넷</td><td data-cw="검정|회갈색">회갈색</td></tr>
+        <tr><td>긴 면</td><td>직조 패브릭. 앞과 뒤 안쪽에 소리 나는 면</td><td data-cw="짙은 회색|모래색"><span class="swatchText"><span aria-hidden="true">짙은 회색</span><span aria-hidden="false">모래색</span></span></td></tr>
+        <tr><td>양 끝 캡</td><td>수지, 고운 무광</td><td data-cw="검정|아이보리"><span class="swatchText"><span aria-hidden="true">검정</span><span aria-hidden="false">아이보리</span></span></td></tr>
+        <tr><td>양 끝 울림판</td><td>촘촘한 직조 그릴</td><td data-cw="검정|짙은 모래색"><span class="swatchText"><span aria-hidden="true">검정</span><span aria-hidden="false">짙은 모래색</span></span></td></tr>
+        <tr><td>홈 바닥 · 받침 · 발</td><td>실리콘. 끝 캡마다 높이 3mm 발 넷</td><td data-cw="검정|회갈색"><span class="swatchText"><span aria-hidden="true">검정</span><span aria-hidden="false">회갈색</span></span></td></tr>
         <tr><td>빛 띠</td><td>반투명 수지 뒤의 LED</td><td>따뜻한 흰색</td></tr>
       </table>
       <div class="dims">
@@ -478,12 +717,12 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
 </section>
 <section class="scene sub" id="design-shots" data-tone="light">
   <div class="shots">
-    <figure><img src="assets/pit_r_sand_upright.jpg?v=1" alt="거실 탁자 위에 세워 둔 샌드 색 PIT" loading="lazy"><figcaption>세워 두고 음악을 들을 때. 샌드</figcaption></figure>
-    <figure><img src="assets/pit_r_sand_kitchen.jpg?v=1" alt="조리대 위에 눕혀 휴대폰을 꽂은 샌드 색 PIT" loading="lazy"><figcaption>눕혀서 휴대폰을 꽂았을 때. 샌드</figcaption></figure>
-    <figure><img src="assets/pit_r_alert.jpg?v=1" alt="어두운 방에서 패드를 꽂은 차콜 색 PIT. 앞면 아래 빛 띠가 켜져 있다." loading="lazy"><figcaption>영화 중에 연락이 왔을 때. 차콜</figcaption></figure>
-    <figure><img src="assets/ks_pit_stand.jpg?v=1" alt="세워 둔 차콜 색 PIT. 옆면에 세로 빛 띠가 있다." loading="lazy"><figcaption>세웠을 때. 홈은 옆면의 세로 선이 된다. 차콜</figcaption></figure>
-    <figure><img src="assets/ks_pit_tilt.jpg?v=1" alt="뒤로 넘겨 화면이 더 누운 PIT를 옆에서 본 모습" loading="lazy"><figcaption>기대어 볼 때. 뒤쪽 14° 면으로 넘어가 화면이 29°가 된다</figcaption></figure>
-    <figure><img src="assets/ks_pit_foot.jpg?v=1" alt="세운 PIT 아래 끝 캡의 실리콘 발" loading="lazy"><figcaption>세웠을 때 아래 캡의 발 3mm. 울림판이 바닥에서 뜬다</figcaption></figure>
+    <figure><img src="assets/pit_r_sand_upright.jpg" alt="거실 탁자 위에 세워 둔 샌드 색 PIT" loading="lazy"><figcaption>세워 두고 음악을 들을 때. 샌드</figcaption></figure>
+    <figure><img src="assets/pit_r_sand_kitchen.jpg" alt="조리대 위에 눕혀 휴대폰을 꽂은 샌드 색 PIT" loading="lazy"><figcaption>눕혀서 휴대폰을 꽂았을 때. 샌드</figcaption></figure>
+    <figure><img src="assets/pit_r_alert.jpg" alt="어두운 방에서 패드를 꽂은 차콜 색 PIT. 앞면 아래 빛 띠가 켜져 있다." loading="lazy"><figcaption>영화 중에 연락이 왔을 때. 차콜</figcaption></figure>
+    <figure><img src="assets/ks_pit_stand.jpg" alt="세워 둔 차콜 색 PIT. 옆면에 세로 빛 띠가 있다." loading="lazy"><figcaption>세웠을 때. 홈은 옆면의 세로 선이 된다. 차콜</figcaption></figure>
+    <figure><img src="assets/ks_pit_tilt.jpg" alt="뒤로 넘겨 화면이 더 누운 PIT를 옆에서 본 모습" loading="lazy"><figcaption>기대어 볼 때. 뒤쪽 14° 면으로 넘어가 화면이 29°가 된다</figcaption></figure>
+    <figure><img src="assets/ks_pit_foot.jpg" alt="세운 PIT 아래 끝 캡의 실리콘 발" loading="lazy"><figcaption>세웠을 때 아래 캡의 발 3mm. 울림판이 바닥에서 뜬다</figcaption></figure>
   </div>
 </section>
 
@@ -494,7 +733,7 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
   <p class="pglead">모든 기능을 한 화면에서 직접 해 본다. 재생을 누른 채 자세를 바꾸고, 기기를 꽂고, 연락을 보내 본다.</p>
   <div class="sgrid pgrid">
     <div class="v" id="v6">
-      <model-viewer id="mv6" data-pit data-pose="1" src="assets/PIT-E.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="24deg 76deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="직접 조작하는 PIT"></model-viewer>
+      <model-viewer id="mv6" poster="assets/spin_pit_00.jpg" data-pit data-pose="1" data-file-glb="" camera-controls touch-action="pan-y" camera-orbit="24deg 76deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" data-file-hdr="" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="직접 조작하는 PIT"></model-viewer>
       <figure class="sndmap sc" aria-label="위에서 본 소리 방향"><svg viewBox="0 4 200 148"><g id="sc-up"><rect x="82" y="52" width="36" height="36" rx="7" class="body"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(121 70) rotate(0)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(121 70) rotate(0)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(121 70) rotate(0)"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(79 70) rotate(180)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(79 70) rotate(180)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(79 70) rotate(180)"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(100 91) rotate(90)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(100 91) rotate(90)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(100 91) rotate(90)"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(100 49) rotate(-90)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(100 49) rotate(-90)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(100 49) rotate(-90)"/><text x="100" y="146" class="lb">세움 · 네 면이 같은 소리로 여러 방향에</text></g><g id="sc-down"><rect x="40" y="56" width="120" height="30" rx="8" class="body"/><rect x="58" y="60" width="84" height="3" class="scr"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(100 89) rotate(90)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(100 89) rotate(90)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(100 89) rotate(90)"/><path class="w b" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(163 71) rotate(0)"/><path class="w b" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(163 71) rotate(0)"/><path class="w b" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(163 71) rotate(0)"/><path class="w b" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(37 71) rotate(180)"/><path class="w b" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(37 71) rotate(180)"/><path class="w b" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(37 71) rotate(180)"/><path class="w c" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(100 53) rotate(-90)"/><path class="w c" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(100 53) rotate(-90)"/><path class="w c" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(100 53) rotate(-90)"/><text x="100" y="128" class="lb2">앞 · 대사와 좌우</text><text x="196" y="104" class="lb3 r">저음</text><text x="4" y="104" class="lb3 l">저음</text><text x="100" y="18" class="lb3">뒤 · 잔향</text><text x="100" y="146" class="lb">눕힘 · 화면 앞에 맞춘 소리</text></g></svg></figure>
       <dl class="live" aria-live="polite"><div><dt>자세</dt><dd id="lv-pose"></dd></div><div><dt>소리</dt><dd id="lv-snd"></dd></div><div><dt>빛 띠</dt><dd id="lv-lamp"></dd></div></dl>
     </div>
@@ -537,7 +776,7 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
 </section>
 
 
-<div class="bar" role="region" aria-label="페이지 순서와 소리" data-tone="light"><a class="wm" href="#top">PIT<small>눕혀 보는 스피커</small></a><nav class="toc" aria-label="이 페이지의 순서"><a href="#top">개요</a><a href="#bigidea">Big Idea</a><a href="#kf1">01 소리</a><a href="#kf2">02 화면</a><a href="#kf3">03 연락</a><a href="#kf4">04 눕히기</a><a href="#design">디자인</a><a href="#scenario">시나리오</a></nav>
+<div class="bar" role="region" aria-label="페이지 순서와 소리" data-tone="dark"><a class="wm" href="#top">PIT<small>눕혀 보는 스피커</small></a><nav class="toc" aria-label="이 페이지의 순서"><a href="#top">개요</a><a href="#bigidea">Big Idea</a><a href="#kf1">01 소리</a><a href="#kf2">02 화면</a><a href="#kf3">03 연락</a><a href="#kf4">04 눕히기</a><a href="#design">디자인</a><a href="#scenario">시나리오</a></nav>
   <button data-play aria-pressed="false">재생</button>
   <input data-vol type="range" min="0" max="100" value="60" aria-label="음량">
   <span>팀이 직접 만든 음악 (UXTIONARY 홍보 영상용)</span>
@@ -668,7 +907,7 @@ $('alerts').addEventListener('click', (e) => { const b = e.target.closest('butto
 $('hand').addEventListener('input', (e) => { const k = e.target.value / 100, p = pits.mv4; p.dev = 'tablet'; p.goal = p.pose = 1 - k; p.apply(); Sound.wide = k > 0.6 ? 1 : 0; $('n4').textContent = k < 0.1 ? '세움. 여러 방향으로 퍼지는 음악.' : k > 0.9 ? '눕힘. 홈이 위로 오고, 소리가 화면 앞을 채우도록 바뀌었다.' : '눕히는 중'; });
 
 // 디자인: 컬러웨이와 자세
-$('colors').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const c = b.dataset.c; pits.mv5.paint(c); press($('colors'), b); $('cwname').textContent = b.textContent; document.querySelectorAll('[data-cw]').forEach((td) => { td.textContent = td.dataset.cw.split('|')[c === 'sand' ? 1 : 0]; }); });
+$('colors').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const c = b.dataset.c; pits.mv5.paint(c); press($('colors'), b); $('cwname').textContent = b.textContent; document.querySelectorAll('[data-cw]').forEach((td) => { td.querySelectorAll('.swatchText>span').forEach((x,i)=>x.setAttribute('aria-hidden',String(i !== (c === 'sand' ? 1 : 0)))); }); });
 $('poses5').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pits.mv5.to(+b.dataset.p); press($('poses5'), b); });
 
 // Key Scenario: 한 화면 체험판
@@ -755,5 +994,26 @@ document.querySelectorAll('.spin').forEach((el) => {
 })();
 </script>
 <script>document.addEventListener("click",(e)=>{document.querySelectorAll("details.more[open]").forEach((d)=>{if(!d.contains(e.target))d.open=false})});</script>
-</body>
+<script>(()=>{
+const frames=["assets/spin_pit_00.jpg", "assets/spin_pit_01.jpg", "assets/spin_pit_02.jpg", "assets/spin_pit_03.jpg", "assets/spin_pit_04.jpg", "assets/spin_pit_05.jpg", "assets/spin_pit_06.jpg", "assets/spin_pit_07.jpg", "assets/spin_pit_08.jpg", "assets/spin_pit_09.jpg", "assets/spin_pit_10.jpg", "assets/spin_pit_11.jpg", "assets/spin_pit_12.jpg", "assets/spin_pit_13.jpg", "assets/spin_pit_14.jpg", "assets/spin_pit_15.jpg", "assets/spin_pit_16.jpg", "assets/spin_pit_17.jpg", "assets/spin_pit_18.jpg", "assets/spin_pit_19.jpg", "assets/spin_pit_20.jpg", "assets/spin_pit_21.jpg", "assets/spin_pit_22.jpg", "assets/spin_pit_23.jpg", "assets/spin_pit_24.jpg", "assets/spin_pit_25.jpg", "assets/spin_pit_26.jpg", "assets/spin_pit_27.jpg", "assets/spin_pit_28.jpg", "assets/spin_pit_29.jpg", "assets/spin_pit_30.jpg", "assets/spin_pit_31.jpg", "assets/spin_pit_32.jpg", "assets/spin_pit_33.jpg", "assets/spin_pit_34.jpg", "assets/spin_pit_35.jpg"];
+const dialog=document.querySelector('.dialog360'),img=dialog.querySelector('img'),range=dialog.querySelector('input');
+function show(i){const n=(i%36+36)%36;range.value=n;img.src=frames[n]}
+document.querySelector('.turn').onclick=()=>{show(0);dialog.showModal();range.focus()};
+dialog.querySelector('.close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+range.oninput=()=>show(+range.value);
+let x=0,k=0;
+img.onpointerdown=e=>{x=e.clientX;k=+range.value;img.setPointerCapture(e.pointerId)};
+img.onpointermove=e=>{if(img.hasPointerCapture(e.pointerId))show(k+Math.round((e.clientX-x)*36/img.clientWidth))};
+dialog.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(+range.value+(e.key==='ArrowRight'?1:-1))}};
+})();
+</script><script>(()=>{document.querySelectorAll('model-viewer[data-file-glb]').forEach(el=>{
+ const poster=el.getAttribute('poster');
+ el.style.setProperty('--poster-color','transparent');
+ el.style.setProperty('background','center/contain no-repeat url("'+poster+'")','important');
+ el.addEventListener('load',()=>{el.style.removeProperty('background')});
+ el.addEventListener('error',()=>{el.style.setProperty('background','center/contain no-repeat url("'+poster+'")','important')});
+ el.setAttribute('environment-image',window.filehdr);
+ el.setAttribute('src',window.fileglb);
+})})();</script></body>
 </html>
