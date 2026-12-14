@@ -183,6 +183,25 @@ h2{font-size:clamp(34px,4.2vw,66px) !important;letter-spacing:-0.05em !important
 
 body .hero h1{font-size:clamp(40px,4.6vw,72px) !important;line-height:1.06 !important}
 body h2{font-size:clamp(26px,2.6vw,40px) !important;line-height:1.2 !important}
+
+/* 위에서 본 소리 방향 (Big Idea) */
+#bigidea .v{position:relative}
+.sndmap{position:static;width:min(100%,250px);margin:2px auto 0;padding:0}
+.sndmap svg{display:block;width:100%;height:auto;overflow:visible}
+.sndmap .body{fill:#d8ccb6;stroke:#8c7f6a;stroke-width:1.2}
+.sndmap .scr{fill:#2a2a2e}
+.sndmap .w{fill:none;stroke:#c2570c;stroke-width:2.4;stroke-linecap:round;opacity:0;animation:smw 1.35s ease-out infinite}
+.sndmap .w.b{stroke:#9a6a3a;stroke-width:2.6}
+.sndmap .w.c{stroke:#c2570c;stroke-dasharray:2 4;stroke-width:1.6}
+@keyframes smw{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sndmap .w{animation:none;opacity:.8}}
+.sndmap text{font:500 10.5px "Pretendard Variable",sans-serif;fill:#3a3733;text-anchor:middle}
+.sndmap .lb{font-weight:650;font-size:11px}
+.sndmap .lb3,.sndmap .lb2{fill:#6e6457;font-size:10px;text-anchor:middle}
+.sndmap .lb3.r{text-anchor:end}.sndmap .lb3.l{text-anchor:start}
+.sndmap figcaption{font-size:11px !important;color:#716c65;text-align:center;margin-top:2px !important}
+.sndmap g{transition:opacity .35s}
+@media (max-width:820px){.sndmap{position:static;width:100%;max-width:300px;margin:8px auto 0}}
 /* ---- fit: 한 파트 = 화면 한 장 (fit.css에서 넣음) ---- */
 body .hero h1{font-size:clamp(40px,4.6vw,72px) !important;line-height:1.06 !important}
 body h2{font-size:clamp(26px,2.6vw,40px) !important;line-height:1.2 !important}
@@ -320,7 +339,15 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
 @media (min-width:821px){body .scene .t p.src,body .scene .t .hev + p.src{margin-top:clamp(18px,3.2svh,36px) !important}}
 @media (min-width:821px) and (max-height:760px){body .scene .t p.src{margin-top:12px !important}}
 @media (min-width:821px) and (max-height:760px){body #kf4 .t p.bign{margin-top:4px !important}}
+@media (min-width:821px){body #bigidea .v model-viewer{height:min(calc(100svh - 390px),560px) !important;min-height:180px}}
 /* ---- /fit ---- */
+
+#v6{position:relative}
+.sndmap.sc{position:absolute;top:10px;right:10px;width:min(40%,210px);margin:0;padding:8px 8px 4px;background:rgba(18,17,16,.78);border:1px solid rgba(238,234,227,.14);z-index:2}
+.sndmap.sc text{fill:#d9d3c8}.sndmap.sc .lb3,.sndmap.sc .lb2{fill:#b3aa9c}
+.sndmap.sc .body{fill:#5a5247;stroke:#a39382}.sndmap.sc .scr{fill:#0d0d10}
+.sndmap.sc .w,.sndmap.sc .w.c{stroke:#ff9b3d}.sndmap.sc .w.b{stroke:#e0a46a}
+@media (max-width:820px){.sndmap.sc{position:static;width:100%;max-width:300px;margin:8px auto 0}}
 </style>
 <style id="selffonts">@font-face{font-family:"Pretendard Variable";font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/pit-pret.woff2?v=1) format("woff2")}</style>
 </head>
@@ -347,6 +374,7 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
   </div>
   <div class="v">
     <model-viewer id="mvb" data-pit data-pose="1" src="assets/PIT-E.glb?v=1" camera-orbit="24deg 76deg 0.66m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="스크롤하면 세워져 있던 PIT이 눕고, 위로 온 홈에 패드가 선다."></model-viewer>
+<figure class="sndmap" aria-label="위에서 본 소리 방향"><svg viewBox="0 4 200 148"><g id="sm-up"><rect x="82" y="52" width="36" height="36" rx="7" class="body"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(121 70) rotate(0)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(121 70) rotate(0)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(121 70) rotate(0)"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(79 70) rotate(180)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(79 70) rotate(180)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(79 70) rotate(180)"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(100 91) rotate(90)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(100 91) rotate(90)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(100 91) rotate(90)"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(100 49) rotate(-90)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(100 49) rotate(-90)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(100 49) rotate(-90)"/><text x="100" y="146" class="lb">세움 · 네 면이 같은 소리로 여러 방향에</text></g><g id="sm-down"><rect x="40" y="56" width="120" height="30" rx="8" class="body"/><rect x="58" y="60" width="84" height="3" class="scr"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(100 89) rotate(90)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(100 89) rotate(90)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(100 89) rotate(90)"/><path class="w b" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(163 71) rotate(0)"/><path class="w b" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(163 71) rotate(0)"/><path class="w b" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(163 71) rotate(0)"/><path class="w b" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(37 71) rotate(180)"/><path class="w b" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(37 71) rotate(180)"/><path class="w b" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(37 71) rotate(180)"/><path class="w c" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(100 53) rotate(-90)"/><path class="w c" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(100 53) rotate(-90)"/><path class="w c" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(100 53) rotate(-90)"/><text x="100" y="128" class="lb2">앞 · 대사와 좌우</text><text x="196" y="104" class="lb3 r">저음</text><text x="4" y="104" class="lb3 l">저음</text><text x="100" y="18" class="lb3">뒤 · 잔향</text><text x="100" y="146" class="lb">눕힘 · 화면 앞에 맞춘 소리</text></g></svg></figure>
     <p class="note" id="bnote">아래로 내리면 눕는다.</p>
   </div>
 </section>
@@ -467,6 +495,7 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
   <div class="sgrid pgrid">
     <div class="v" id="v6">
       <model-viewer id="mv6" data-pit data-pose="1" src="assets/PIT-E.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="24deg 76deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="직접 조작하는 PIT"></model-viewer>
+      <figure class="sndmap sc" aria-label="위에서 본 소리 방향"><svg viewBox="0 4 200 148"><g id="sc-up"><rect x="82" y="52" width="36" height="36" rx="7" class="body"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(121 70) rotate(0)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(121 70) rotate(0)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(121 70) rotate(0)"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(79 70) rotate(180)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(79 70) rotate(180)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(79 70) rotate(180)"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(100 91) rotate(90)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(100 91) rotate(90)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(100 91) rotate(90)"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(100 49) rotate(-90)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(100 49) rotate(-90)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(100 49) rotate(-90)"/><text x="100" y="146" class="lb">세움 · 네 면이 같은 소리로 여러 방향에</text></g><g id="sc-down"><rect x="40" y="56" width="120" height="30" rx="8" class="body"/><rect x="58" y="60" width="84" height="3" class="scr"/><path class="w a" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(100 89) rotate(90)"/><path class="w a" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(100 89) rotate(90)"/><path class="w a" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(100 89) rotate(90)"/><path class="w b" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(163 71) rotate(0)"/><path class="w b" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(163 71) rotate(0)"/><path class="w b" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(163 71) rotate(0)"/><path class="w b" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(37 71) rotate(180)"/><path class="w b" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(37 71) rotate(180)"/><path class="w b" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(37 71) rotate(180)"/><path class="w c" style="animation-delay:0.0s" d="M 4.7 -5.2 A 7 7 0 0 1 4.7 5.2" transform="translate(100 53) rotate(-90)"/><path class="w c" style="animation-delay:0.4s" d="M 9.4 -10.4 A 14 14 0 0 1 9.4 10.4" transform="translate(100 53) rotate(-90)"/><path class="w c" style="animation-delay:0.8s" d="M 14.1 -15.6 A 21 21 0 0 1 14.1 15.6" transform="translate(100 53) rotate(-90)"/><text x="100" y="128" class="lb2">앞 · 대사와 좌우</text><text x="196" y="104" class="lb3 r">저음</text><text x="4" y="104" class="lb3 l">저음</text><text x="100" y="18" class="lb3">뒤 · 잔향</text><text x="100" y="146" class="lb">눕힘 · 화면 앞에 맞춘 소리</text></g></svg></figure>
       <dl class="live" aria-live="polite"><div><dt>자세</dt><dd id="lv-pose"></dd></div><div><dt>소리</dt><dd id="lv-snd"></dd></div><div><dt>빛 띠</dt><dd id="lv-lamp"></dd></div></dl>
     </div>
     <div class="pg">
@@ -589,7 +618,8 @@ let lv = 0, bs = 0, beat = 0; Sound.onFrame((s) => { lv = s.level; bs = s.bass; 
 
 // Big Idea: 스크롤에 따라 눕는다
 const big = $('bigidea'), bnote = $('bnote');
-function bigScroll() { const r = big.getBoundingClientRect(), h = innerHeight, k = Math.min(1, Math.max(0, (h * 0.75 - r.top) / (h * 0.7))); const p = pits.mvb; p.dev = 'tablet'; p.goal = 1 - k; p.pose += (p.goal - p.pose) * 1; p.apply(); bnote.textContent = k < 0.05 ? '아래로 내리면 눕는다.' : k > 0.95 ? '눕히면 위로 온 홈에 화면이 서고, 소리가 화면 앞에 맞춰진다.' : '눕는 중'; }
+const smUp = document.getElementById('sm-up'), smDown = document.getElementById('sm-down');
+function bigScroll() { const r = big.getBoundingClientRect(), h = innerHeight, k = Math.min(1, Math.max(0, (h * 0.75 - r.top) / (h * 0.7))); const p = pits.mvb; p.dev = 'tablet'; p.goal = 1 - k; p.pose += (p.goal - p.pose) * 1; p.apply(); smUp.style.opacity = k < 0.5 ? 1 : 0; smDown.style.opacity = k < 0.5 ? 0 : 1; bnote.textContent = k < 0.05 ? '아래로 내리면 눕는다.' : k > 0.95 ? '눕히면 위로 온 홈에 화면이 서고, 소리가 화면 앞에 맞춰진다.' : '눕는 중'; }
 addEventListener('scroll', bigScroll, { passive: true });
 
 // 01 소리가 퍼지는 모양 (위에서 본 그림)
@@ -647,6 +677,7 @@ const P6 = () => pits.mv6;
 const PG = { pose: 1, dev: 'tablet', tilt: 0, msg: null, col: 'sand' };
 function pgSync() {
   const p = P6(); if (!p) return;
+  $('sc-up').style.opacity = PG.pose ? 1 : 0; $('sc-down').style.opacity = PG.pose ? 0 : 1;
   [['pg-pose', PG.pose], ['pg-dev', PG.dev], ['pg-tilt', PG.tilt], ['pg-col', PG.col]].forEach(([id, v]) => $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v) === String(v))));
   $('lv-pose').textContent = PG.pose ? '세움. 홈은 옆면의 세로 선이 된다.' : (PG.dev === 'none' ? '눕힘. 홈이 위로 왔다.' : '눕힘. 홈에 ' + (PG.dev === 'tablet' ? '패드' : '휴대폰') + '가 섰다. 화면 ' + (PG.tilt ? '29°' : '15°') + '.');
   $('lv-snd').textContent = !Sound.on ? '재생을 누르면 소리가 난다.' : PG.pose ? '음악. 네 면이 같은 소리로 여러 방향에 퍼진다.' : '영상 시청용 소리. 앞면은 대사와 좌우, 양 끝은 저음, 뒷면은 잔향.';
