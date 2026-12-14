@@ -1,4 +1,4 @@
-// 음악: UXTIONARY 홍보 영상의 음악(assets/bgm.m4a)을 반복 재생한다. 영상 모드 소리는 페이지 안에서 합성한다.
+// 음악: 팀이 UXTIONARY 홍보 영상용으로 직접 만든 음악(assets/bgm.m4a)을 반복 재생한다. 영상 모드 소리는 페이지 안에서 합성한다.
 // 변수: level(음량), bass(저역), beat(박자) → 페이지가 제품 부위에 연결한다.
 (function () {
   const S = { on: false, volume: 0.6, tempo: 86, root: 0, song: 0, level: 0, bass: 0, beat: 0, listeners: [] };
