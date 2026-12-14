@@ -229,6 +229,7 @@ model-viewer,.sky,.how li,.merge li,.fcards li,.row a.pill{border-radius:0 !impo
 .scene .t p.bigc,.scene p.bigc{font-size:14.5px !important;line-height:1.6 !important;color:var(--t-dim) !important;margin-top:12px !important}
 .scene .t p.src{font-size:13.5px !important;line-height:1.6 !important}
 .scene .t p.kfn{font-size:13px !important;line-height:1.4 !important}
+.note,.bigc{white-space:pre-line;text-wrap:balance}
 </style>
 <style id="selffonts">@font-face{font-family:"Pretendard Variable";font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/reach-pret.woff2?v=1) format("woff2")}@font-face{font-family:"Gothic A1";font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/reach-g4.woff2?v=1) format("woff2")}@font-face{font-family:"Gothic A1";font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/reach-g5.woff2?v=1) format("woff2")}@font-face{font-family:"Gothic A1";font-weight:700;font-style:normal;font-display:swap;src:url(assets/fonts/reach-g7.woff2?v=1) format("woff2")}@font-face{font-family:"Gothic A1";font-weight:900;font-style:normal;font-display:swap;src:url(assets/fonts/reach-g9.woff2?v=1) format("woff2")}</style>
 </head>
@@ -562,6 +563,13 @@ document.querySelectorAll('.spin').forEach((el) => {
     const a = links[i]; if (a) toc.scrollTo({ left: a.offsetLeft - toc.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
   }), { rootMargin: '-45% 0px -50% 0px' });
   secs.forEach((s) => s && io.observe(s));
+})();
+</script>
+<script>
+(() => {
+  const fix = (el) => { const t = el.textContent; if (/[.다]\s+\S/.test(t) && t.includes('. ')) { const n = t.replace(/\. +/g, '.\n'); if (n !== t) el.textContent = n; } };
+  const notes = document.querySelectorAll('.note, .bigc, .state');
+  notes.forEach((el) => { fix(el); new MutationObserver(() => fix(el)).observe(el, { childList: true, characterData: true, subtree: true }); });
 })();
 </script>
 </body>
