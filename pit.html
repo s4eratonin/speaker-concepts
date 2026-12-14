@@ -322,8 +322,8 @@ body.pit .scene.design model-viewer{background:none !important}
     <h2>세우거나 눕히는 것만으로 소리가 바뀐다.</h2>
     <p>음악은 방 여기저기에서 듣고, 영상은 화면 앞에 앉아서 본다. PIT은 세워 두면 주변 여러 방향으로 소리를 내고, 눕혀서 화면을 꽂으면 화면 앞 자리에 맞춰 출력을 바꾼다. 바꾸는 방법은 스피커를 세우거나 눕히는 것 하나다.</p>
     <dl class="hev">
-      <div><dt>H</dt><dd>본체 안 기울기 센서가 세움과 눕힘을 알아채, 앞뒤 스피커와 양 끝 저음 유닛의 출력을 바꾸게 해서</dd></div><div><dt>E</dt><dd>세우면 주변 여러 방향으로, 눕히면 화면 앞 자리에 맞춰 소리가 나오므로</dd></div><div><dt>V</dt><dd>음악을 듣다 영상을 볼 때 음향 모드를 따로 고르지 않고, 눕혀서 화면을 꽂는 것으로 볼 준비를 한다</dd></div></dl>
-    <p class="src">혁신 유형 · 이질적 속성의 변화<br>근거 · DI08, DI06, DI12</p>
+      <div><dt>H</dt><dd>본체의 기울기 센서로 세움과 눕힘을 감지하고, 자세에 따라 앞뒤 스피커와 양 끝 울림판의 출력을 전환해서</dd></div><div><dt>E</dt><dd>세우면 주변 여러 방향으로 소리를 나누고, 눕히면 화면 앞에서 듣기에 맞춘 출력 구성이 되므로</dd></div><div><dt>V</dt><dd>음악에서 영상으로 넘어갈 때 음향 모드를 따로 설정하지 않고, 본체를 눕혀 화면을 거치하는 것으로 볼 환경을 갖춘다</dd></div></dl>
+    <p class="src">혁신 유형 · 이질적 속성의 변화<br>근거 · DI08(확장 적용), DI06, DI12-b</p>
   </div>
   <div class="v">
     <model-viewer id="mvb" data-pit data-pose="1" src="assets/PIT-E.glb?v=1" camera-orbit="24deg 76deg 0.66m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="스크롤하면 세워져 있던 PIT이 눕고, 위로 온 홈에 패드가 선다."></model-viewer>
@@ -338,7 +338,7 @@ body.pit .scene.design model-viewer{background:none !important}
     <p>긴 면의 앞과 뒤, 패브릭 안쪽에 소리 나는 면이 둘씩 있다. 세우면 넷이 같은 소리를 내서 스피커 주변 여러 방향으로 퍼진다. 자세는 본체 안 기울기 센서가 알아채고, 들고 옮기는 동안에는 바꾸지 않는다. 눕히면 앞면은 대사와 좌우 소리를, 양 끝 울림판은 저음을, 뒷면은 벽에서 돌아오는 잔향을 맡는다. 화면 앞에 앉은 사람에게는 소리가 좌우로 넓게 펼쳐진다. 15°와 29° 두 각도 모두 눕힘으로 본다.</p>
     <p class="bign">360<small>°</small></p>
     <p class="bigc">세웠을 때 소리가 퍼지는 범위. 눕히면 앞면, 양 끝, 뒷면이 나눠 맡는다.</p>
-    <p class="src">근거 · DI12</p>
+    <p class="src">근거 · DI12-b</p>
   </div>
   <div class="v">
     <canvas id="field" width="1200" height="640" aria-label="위에서 본 그림. 세우면 소리가 둥글게 퍼지고, 눕히면 앞면은 대사와 좌우, 양 끝은 저음, 뒷면은 잔향을 낸다."></canvas>
@@ -387,7 +387,7 @@ body.pit .scene.design model-viewer{background:none !important}
     <p>음악과 영상은 스피커를 눕히고 세우는 것으로 바꾼다. 한 손으로 눕히면 홈이 위로 오고, 소리가 화면 앞을 채우도록 바뀐다. 다시 세우면 여러 방향으로 퍼지는 음악으로 돌아간다. 세워 두면 기기를 받던 홈은 옆면의 세로 선 하나로 남는다.</p>
     <p class="bign">0<small>개</small></p>
     <p class="bigc">음악과 영상을 오갈 때 누르는 버튼. 켜기와 음량은 연결한 휴대폰에서 한다</p>
-    <p class="src">근거 · DI08, DI03</p>
+    <p class="src">근거 · DI08(확장 적용), DI06</p>
   </div>
   <div class="v">
     <model-viewer id="mv4" data-pit data-pose="1" src="assets/PIT-E.glb?v=1" camera-orbit="24deg 76deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="막대를 끌면 PIT이 눕고 선다."></model-viewer>
@@ -478,7 +478,7 @@ body.pit .scene.design model-viewer{background:none !important}
       <tr><td>비슷한 제품과 다른 점</td><td>Sonos Five는 눕히면 좌우 두 소리, 세우면 한 소리로 바뀐다. 다만 집에 꽂아 두는 스피커이고 소리는 늘 앞으로만 나간다. Echo Show 10은 카메라와 모터로 화면과 소리를 사람 쪽으로 돌린다. PIT은 들고 다니는 스피커이고, 자세에 따라 소리가 퍼지는 범위와 기기를 받는 자리, 연락을 알리는 방식이 함께 바뀐다</td></tr>
       <tr><td>음원</td><td>이 음악은 UXTIONARY 홍보 영상에 쓴 곡. 눕혔을 때의 영상 소리는 페이지 안에서 합성했다</td></tr>
     </table>
-    <table class="trace"><tr><th>Key Design Insight</th><th>출처 Design Insight</th><th>Concept Design Direction의 핵심 값</th></tr><tr><td><small>Key Design Insight 01</small>세우면 여러 방향으로, 눕히면 화면 앞으로 소리가 나온다.</td><td>DI12</td><td>소리 › 커버리지: 세우면 둘레에, 눕히면 화면 앞에</td></tr><tr><td><small>Key Design Insight 02</small>눕히면 위쪽 홈이 거치대가 된다.</td><td>DI06</td><td>형태 › 면의 쓰임: 눕혔을 때 위로 오는 면이 기기를 받는다</td></tr><tr><td><small>Key Design Insight 03</small>전화나 알림이 와도 음악이 끊기지 않는다.</td><td>DI13</td><td>정보 › 정보를 전하는 방식: 소리가 짧게 작아지고 빛이 남는다</td></tr><tr><td><small>Key Design Insight 04</small>눕히기만 하면 영상 볼 준비가 끝난다.</td><td>DI08 · DI03</td><td>형태 › 구조: 두 자세 · 시퀀스 › 재생 내용 바꾸기</td></tr></table>
+    <table class="trace"><tr><th>Key Design Insight</th><th>출처 Design Insight</th><th>Concept Design Direction의 핵심 값</th></tr><tr><td><small>Key Design Insight 01</small>세우면 여러 방향으로, 눕히면 화면 앞으로 소리가 나온다.</td><td>DI12-b</td><td>소리 › 커버리지: 세우면 둘레로, 눕히면 화면 앞에 맞춰</td></tr><tr><td><small>Key Design Insight 02</small>눕히면 위쪽 홈이 거치대가 된다.</td><td>DI06</td><td>형태 › 면의 쓰임: 눕혔을 때 위로 오는 면이 기기를 받는다</td></tr><tr><td><small>Key Design Insight 03</small>알림음 대신 음악이 잠깐 작아지고 빛 띠가 켜진다.</td><td>DI13</td><td>정보 › 정보를 전하는 방식: 소리가 짧게 작아지고 빛이 남는다</td></tr><tr><td><small>Key Design Insight 04</small>눕히면 화면 거치와 영상용 소리가 함께 준비된다.</td><td>DI08(확장 적용) · DI06 · DI03</td><td>형태 › 구조: 두 자세 · 시퀀스 › 음향 모드 바꾸기</td></tr></table>
     <p style="margin-top:18px"><a href="direction.html" style="color:inherit">Concept Design Direction 보기</a></p>
   </details>
 </section>
