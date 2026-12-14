@@ -89,7 +89,7 @@ details table{margin-top:22px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shake{animation:none}}
 .spin{position:relative;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.spin:active{cursor:grabbing}
-.spin img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(closest-side at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 52%,#000 62%,transparent 100%);pointer-events:none}
+.spin img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 50%,#000 72%,transparent 100%);pointer-events:none}
 .spinhint{position:absolute;left:0;right:0;bottom:4%;text-align:center;font-size:14px;color:var(--dim);margin:0;transition:opacity .4s}.spin.used .spinhint{opacity:0}
 
 :root{--m2:clamp(16px,3vw,40px)}
@@ -182,7 +182,7 @@ h2{font-size:clamp(34px,4.2vw,66px) !important;letter-spacing:-0.05em !important
     <h1>세우면 음악,<br>눕히면 영상.</h1>
     <p>세워 두면 방 전체에 음악을 낸다. 눕히면 위로 온 홈에 화면이 서고, 소리는 화면 앞 자리에 맞춰진다. 누르는 버튼은 없다.</p>
   </div>
-  <div class="stage"><img class="heroshot" src="assets/ks_pit_tablet.jpg?v=1" alt="눕혀서 패드를 꽂은 샌드 색 PIT" width="1280" height="960"></div>
+  <div class="stage"><div class="spin" data-frames='["assets/spin_pit_00.jpg","assets/spin_pit_01.jpg","assets/spin_pit_02.jpg","assets/spin_pit_03.jpg","assets/spin_pit_04.jpg","assets/spin_pit_05.jpg","assets/spin_pit_06.jpg","assets/spin_pit_07.jpg","assets/spin_pit_08.jpg","assets/spin_pit_09.jpg","assets/spin_pit_10.jpg","assets/spin_pit_11.jpg","assets/spin_pit_12.jpg","assets/spin_pit_13.jpg","assets/spin_pit_14.jpg","assets/spin_pit_15.jpg","assets/spin_pit_16.jpg","assets/spin_pit_17.jpg","assets/spin_pit_18.jpg","assets/spin_pit_19.jpg","assets/spin_pit_20.jpg","assets/spin_pit_21.jpg","assets/spin_pit_22.jpg","assets/spin_pit_23.jpg","assets/spin_pit_24.jpg","assets/spin_pit_25.jpg","assets/spin_pit_26.jpg","assets/spin_pit_27.jpg","assets/spin_pit_28.jpg","assets/spin_pit_29.jpg","assets/spin_pit_30.jpg","assets/spin_pit_31.jpg","assets/spin_pit_32.jpg","assets/spin_pit_33.jpg","assets/spin_pit_34.jpg","assets/spin_pit_35.jpg"]' role="img" aria-label="패드를 꽂은 샌드 색 PIT. 끌어서 한 바퀴 돌려 볼 수 있다." tabindex="0"><img src="assets/spin_pit_00.jpg" alt="" width="960" height="720"><p class="spinhint">끌어서 돌려 보기</p></div></div>
 </header>
 
 <section class="scene" id="bigidea" data-tone="light">
@@ -483,10 +483,10 @@ document.querySelectorAll('.spin').forEach((el) => {
   let k = 0, drag = null, idle = 0; const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const show = (i) => { k = ((i % F.length) + F.length) % F.length; img.src = pre[k].src; };
   el.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, k }; el.setPointerCapture(e.pointerId); idle = performance.now(); el.classList.add('used'); });
-  el.addEventListener('pointermove', (e) => { if (drag) show(drag.k + Math.round((drag.x - e.clientX) / 16)); });
+  el.addEventListener('pointermove', (e) => { if (drag) show(drag.k + Math.round((drag.x - e.clientX) / 12)); });
   el.addEventListener('pointerup', () => { drag = null; idle = performance.now(); });
   el.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { show(k - 1); idle = performance.now(); } if (e.key === 'ArrowRight') { show(k + 1); idle = performance.now(); } });
-  setInterval(() => { if (!drag && !still && performance.now() - idle > 3000) show(k + 1); }, 150);
+  if (el.dataset.auto) setInterval(() => { if (!drag && !still && performance.now() - idle > 3000) show(k + 1); }, 150);
 });
 </script>
 <script>
