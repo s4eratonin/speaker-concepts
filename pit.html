@@ -252,6 +252,33 @@ body #scenario #runall{margin-top:8px}
 }
 @media (min-width:821px) and (max-height:760px){body #scenario .pglead,body .scene.design .why{display:none}body #scenario .steps li{padding:4px 0 !important}body #scenario .pgr{margin-bottom:5px !important}body #scenario .pgday .pgl{margin-top:4px !important}}
 @media (max-width:1400px){.bar .wm small{display:none}}
+@media (min-width:821px){body .hero{position:relative}
+body .hero .stage{position:absolute !important;top:60px !important;right:0 !important;bottom:0 !important;left:auto !important;width:50% !important;height:auto !important;margin:0 !important;transform:none !important;grid-area:auto !important;align-self:stretch !important;justify-self:stretch !important}
+body .hero .spin{width:100%;height:100% !important;background:#bdbdbd}
+body .hero .lead{grid-column:1;max-width:46vw}
+}
+.more{position:relative;font-size:14px}
+.more summary{list-style:none;cursor:pointer;padding:8px 12px;white-space:nowrap}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 0 3px 8px}
+.more[open] summary::after{transform:rotate(-135deg);margin-bottom:-1px}
+.more nav{position:absolute;right:0;top:calc(100% + 8px);background:#fff;color:#161616;min-width:240px;border:1px solid #d9d6cf;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px 0;z-index:60}
+.more nav a{display:block;padding:10px 16px;text-decoration:none;color:inherit}
+.more nav a:hover{background:#f2f0ea}
+.more nav small{display:block;color:#7a776e;font-size:12px;margin-top:2px}
+.bar{flex-wrap:nowrap !important}
+.bar .toc{flex:1 1 auto;min-width:0}
+.bar .more{flex:0 0 auto;margin:0}
+.bar .more summary{font-size:14px !important;font-weight:500;opacity:.8}
+.bar .more nav a{margin:0 !important;font-size:14.5px !important;opacity:1 !important}
+@media (min-width:821px){body .hero .stage{display:block !important}body .hero .spin{position:absolute !important;inset:0;height:auto !important}}
+@media (max-width:820px){.hero .spin img{-webkit-mask-image:none !important;mask-image:none !important}.hero .spin{background:#c9c9c9}.bar .more summary{padding:8px 4px}}
+@media (max-width:820px){.bar .more summary{font-size:0 !important}.bar .more summary::before{content:"메뉴";font-size:13px}}
+.bar .more summary{display:flex;align-items:center}
+@media (min-width:821px){body .hero .lead{grid-column:1 !important;grid-row:1 / -1 !important;align-self:center !important;padding-top:0 !important}body .hero{grid-template-rows:1fr !important;padding-top:60px !important;padding-bottom:0 !important}}
+.bar .more{align-self:center !important;margin:0 !important;padding:0 !important;line-height:1}
+.bar .more summary{height:36px;padding:0 12px !important;line-height:36px}
+.bar .more summary::after{margin:0 0 0 8px !important;position:relative;top:-2px}
 /* ---- /fit ---- */
 </style>
 <style id="selffonts">@font-face{font-family:"Pretendard Variable";font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/pit-pret.woff2?v=1) format("woff2")}@font-face{font-family:"IBM Plex Sans KR";font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/pit-plex4.woff2?v=1) format("woff2")}@font-face{font-family:"IBM Plex Sans KR";font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/pit-plex5.woff2?v=1) format("woff2")}@font-face{font-family:"IBM Plex Sans KR";font-weight:600;font-style:normal;font-display:swap;src:url(assets/fonts/pit-plex6.woff2?v=1) format("woff2")}</style>
@@ -259,11 +286,11 @@ body #scenario #runall{margin-top:8px}
 <body>
 
 <header class="hero" id="top" data-tone="light">
-  <nav><a href="index.html">처음 화면으로</a><span>CONCEPT 1 · PIT</span><a class="home" href="index.html">홈</a><a href="reach.html">REACH 보기</a></nav>
+  <nav><a href="index.html">처음 화면으로</a><span>CONCEPT 1 · PIT</span></nav>
   <div class="lead">
     <p class="name">PIT · 눕혀 보는 스피커</p>
     <h1>세우면 음악,<br>눕히면 영상.</h1>
-    <p>세워 두면 방 전체에 음악을 낸다. 눕히면 위로 온 홈에 화면이 서고, 소리는 화면 앞에 앉은 사람에게 맞춰진다.</p>
+    <p>세워 두면 주변 여러 방향으로 음악을 낸다. 눕히면 위로 온 홈에 화면이 서고, 소리는 화면 앞에 앉은 사람에게 맞춰진다.</p>
   </div>
   <div class="stage"><div class="spin" data-frames='["assets/spin_pit_00.jpg","assets/spin_pit_01.jpg","assets/spin_pit_02.jpg","assets/spin_pit_03.jpg","assets/spin_pit_04.jpg","assets/spin_pit_05.jpg","assets/spin_pit_06.jpg","assets/spin_pit_07.jpg","assets/spin_pit_08.jpg","assets/spin_pit_09.jpg","assets/spin_pit_10.jpg","assets/spin_pit_11.jpg","assets/spin_pit_12.jpg","assets/spin_pit_13.jpg","assets/spin_pit_14.jpg","assets/spin_pit_15.jpg","assets/spin_pit_16.jpg","assets/spin_pit_17.jpg","assets/spin_pit_18.jpg","assets/spin_pit_19.jpg","assets/spin_pit_20.jpg","assets/spin_pit_21.jpg","assets/spin_pit_22.jpg","assets/spin_pit_23.jpg","assets/spin_pit_24.jpg","assets/spin_pit_25.jpg","assets/spin_pit_26.jpg","assets/spin_pit_27.jpg","assets/spin_pit_28.jpg","assets/spin_pit_29.jpg","assets/spin_pit_30.jpg","assets/spin_pit_31.jpg","assets/spin_pit_32.jpg","assets/spin_pit_33.jpg","assets/spin_pit_34.jpg","assets/spin_pit_35.jpg"]' role="img" aria-label="패드를 꽂은 샌드 색 PIT. 끌어서 한 바퀴 돌려 볼 수 있다." tabindex="0"><img src="assets/spin_pit_00.jpg" alt="" width="960" height="720"><p class="spinhint">끌어서 돌려 보기</p></div></div>
 </header>
@@ -272,12 +299,9 @@ body #scenario #runall{margin-top:8px}
   <div class="t">
     <p class="kfn">Big Idea</p>
     <h2>세우거나 눕히는 것만으로 소리가 바뀐다.</h2>
-    <p>음악은 방 여기저기에서 듣고, 영상은 화면 앞에 앉아서 본다. PIT은 세워 두면 방 전체로 소리를 내고, 눕혀서 화면을 꽂으면 화면 앞에 앉은 사람 쪽으로 소리를 모은다. 바꾸는 방법은 스피커를 세우거나 눕히는 것 하나다.</p>
+    <p>음악은 방 여기저기에서 듣고, 영상은 화면 앞에 앉아서 본다. PIT은 세워 두면 주변 여러 방향으로 소리를 내고, 눕혀서 화면을 꽂으면 화면 앞 자리에 맞춰 출력을 바꾼다. 바꾸는 방법은 스피커를 세우거나 눕히는 것 하나다.</p>
     <dl class="hev">
-      <div><dt>H</dt><dd>스피커를 세우면 방 전체로, 눕히면 화면 앞 사람 쪽으로 소리가 저절로 바뀌게 해서</dd></div>
-      <div><dt>E</dt><dd>음악을 듣다가 영상을 보고 싶을 때 스피커를 눕히기만 하면 되므로</dd></div>
-      <div><dt>V</dt><dd>모드 버튼을 찾아 누르지 않아도 지금 하는 일에 맞는 소리를 들음</dd></div>
-    </dl>
+      <div><dt>H</dt><dd>본체 안 기울기 센서가 세움과 눕힘을 알아채, 앞뒤 스피커와 양 끝 저음 유닛의 출력을 바꾸게 해서</dd></div><div><dt>E</dt><dd>세우면 주변 여러 방향으로, 눕히면 화면 앞 자리에 맞춰 소리가 나오므로</dd></div><div><dt>V</dt><dd>음악을 듣다 영상을 볼 때 음향 모드를 따로 고르지 않고, 눕혀서 화면을 꽂는 것으로 볼 준비를 한다</dd></div></dl>
     <p class="src">혁신 유형 · 이질적 속성의 변화<br>근거 · DI08, DI06, DI12</p>
   </div>
   <div class="v">
@@ -289,8 +313,8 @@ body #scenario #runall{margin-top:8px}
 <section class="scene" id="kf1" data-tone="dark">
   <div class="t">
     <p class="kfn">Key Design Insight 01</p>
-    <h2>세우면 방 전체로, 눕히면 화면 앞으로 소리가 간다.</h2>
-    <p>긴 면의 앞과 뒤, 패브릭 안쪽에 소리 나는 면이 둘씩 있다. 세우면 넷이 같은 소리로 방 전체에 퍼진다. 눕히면 앞면은 대사와 좌우 소리를, 양 끝 울림판은 저음을, 뒷면은 벽에서 돌아오는 잔향을 맡는다. 화면 앞에 앉은 사람은 소리에 둘러싸인다.</p>
+    <h2>세우면 여러 방향으로, 눕히면 화면 앞으로 소리가 나온다.</h2>
+    <p>긴 면의 앞과 뒤, 패브릭 안쪽에 소리 나는 면이 둘씩 있다. 세우면 넷이 같은 소리를 내서 스피커 주변 여러 방향으로 퍼진다. 자세는 본체 안 기울기 센서가 알아채고, 들고 옮기는 동안에는 바꾸지 않는다. 눕히면 앞면은 대사와 좌우 소리를, 양 끝 울림판은 저음을, 뒷면은 벽에서 돌아오는 잔향을 맡는다. 화면 앞에 앉은 사람에게는 소리가 좌우로 넓게 펼쳐진다. 15°와 29° 두 각도 모두 눕힘으로 본다.</p>
     <p class="bign">360<small>°</small></p>
     <p class="bigc">세웠을 때 소리가 퍼지는 범위. 눕히면 앞면, 양 끝, 뒷면이 나눠 맡는다.</p>
     <p class="src">근거 · DI12</p>
@@ -321,7 +345,7 @@ body #scenario #runall{margin-top:8px}
 <section class="scene" id="kf3" data-tone="dark">
   <div class="t">
     <p class="kfn">Key Design Insight 03</p>
-    <h2>전화나 알림이 와도 음악이 끊기지 않는다.</h2>
+    <h2>알림음 대신 음악이 잠깐 작아지고 빛 띠가 켜진다.</h2>
     <p>알림 소리를 스피커로 따로 내지 않는다. 대신 듣던 음악 소리가 0.5초 동안 작아졌다가 돌아온다. 그래서 스피커를 보고 있지 않아도 귀로 안다. 같은 순간 빛 띠가 켜지고, 놓친 연락은 확인할 때까지 약하게 남는다. 세워 두면 빛 띠는 옆면의 세로 줄이 된다.</p>
     <p class="bign">1.5<small>초</small></p>
     <p class="bigc">알림이 왔을 때 빛 띠가 켜져 있는 시간. 소리가 작아지는 것은 0.5초다.</p>
@@ -338,8 +362,8 @@ body #scenario #runall{margin-top:8px}
 <section class="scene" id="kf4" data-tone="light">
   <div class="t">
     <p class="kfn">Key Design Insight 04</p>
-    <h2>눕히기만 하면 영상 볼 준비가 끝난다.</h2>
-    <p>음악과 영상은 스피커를 눕히고 세우는 것으로 바꾼다. 한 손으로 눕히면 홈이 위로 오고, 소리가 화면 앞을 채우도록 바뀐다. 다시 세우면 방 전체의 음악으로 돌아간다. 세워 두면 기기를 받던 홈은 옆면의 세로 선 하나로 남는다.</p>
+    <h2>눕히면 화면 거치와 영상용 소리가 함께 준비된다.</h2>
+    <p>음악과 영상은 스피커를 눕히고 세우는 것으로 바꾼다. 한 손으로 눕히면 홈이 위로 오고, 소리가 화면 앞을 채우도록 바뀐다. 다시 세우면 여러 방향으로 퍼지는 음악으로 돌아간다. 세워 두면 기기를 받던 홈은 옆면의 세로 선 하나로 남는다.</p>
     <p class="bign">0<small>개</small></p>
     <p class="bigc">음악과 영상을 오갈 때 누르는 버튼. 켜기와 음량은 연결한 휴대폰에서 한다</p>
     <p class="src">근거 · DI08, DI03</p>
@@ -433,7 +457,7 @@ body #scenario #runall{margin-top:8px}
       <tr><td>비슷한 제품과 다른 점</td><td>Sonos Five는 눕히면 좌우 두 소리, 세우면 한 소리로 바뀐다. 다만 집에 꽂아 두는 스피커이고 소리는 늘 앞으로만 나간다. Echo Show 10은 카메라와 모터로 화면과 소리를 사람 쪽으로 돌린다. PIT은 들고 다니는 스피커이고, 자세에 따라 소리가 퍼지는 범위와 기기를 받는 자리, 연락을 알리는 방식이 함께 바뀐다</td></tr>
       <tr><td>음원</td><td>이 페이지 안에서 합성한 음악. 외부 음원을 쓰지 않았다</td></tr>
     </table>
-    <table class="trace"><tr><th>Key Design Insight</th><th>출처 Design Insight</th><th>Concept Design Direction의 핵심 값</th></tr><tr><td><small>Key Design Insight 01</small>세우면 방 전체로, 눕히면 화면 앞으로 소리가 간다.</td><td>DI12</td><td>소리 › 커버리지: 세우면 둘레에, 눕히면 화면 앞에</td></tr><tr><td><small>Key Design Insight 02</small>눕히면 위쪽 홈이 거치대가 된다.</td><td>DI06</td><td>형태 › 면의 쓰임: 눕혔을 때 위로 오는 면이 기기를 받는다</td></tr><tr><td><small>Key Design Insight 03</small>전화나 알림이 와도 음악이 끊기지 않는다.</td><td>DI13</td><td>정보 › 정보를 전하는 방식: 소리가 짧게 작아지고 빛이 남는다</td></tr><tr><td><small>Key Design Insight 04</small>눕히기만 하면 영상 볼 준비가 끝난다.</td><td>DI08 · DI03</td><td>형태 › 구조: 두 자세 · 시퀀스 › 재생 내용 바꾸기</td></tr></table>
+    <table class="trace"><tr><th>Key Design Insight</th><th>출처 Design Insight</th><th>Concept Design Direction의 핵심 값</th></tr><tr><td><small>Key Design Insight 01</small>세우면 여러 방향으로, 눕히면 화면 앞으로 소리가 나온다.</td><td>DI12</td><td>소리 › 커버리지: 세우면 둘레에, 눕히면 화면 앞에</td></tr><tr><td><small>Key Design Insight 02</small>눕히면 위쪽 홈이 거치대가 된다.</td><td>DI06</td><td>형태 › 면의 쓰임: 눕혔을 때 위로 오는 면이 기기를 받는다</td></tr><tr><td><small>Key Design Insight 03</small>전화나 알림이 와도 음악이 끊기지 않는다.</td><td>DI13</td><td>정보 › 정보를 전하는 방식: 소리가 짧게 작아지고 빛이 남는다</td></tr><tr><td><small>Key Design Insight 04</small>눕히기만 하면 영상 볼 준비가 끝난다.</td><td>DI08 · DI03</td><td>형태 › 구조: 두 자세 · 시퀀스 › 재생 내용 바꾸기</td></tr></table>
     <p style="margin-top:18px"><a href="direction.html" style="color:inherit">Concept Design Direction 보기</a></p>
   </details>
 </section>
@@ -443,7 +467,7 @@ body #scenario #runall{margin-top:8px}
   <button data-play aria-pressed="false">재생</button>
   <input data-vol type="range" min="0" max="100" value="60" aria-label="음량">
   <span>페이지 안에서 합성한 음악</span>
-  <a href="index.html">처음 화면</a><a href="reach.html">REACH 보기</a><a href="report.html">보고서</a>
+  <a href="index.html">처음 화면</a><details class="more"><summary>다른 페이지</summary><nav><a href="index.html">홈<small>두 컨셉 한눈에 보기</small></a><a href="direction.html">Concept Design Direction<small>Design Insight 20개와 고른 방향</small></a><a href="reach.html">REACH 보기<small>다른 컨셉</small></a><a href="report.html">보고서</a></nav></details><a href="report.html">보고서</a>
 </div>
 
 <script>
@@ -515,7 +539,7 @@ addEventListener('scroll', bigScroll, { passive: true });
 
 // 01 소리가 퍼지는 모양 (위에서 본 그림)
 const fc = $('field'), fx = fc.getContext('2d'); let fpose = 1, fk = 1, rings = [], lastRing = 0;
-$('poses1').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; fpose = +b.dataset.p; press($('poses1'), b); Sound.wide = fpose ? 0 : 1; $('n1').textContent = fpose ? '세움. 같은 소리가 방 전체에 고르게 퍼진다. 어디에 앉아도 같은 소리를 듣는다.' : '눕힘. 앞면은 대사와 좌우, 양 끝은 저음, 뒷면은 잔향을 낸다.'; });
+$('poses1').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; fpose = +b.dataset.p; press($('poses1'), b); Sound.wide = fpose ? 0 : 1; $('n1').textContent = fpose ? '세움. 네 면이 같은 소리를 내서 주변 여러 방향으로 퍼진다.' : '눕힘. 앞면은 대사와 좌우, 양 끝은 저음, 뒷면은 잔향을 낸다.'; });
 function drawField(now) {
   const W = fc.width, H = fc.height, cx = W / 2, cy = H * 0.40; fk += ((fpose ? 1 : 0) - fk) * 0.12; const k = fk;
   fx.clearRect(0, 0, W, H); fx.fillStyle = '#161513'; fx.fillRect(0, 0, W, H);
@@ -556,7 +580,7 @@ $('alerts').addEventListener('click', (e) => { const b = e.target.closest('butto
   breath(); lampSet('mv3', k); n.textContent = k === 'note' ? '음악이 0.5초 작아졌다 돌아왔다. 빛 띠는 1.5초 켜졌다 꺼지고, 확인할 때까지 가운데만 약하게 켜져 있다.' : '음악이 0.5초 작아졌다 돌아왔다. 전화를 받을 때까지 빛이 띠를 따라 흐른다. 누구의 전화인지는 띠에 나타나지 않는다.'; });
 
 // 04 손으로 눕히기
-$('hand').addEventListener('input', (e) => { const k = e.target.value / 100, p = pits.mv4; p.dev = 'tablet'; p.goal = p.pose = 1 - k; p.apply(); Sound.wide = k > 0.6 ? 1 : 0; $('n4').textContent = k < 0.1 ? '세움. 방 전체의 음악.' : k > 0.9 ? '눕힘. 홈이 위로 오고, 소리가 화면 앞을 채우도록 바뀌었다.' : '눕히는 중'; });
+$('hand').addEventListener('input', (e) => { const k = e.target.value / 100, p = pits.mv4; p.dev = 'tablet'; p.goal = p.pose = 1 - k; p.apply(); Sound.wide = k > 0.6 ? 1 : 0; $('n4').textContent = k < 0.1 ? '세움. 여러 방향으로 퍼지는 음악.' : k > 0.9 ? '눕힘. 홈이 위로 오고, 소리가 화면 앞을 채우도록 바뀌었다.' : '눕히는 중'; });
 
 // 디자인: 컬러웨이와 자세
 $('colors').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const c = b.dataset.c; pits.mv5.paint(c); press($('colors'), b); $('cwname').textContent = b.textContent; document.querySelectorAll('[data-cw]').forEach((td) => { td.textContent = td.dataset.cw.split('|')[c === 'sand' ? 1 : 0]; }); });
@@ -570,7 +594,7 @@ function pgSync() {
   const p = P6(); if (!p) return;
   [['pg-pose', PG.pose], ['pg-dev', PG.dev], ['pg-tilt', PG.tilt], ['pg-col', PG.col]].forEach(([id, v]) => $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v) === String(v))));
   $('lv-pose').textContent = PG.pose ? '세움. 홈은 옆면의 세로 선이 된다.' : (PG.dev === 'none' ? '눕힘. 홈이 위로 왔다.' : '눕힘. 홈에 ' + (PG.dev === 'tablet' ? '패드' : '휴대폰') + '가 섰다. 화면 ' + (PG.tilt ? '29°' : '15°') + '.');
-  $('lv-snd').textContent = !Sound.on ? '재생을 누르면 소리가 난다.' : PG.pose ? '음악. 네 면이 같은 소리로 방 전체에 퍼진다.' : '영화 소리. 앞면은 대사와 좌우, 양 끝은 저음, 뒷면은 잔향.';
+  $('lv-snd').textContent = !Sound.on ? '재생을 누르면 소리가 난다.' : PG.pose ? '음악. 네 면이 같은 소리로 여러 방향에 퍼진다.' : '영화 소리. 앞면은 대사와 좌우, 양 끝은 저음, 뒷면은 잔향.';
   $('lv-lamp').textContent = PG.msg === 'note' ? '알림. 1.5초 켜졌다가 가운데만 남는다.' : PG.msg === 'call' ? '전화. 받을 때까지 빛이 흐른다.' : '꺼져 있다.';
 }
 function pgApply() {
@@ -644,5 +668,6 @@ document.querySelectorAll('.spin').forEach((el) => {
   notes.forEach((el) => { fix(el); new MutationObserver(() => fix(el)).observe(el, { childList: true, characterData: true, subtree: true }); });
 })();
 </script>
+<script>document.addEventListener("click",(e)=>{document.querySelectorAll("details.more[open]").forEach((d)=>{if(!d.contains(e.target))d.open=false})});</script>
 </body>
 </html>

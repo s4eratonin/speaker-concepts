@@ -316,6 +316,33 @@ body #scenario #runall{margin-top:8px}
 }
 @media (min-width:821px) and (max-height:760px){body #scenario .pglead,body .scene.design .why{display:none}body #scenario .steps li{padding:4px 0 !important}body #scenario .pgr{margin-bottom:5px !important}body #scenario .pgday .pgl{margin-top:4px !important}}
 @media (max-width:1400px){.bar .wm small{display:none}}
+@media (min-width:821px){body .hero{position:relative}
+body .hero .stage{position:absolute !important;top:60px !important;right:0 !important;bottom:0 !important;left:auto !important;width:50% !important;height:auto !important;margin:0 !important;transform:none !important;grid-area:auto !important;align-self:stretch !important;justify-self:stretch !important}
+body .hero .spin{width:100%;height:100% !important;background:#bdbdbd}
+body .hero .lead{grid-column:1;max-width:46vw}
+}
+.more{position:relative;font-size:14px}
+.more summary{list-style:none;cursor:pointer;padding:8px 12px;white-space:nowrap}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 0 3px 8px}
+.more[open] summary::after{transform:rotate(-135deg);margin-bottom:-1px}
+.more nav{position:absolute;right:0;top:calc(100% + 8px);background:#fff;color:#161616;min-width:240px;border:1px solid #d9d6cf;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px 0;z-index:60}
+.more nav a{display:block;padding:10px 16px;text-decoration:none;color:inherit}
+.more nav a:hover{background:#f2f0ea}
+.more nav small{display:block;color:#7a776e;font-size:12px;margin-top:2px}
+.bar{flex-wrap:nowrap !important}
+.bar .toc{flex:1 1 auto;min-width:0}
+.bar .more{flex:0 0 auto;margin:0}
+.bar .more summary{font-size:14px !important;font-weight:500;opacity:.8}
+.bar .more nav a{margin:0 !important;font-size:14.5px !important;opacity:1 !important}
+@media (min-width:821px){body .hero .stage{display:block !important}body .hero .spin{position:absolute !important;inset:0;height:auto !important}}
+@media (max-width:820px){.hero .spin img{-webkit-mask-image:none !important;mask-image:none !important}.hero .spin{background:#c9c9c9}.bar .more summary{padding:8px 4px}}
+@media (max-width:820px){.bar .more summary{font-size:0 !important}.bar .more summary::before{content:"메뉴";font-size:13px}}
+.bar .more summary{display:flex;align-items:center}
+@media (min-width:821px){body .hero .lead{grid-column:1 !important;grid-row:1 / -1 !important;align-self:center !important;padding-top:0 !important}body .hero{grid-template-rows:1fr !important;padding-top:60px !important;padding-bottom:0 !important}}
+.bar .more{align-self:center !important;margin:0 !important;padding:0 !important;line-height:1}
+.bar .more summary{height:36px;padding:0 12px !important;line-height:36px}
+.bar .more summary::after{margin:0 0 0 8px !important;position:relative;top:-2px}
 /* ---- /fit ---- */
 </style>
 <style id="selffonts">@font-face{font-family:"Pretendard Variable";font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/reach-pret.woff2?v=1) format("woff2")}@font-face{font-family:"Gothic A1";font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/reach-g4.woff2?v=1) format("woff2")}@font-face{font-family:"Gothic A1";font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/reach-g5.woff2?v=1) format("woff2")}@font-face{font-family:"Gothic A1";font-weight:700;font-style:normal;font-display:swap;src:url(assets/fonts/reach-g7.woff2?v=1) format("woff2")}@font-face{font-family:"Gothic A1";font-weight:900;font-style:normal;font-display:swap;src:url(assets/fonts/reach-g9.woff2?v=1) format("woff2")}</style>
@@ -324,10 +351,10 @@ body #scenario #runall{margin-top:8px}
 
 <header class="hero" id="top" data-tone="dark">
   <div class="txt">
-    <nav><a href="index.html">처음 화면으로</a><span>CONCEPT 2 · REACH</span><a class="home" href="index.html">홈</a><a href="pit.html">PIT 보기</a></nav>
+    <nav><a href="index.html">처음 화면으로</a><span>CONCEPT 2 · REACH</span></nav>
     <div>
       <h1>맨 끝 사람까지 들리는지 눈으로 본다.</h1>
-      <p>스피커는 사람이 어디 앉았는지 모른다. 대신 지금 음량과 주변 소음을 재서, 음악이 들리는 거리만큼 바닥에 빛을 퍼뜨린다. 맨 끝 사람 앞까지 빛이 닿아 있으면 그 사람에게도 들린다.</p>
+      <p>스피커는 사람이 어디 앉았는지 모른다. 대신 지금 음량과 주변 소음을 재서, 음악이 들리는 거리만큼 바닥에 빛을 퍼뜨린다. 맨 끝 사람 앞까지 빛이 닿아 있으면 그 자리까지 들릴 것으로 예상된다.</p>
     </div>
   </div>
   <div class="pic"><img class="heroshot" src="assets/ks_reach_dusk.jpg?v=1" alt="어두운 나무 탁자 위의 REACH. 금속 테 아래 따뜻한 빛이 탁자에 번지고 윗면 고리는 초록이다." width="1280" height="960"></div>
@@ -339,10 +366,7 @@ body #scenario #runall{margin-top:8px}
 
     <h2>끝자리까지 걸어가 보지 않고, 앉은 채 음량을 맞춘다.</h2>
     <dl class="hev">
-      <div><dt>H</dt><dd>소리가 닿는 거리만큼 빛이 퍼지게 해서</dd></div>
-      <div><dt>E</dt><dd>음량을 맡은 사람이 걸어가 들어 보지 않고 끝자리에 빛이 닿았는지만 보면 되므로</dd></div>
-      <div><dt>V</dt><dd>둘러앉은 모두가 알맞은 크기로 음악을 듣게 됨</dd></div>
-    </dl>
+      <div><dt>H</dt><dd>옆면 마이크로 주변 소음을 재고, 지금 음량과 비교해 예상 청취 범위를 테 아래 빛과 윗면 고리로 보여 줘서</dd></div><div><dt>E</dt><dd>음악이 소음에 묻히지 않을 것으로 예상되는 범위가 눈에 보이므로</dd></div><div><dt>V</dt><dd>끝자리까지 걸어가 확인하지 않고, 앉은 자리에서 상황에 맞게 음량을 맞춘다</dd></div></dl>
     <p class="src">혁신 유형 · 없던 기능의 등장<br>근거 · DI12, DI03</p>
   </div>
   <div class="v">
@@ -356,9 +380,9 @@ body #scenario #runall{margin-top:8px}
   <div class="t">
     <p class="kfn">Key Design Insight 01</p>
 
-    <h2>음악이 들리는 거리만큼 바닥에 빛이 퍼진다.</h2>
+    <h2>들릴 것으로 예상되는 범위만큼 빛이 퍼진다.</h2>
     <p>스피커는 지금 내는 소리의 크기와 옆면 마이크로 잰 주변 소음을 비교해, 음악이 소음에 묻히지 않는 거리를 구한다. 테 아래 빛은 그 거리만큼 퍼져서, 조용한 밤에는 멀리, 떠들썩해지면 가까이 닿는다. 음량을 맡은 사람은 빛 끝이 맨 끝 사람 앞에 닿았는지만 보고 윗면 판을 돌려 음량을 맞춘다.</p>
-    <dl class="hev kh"><div><dt>H</dt><dd>소리가 닿는 거리만큼 빛이 퍼지게 해서</dd></div><div><dt>E</dt><dd>음량을 맡은 사람이 걸어가 들어 보지 않고 끝자리에 빛이 닿았는지만 보면 되므로</dd></div><div><dt>V</dt><dd>둘러앉은 모두가 알맞은 크기로 음악을 듣게 됨</dd></div></dl>
+    <dl class="hev kh"><div><dt>H</dt><dd>음량을 바꾸거나 주변이 시끄러워질 때마다 예상 범위를 다시 계산해 빛의 밝기와 고리 길이를 바꿔서</dd></div><div><dt>E</dt><dd>범위가 넓어지고 좁아지는 것이 바로 빛으로 나타나므로</dd></div><div><dt>V</dt><dd>음량 숫자만으로 알기 어려운 범위를 보면서, 끝자리까지 들리도록 판을 돌린다</dd></div></dl>
     <p class="src">근거 · DI12, DI03</p>
   </div>
   <div class="v">
@@ -368,7 +392,7 @@ body #scenario #runall{margin-top:8px}
     <div class="state" id="s1"></div>
     <div class="row"><input id="vol1" type="range" min="0" max="100" value="30" aria-label="판 돌리기 (음량)"></div>
     <div class="row" id="noise1"><button data-n="0" aria-pressed="true">주변이 조용할 때</button><button data-n="1" aria-pressed="false">주변이 시끄러울 때</button></div>
-    <p class="note" id="note1">가운데 판을 돌리거나 막대를 움직여 음량을 바꾼다. 바닥의 빛이 맨 끝 사람(짙은 점)까지 가면 그 사람에게도 들린다.</p>
+    <p class="note" id="note1">가운데 판을 돌리거나 막대를 움직여 음량을 바꾼다. 빛이 맨 끝 사람(짙은 점)까지 가면 그 자리까지 들릴 것으로 예상된다.</p>
   </div>
 
 </section>
@@ -378,7 +402,7 @@ body #scenario #runall{margin-top:8px}
 <circle class="lnf" cx="196" cy="106" r="3"/><circle class="lnf" cx="324" cy="106" r="3"/><line class="ln w3" x1="150" y1="256" x2="370" y2="256"/>
 <path class="ac w3" d="M226,72 q34,-14 68,0"/>
 <text class="ts" x="20" y="292">내는 소리의 크기 + 주변 소음</text><line class="ld" x1="196" y1="288" x2="232" y2="288" marker-end="url(#mk)"/><text class="ts" x="240" y="292">소리가 닿는 거리</text><line class="ld" x1="338" y1="288" x2="374" y2="288" marker-end="url(#mk)"/><text class="ts" x="382" y="292">빛의 밝기, 고리 길이</text>
-<circle class="cn" cx="120" cy="96" r="11"/><text class="cx" x="120" y="100.3" text-anchor="middle">1</text><polyline class="ld" points="131,100 168,118"/><circle class="cn" cx="410" cy="80" r="11"/><text class="cx" x="410" y="84.3" text-anchor="middle">2</text><polyline class="ld" points="399,84 328,104"/><circle class="cn" cx="260" cy="196" r="11"/><text class="cx" x="260" y="200.3" text-anchor="middle">3</text><circle class="cn" cx="330" cy="48" r="11"/><text class="cx" x="330" y="52.3" text-anchor="middle">4</text><polyline class="ld" points="319,52 292,66"/></svg><ol><li><b>테 아래의 빛 띠</b><span>금속 테 바로 아래, 옆면 한 바퀴에 빛이 나오는 띠가 있다. 빛은 바닥과 둘레로 은은하게 퍼진다.</span></li><li><b>마이크 네 개</b><span>스피커가 내는 음악을 빼고 남은 소리를 주변 소음으로 잰다. 사람이 말하고 있지 않아도 잰다.</span></li><li><b>닿는 거리 계산</b><span>내는 소리의 크기와 주변 소음으로, 음악이 소음에 묻히지 않고 들리는 거리를 구한다. 벽이 가까운 실내에서는 덜 맞는다(가안).</span></li><li><b>빛과 고리</b><span>구한 거리만큼 빛이 밝아지고 윗면의 고리가 길어진다. 사람이 맞춰 둔 거리보다 줄면 고리가 주황이 된다.</span></li></ol></div></div>
+<circle class="cn" cx="120" cy="96" r="11"/><text class="cx" x="120" y="100.3" text-anchor="middle">1</text><polyline class="ld" points="131,100 168,118"/><circle class="cn" cx="410" cy="80" r="11"/><text class="cx" x="410" y="84.3" text-anchor="middle">2</text><polyline class="ld" points="399,84 328,104"/><circle class="cn" cx="260" cy="196" r="11"/><text class="cx" x="260" y="200.3" text-anchor="middle">3</text><circle class="cn" cx="330" cy="48" r="11"/><text class="cx" x="330" y="52.3" text-anchor="middle">4</text><polyline class="ld" points="319,52 292,66"/></svg><ol><li><b>테 아래의 빛 띠</b><span>금속 테 바로 아래, 옆면 한 바퀴에 빛이 나오는 띠가 있다. 빛은 바닥과 둘레로 은은하게 퍼진다.</span></li><li><b>마이크 네 개</b><span>스피커가 내는 음악을 빼고 남은 소리를 주변 소음으로 잰다. 사람이 말하고 있지 않아도 잰다.</span></li><li><b>닿는 거리 계산</b><span>내는 소리의 크기와 주변 소음으로, 음악이 소음에 묻히지 않고 들리는 거리를 구한다. 벽이 가까운 실내에서는 덜 맞는다(가안).</span></li><li><b>빛과 고리</b><span>구한 거리만큼 빛이 밝아지고 윗면의 고리가 길어진다. 판을 돌려 맞춘 뒤 주변이 시끄러워져 범위가 줄면 고리가 주황이 된다.</span></li></ol></div></div>
 </section>
 
 
@@ -386,9 +410,9 @@ body #scenario #runall{margin-top:8px}
   <div class="t">
     <p class="kfn">Key Design Insight 02</p>
 
-    <h2>어느 자리에 앉아도 똑같이 들린다.</h2>
-    <p>소리가 옆면 한 바퀴로 나기 때문에 어느 자리에 앉아도 똑같이 들린다. 옆면에는 버튼이나 단자가 없고, 윗면 가운데 판 하나를 돌려서 켜고, 끄고, 음량을 맞춘다.</p>
-    <dl class="hev kh"><div><dt>H</dt><dd>소리를 옆면 둘레로 내고 음량은 윗면에서 돌리게 해서</dd></div><div><dt>E</dt><dd>어느 자리에서나 같게 들리고 손이 닿으므로</dd></div><div><dt>V</dt><dd>자리를 가리지 않음</dd></div></dl>
+    <h2>정면을 맞추지 않아도 둘레로 소리가 퍼진다.</h2>
+    <p>소리가 옆면 한 바퀴로 나기 때문에 스피커 정면을 누구 쪽으로 돌릴 필요가 없다. 옆면에는 버튼이나 단자가 없고, 윗면 가운데 판 하나를 돌려서 켜고, 끄고, 음량을 맞춘다.</p>
+    <dl class="hev kh"><div><dt>H</dt><dd>위를 향한 스피커 위에 원뿔 반사판을 두고, 옆면 한 바퀴를 소리 나는 면으로 만들어서</dd></div><div><dt>E</dt><dd>소리가 한쪽 정면에 몰리지 않고 둘레 여러 방향으로 퍼지므로</dd></div><div><dt>V</dt><dd>둘러앉은 사람들이 스피커 정면을 누구 쪽으로 돌릴지 신경 쓰지 않는다</dd></div></dl>
     <p class="bign">360<small>°</small></p>
     <p class="bigc">소리가 나는 방향. 옆면 한 바퀴 전체다.</p>
     <p class="src">근거 · DI02</p>
@@ -401,7 +425,7 @@ body #scenario #runall{margin-top:8px}
 
 </section>
 <section class="scene sub" id="kf3-how" data-tone="light">
-  <div class="mech"><p class="mhd">작동 원리</p><div class="mg"><svg viewBox="0 0 520 300" role="img" aria-label="REACH를 세로로 자른 그림. 위를 향한 드라이버의 소리가 원뿔 반사판에 부딪혀 옆면 한 바퀴로 퍼진다."><defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" class="mh"/></marker></defs><path class="ln fl" d="M170,70 h180 v200 h-180 z"/><path class="ln" d="M196,50 h128 v20 h-128 z"/><path class="ln" d="M214,230 h92 l-18,-34 h-56 z"/><path class="ln" d="M232,196 q28,-22 56,0"/><path class="ac" d="M222,86 L260,168 L298,86 z"/><line class="ac" x1="250" y1="188" x2="250" y2="172" marker-end="url(#mk)"/><line class="ac" x1="270" y1="188" x2="270" y2="172" marker-end="url(#mk)"/><path class="ac" d="M244,140 C210,130 190,130 120,130" marker-end="url(#mk)"/><path class="ac" d="M276,140 C310,130 330,130 400,130" marker-end="url(#mk)"/><path class="ds" d="M170,70 v200 M350,70 v200"/><rect class="ln" x="246" y="70" width="28" height="12"/><path class="ln" d="M236,270 v-10 h48 v10"/><line class="ln w3" x1="176" y1="276" x2="344" y2="276"/><circle class="cn" cx="260" cy="116" r="11"/><text class="cx" x="260" y="120.3" text-anchor="middle">1</text><circle class="cn" cx="392" cy="200" r="11"/><text class="cx" x="392" y="204.3" text-anchor="middle">2</text><polyline class="ld" points="381,200 352,200"/><circle class="cn" cx="420" cy="56" r="11"/><text class="cx" x="420" y="60.3" text-anchor="middle">3</text><polyline class="ld" points="409,58 326,60"/><circle class="cn" cx="130" cy="262" r="11"/><text class="cx" x="130" y="266.3" text-anchor="middle">4</text><polyline class="ld" points="141,262 234,264"/></svg><ol><li><b>드라이버와 원뿔 반사판</b><span>위를 향한 드라이버의 소리가 원뿔에 부딪혀 옆면 한 바퀴로 고르게 퍼진다(가안).</span></li><li><b>패브릭 옆면</b><span>버튼과 단자가 없어서 소리 나오는 면이 어디서도 끊기지 않는다.</span></li><li><b>돌리는 판</b><span>판 하나로 켜고, 끄고, 음량을 맞춘다. 꺼진 상태에서 돌리면 딸깍 하고 켜지고 끝까지 줄이면 꺼진다. 누르지 않아서 위에 물건이 올라가도 값이 바뀌지 않고, 돌린 각도는 판 아래의 회전 센서가 읽는다.</span></li><li><b>충전 단자</b><span>바닥 쪽 오목한 곳에 있다.</span></li></ol></div></div>
+  <div class="mech"><p class="mhd">작동 원리</p><div class="mg"><svg viewBox="0 0 520 300" role="img" aria-label="REACH를 세로로 자른 그림. 위를 향한 드라이버의 소리가 원뿔 반사판에 부딪혀 옆면 한 바퀴로 퍼진다."><defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" class="mh"/></marker></defs><path class="ln fl" d="M170,70 h180 v200 h-180 z"/><path class="ln" d="M196,50 h128 v20 h-128 z"/><path class="ln" d="M214,230 h92 l-18,-34 h-56 z"/><path class="ln" d="M232,196 q28,-22 56,0"/><path class="ac" d="M222,86 L260,168 L298,86 z"/><line class="ac" x1="250" y1="188" x2="250" y2="172" marker-end="url(#mk)"/><line class="ac" x1="270" y1="188" x2="270" y2="172" marker-end="url(#mk)"/><path class="ac" d="M244,140 C210,130 190,130 120,130" marker-end="url(#mk)"/><path class="ac" d="M276,140 C310,130 330,130 400,130" marker-end="url(#mk)"/><path class="ds" d="M170,70 v200 M350,70 v200"/><rect class="ln" x="246" y="70" width="28" height="12"/><path class="ln" d="M236,270 v-10 h48 v10"/><line class="ln w3" x1="176" y1="276" x2="344" y2="276"/><circle class="cn" cx="260" cy="116" r="11"/><text class="cx" x="260" y="120.3" text-anchor="middle">1</text><circle class="cn" cx="392" cy="200" r="11"/><text class="cx" x="392" y="204.3" text-anchor="middle">2</text><polyline class="ld" points="381,200 352,200"/><circle class="cn" cx="420" cy="56" r="11"/><text class="cx" x="420" y="60.3" text-anchor="middle">3</text><polyline class="ld" points="409,58 326,60"/><circle class="cn" cx="130" cy="262" r="11"/><text class="cx" x="130" y="266.3" text-anchor="middle">4</text><polyline class="ld" points="141,262 234,264"/></svg><ol><li><b>드라이버와 원뿔 반사판</b><span>위를 향한 드라이버의 소리가 원뿔에 부딪혀 옆면 한 바퀴로 고르게 퍼진다(가안).</span></li><li><b>패브릭 옆면</b><span>버튼과 단자가 없어서 소리 나오는 면이 어디서도 끊기지 않는다.</span></li><li><b>돌리는 판</b><span>판 하나로 켜고, 끄고, 음량을 맞춘다. 꺼진 상태에서 돌리면 딸깍 하고 켜지고 끝까지 줄이면 꺼진다. 누르는 방식이 아니라서 위에 물건을 올려도 눌리는 힘으로는 조작되지 않고, 돌린 각도는 판 아래의 회전 센서가 읽는다.</span></li><li><b>충전 단자</b><span>바닥 쪽 오목한 곳에 있다.</span></li></ol></div></div>
 </section>
 
 
@@ -411,7 +435,7 @@ body #scenario #runall{margin-top:8px}
 
     <h2>누가 말하면 음악이 잠깐 작아진다.</h2>
     <p>가까이에서 누가 말을 하면 음악이 서서히 작아졌다가, 말이 멈추고 2초가 지나면 원래 크기로 돌아온다. 그동안 음악이 꺼지거나 안내음이 나지는 않는다.</p>
-    <dl class="hev kh"><div><dt>H</dt><dd>누가 말하면 음악을 말소리 아래로 낮춰서</dd></div><div><dt>E</dt><dd>말을 다시 묻지 않으므로</dd></div><div><dt>V</dt><dd>음악을 켠 채 이야기함</dd></div></dl>
+    <dl class="hev kh"><div><dt>H</dt><dd>마이크에 들어온 소리에서 재생 중인 음악을 빼고 가까운 말소리를 찾아, 말하는 동안 음악을 정해 둔 크기로 낮춰서</dd></div><div><dt>E</dt><dd>음악이 말소리를 가리는 정도가 줄고, 말이 끝나면 원래 음량으로 돌아오므로</dd></div><div><dt>V</dt><dd>음량을 직접 줄이거나 음악을 멈추지 않고도 이야기를 이어 간다</dd></div></dl>
     <p class="bign">2<small>초</small></p>
     <p class="bigc">말이 멈춘 뒤 음악이 원래 크기로 돌아오기까지</p>
     <p class="src">근거 · DI14</p>
@@ -433,9 +457,9 @@ body #scenario #runall{margin-top:8px}
   <div class="t">
     <p class="kfn">Key Design Insight 04</p>
 
-    <h2>햇빛 아래 두면 충전된다.</h2>
-    <p>윗면의 돌리는 판 전체가 빛을 받아 전기를 만들기 때문에, 평소처럼 놓아 두기만 해도 충전된다. 꺼 두면 고리가 채워진 양을 따뜻한 흰색으로 보여 준다.</p>
-    <dl class="hev kh"><div><dt>H</dt><dd>윗면 전체로 빛을 받게 해서</dd></div><div><dt>E</dt><dd>놓아 두기만 해도 채워지므로</dd></div><div><dt>V</dt><dd>충전을 챙기지 않음</dd></div></dl>
+    <h2>햇빛 아래 두면 배터리가 조금씩 채워진다.</h2>
+    <p>윗면의 돌리는 판 전체가 빛을 받아 전기를 만들기 때문에, 햇빛이 닿는 곳에 두면 배터리가 조금씩 채워진다. 햇빛 1시간에 재생 약 15분이 더해지는 보조 충전이다(가안). 꺼 두면 고리가 채워진 양을 따뜻한 흰색으로 보여 준다.</p>
+    <dl class="hev kh"><div><dt>H</dt><dd>윗면 판에 태양광 패널을 얹고 충전 회로로 배터리에 이어서</dd></div><div><dt>E</dt><dd>햇빛이 닿는 동안 배터리가 조금씩 채워지므로</dd></div><div><dt>V</dt><dd>야외에서 재생 시간을 보태고, 케이블로 충전하는 횟수를 줄인다</dd></div></dl>
     <p class="src">근거 · DI05</p>
   </div>
   <div class="v">
@@ -451,21 +475,21 @@ body #scenario #runall{margin-top:8px}
 </section>
 
 
-<section class="scene fsum" id="form" data-tone="light"><div class="fhd"><p class="kfn">형태</p><h2>기능마다 필요한 모양을 원통 하나에 모았다.</h2><p>기능 하나만 놓고 보면 필요한 형태는 서로 다르다. 기능 여섯 가지에 필요한 모양을 각각 정한 다음, 겹치는 자리를 정리해 원통 하나에 모았다.</p></div><ol class="fcards"><li><p class="fk">Key Design Insight 01</p><svg viewBox="0 0 200 120" role="img" aria-label=""><circle class="ln" cx="100" cy="60" r="44"/><path class="ac w5" d="M100,104 A44,44 0 1 1 138,82"/><line class="ln w3" x1="143" y1="85" x2="152" y2="90"/><line class="ln w3" x1="143" y1="35" x2="152" y2="30"/></svg><b>사방으로 퍼지는 빛과 고리</b><span>소리가 닿는 거리를 보이려면 사방으로 퍼지는 빛과, 낮에도 읽히는 길이가 변하는 고리가 있으면 된다.</span></li><li><p class="fk">Key Design Insight 01 · 03</p><svg viewBox="0 0 200 120" role="img" aria-label=""><circle class="ln" cx="100" cy="60" r="36"/><circle class="acf" cx="125" cy="85" r="5"/><circle class="acf" cx="75" cy="85" r="5"/><circle class="acf" cx="125" cy="35" r="5"/><circle class="acf" cx="75" cy="35" r="5"/></svg><b>주변을 듣는 구멍 넷</b><span>주변이 얼마나 시끄러운지 알려면 사방을 향한 마이크 구멍 네 개가 있으면 된다.</span></li><li><p class="fk">Key Design Insight 02</p><svg viewBox="0 0 200 120" role="img" aria-label=""><rect class="ln fl" x="70" y="34" width="60" height="66" rx="4"/><ellipse class="ln" cx="100" cy="34" rx="30" ry="8"/><path class="ac" d="M70,66 h-30 M130,66 h30 M70,84 h-22 M130,84 h22"/><path class="ac" d="M84,22 a18,7 0 0 1 32,0"/></svg><b>끊기지 않는 옆면, 돌리는 윗면</b><span>어디서나 같게 들리려면 옆면 한 바퀴가 통째로 소리 나오는 면이어야 하고, 조작은 위로 올라가야 한다.</span></li><li><p class="fk">Key Design Insight 03</p><svg viewBox="0 0 200 120" role="img" aria-label=""><rect class="ds" x="58" y="34" width="84" height="52" rx="7"/><text class="ts" x="100" y="65" text-anchor="middle">형태 없음</text></svg><b>보이지 않는 듣기</b><span>말소리를 알아채는 일은 마이크만 있으면 되고, 겉모양은 달라지지 않는다.</span></li><li><p class="fk">Key Design Insight 04</p><svg viewBox="0 0 200 120" role="img" aria-label=""><ellipse class="ln fl" cx="100" cy="64" rx="62" ry="22"/><path class="ac" d="M52,50 L148,78 M70,44 L130,84 M40,64 H160 M100,42 V86"/><circle class="ln" cx="34" cy="20" r="9"/><path class="ds" d="M44,26 L70,44"/></svg><b>하늘을 보는 넓은 면</b><span>놓아 두기만 해도 채워지려면 늘 위를 보는 넓은 면이 태양광 패널여야 한다.</span></li><li><p class="fk">디자인</p><svg viewBox="0 0 200 120" role="img" aria-label=""><rect class="ln fl" x="54" y="24" width="92" height="16"/><rect class="ln" x="54" y="46" width="92" height="52"/><path class="ds" d="M54,59 h92 M54,72 h92 M54,85 h92"/></svg><b>금속과 패브릭</b><span>곁에 두고 싶은 물건이 되려면 손이 닿는 곳은 금속, 눈에 보이는 곳은 패브릭이면 된다.</span></li></ol></section>
+<section class="scene fsum" id="form" data-tone="light"><div class="fhd"><p class="kfn">형태</p><h2>기능마다 필요한 모양을 원통 하나에 모았다.</h2><p>기능 하나만 놓고 보면 필요한 형태는 서로 다르다. 기능 여섯 가지에 필요한 모양을 각각 정한 다음, 겹치는 자리를 정리해 원통 하나에 모았다.</p></div><ol class="fcards"><li><p class="fk">Key Design Insight 01</p><svg viewBox="0 0 200 120" role="img" aria-label=""><circle class="ln" cx="100" cy="60" r="44"/><path class="ac w5" d="M100,104 A44,44 0 1 1 138,82"/><line class="ln w3" x1="143" y1="85" x2="152" y2="90"/><line class="ln w3" x1="143" y1="35" x2="152" y2="30"/></svg><b>사방으로 퍼지는 빛과 고리</b><span>소리가 닿는 거리를 보이려면 사방으로 퍼지는 빛과, 낮에도 읽히는 길이가 변하는 고리가 있으면 된다.</span></li><li><p class="fk">Key Design Insight 01 · 03</p><svg viewBox="0 0 200 120" role="img" aria-label=""><circle class="ln" cx="100" cy="60" r="36"/><circle class="acf" cx="125" cy="85" r="5"/><circle class="acf" cx="75" cy="85" r="5"/><circle class="acf" cx="125" cy="35" r="5"/><circle class="acf" cx="75" cy="35" r="5"/></svg><b>주변을 듣는 구멍 넷</b><span>주변이 얼마나 시끄러운지 알려면 사방을 향한 마이크 구멍 네 개가 있으면 된다.</span></li><li><p class="fk">Key Design Insight 02</p><svg viewBox="0 0 200 120" role="img" aria-label=""><rect class="ln fl" x="70" y="34" width="60" height="66" rx="4"/><ellipse class="ln" cx="100" cy="34" rx="30" ry="8"/><path class="ac" d="M70,66 h-30 M130,66 h30 M70,84 h-22 M130,84 h22"/><path class="ac" d="M84,22 a18,7 0 0 1 32,0"/></svg><b>끊기지 않는 옆면, 돌리는 윗면</b><span>어디서나 같게 들리려면 옆면 한 바퀴가 통째로 소리 나오는 면이어야 하고, 조작은 위로 올라가야 한다.</span></li><li><p class="fk">Key Design Insight 03</p><svg viewBox="0 0 200 120" role="img" aria-label=""><rect class="ds" x="58" y="34" width="84" height="52" rx="7"/><text class="ts" x="100" y="65" text-anchor="middle">형태 없음</text></svg><b>보이지 않는 듣기</b><span>말소리를 알아채는 일은 마이크만 있으면 되고, 겉모양은 달라지지 않는다.</span></li><li><p class="fk">Key Design Insight 04</p><svg viewBox="0 0 200 120" role="img" aria-label=""><ellipse class="ln fl" cx="100" cy="64" rx="62" ry="22"/><path class="ac" d="M52,50 L148,78 M70,44 L130,84 M40,64 H160 M100,42 V86"/><circle class="ln" cx="34" cy="20" r="9"/><path class="ds" d="M44,26 L70,44"/></svg><b>하늘을 보는 넓은 면</b><span>놓아 두기만 해도 채워지려면 늘 위를 보는 넓은 면이 태양광 패널이어야 한다.</span></li><li><p class="fk">디자인</p><svg viewBox="0 0 200 120" role="img" aria-label=""><rect class="ln fl" x="54" y="24" width="92" height="16"/><rect class="ln" x="54" y="46" width="92" height="52"/><path class="ds" d="M54,59 h92 M54,72 h92 M54,85 h92"/></svg><b>금속과 패브릭</b><span>곁에 두고 싶은 물건이 되려면 조작부는 금속, 본체 옆면은 패브릭이면 된다.</span></li></ol></section>
 <section class="scene sub" id="form-how" data-tone="light">
-  <div class="mech"><p class="mhd">여섯을 합친 형태</p><div class="mg"><svg viewBox="0 0 520 296" role="img" aria-label="REACH를 옆에서 본 모습과 위에서 본 모습에 여섯 가지가 들어간 자리를 표시한 그림."><defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" class="mh"/></marker></defs><rect class="ln fl" x="50" y="118" width="170" height="140" rx="5"/><path class="ds" d="M50,150 h170 M50,182 h170 M50,214 h170"/><rect class="ln" x="46" y="100" width="178" height="18" rx="3"/><rect class="ln" x="84" y="86" width="102" height="14" rx="3"/><rect class="ac" x="70" y="96" width="12" height="5" rx="2.5"/><rect class="ac" x="188" y="96" width="12" height="5" rx="2.5"/><circle class="acf" cx="92" cy="109" r="3"/><circle class="acf" cx="178" cy="109" r="3"/><line class="ac" x1="50" y1="190" x2="18" y2="190" marker-end="url(#mk)"/><line class="ac" x1="220" y1="190" x2="252" y2="190" marker-end="url(#mk)"/><line class="ac w3" x1="58" y1="263" x2="212" y2="263"/><text class="ts" x="135" y="284" text-anchor="middle">옆에서 본 모습</text><circle class="ln fl" cx="400" cy="160" r="92"/><circle class="ln" cx="400" cy="160" r="78"/><circle class="ln" cx="400" cy="160" r="62"/><path class="ds" d="M352,122 L448,198 M352,198 L448,122 M338,160 H462 M400,98 V222"/><path class="ac w5" d="M400,230 A70,70 0 1 1 460.6,195"/><circle class="acf" cx="465" cy="225" r="4.5"/><circle class="acf" cx="335" cy="225" r="4.5"/><circle class="acf" cx="465" cy="95" r="4.5"/><circle class="acf" cx="335" cy="95" r="4.5"/><text class="ts" x="400" y="284" text-anchor="middle">위에서 본 모습</text><circle class="cn" cx="318" cy="248" r="11"/><text class="cx" x="318" y="252.3" text-anchor="middle">1</text><polyline class="ld" points="326,240 346,214"/><rect class="cn" x="473" y="47" width="38" height="22" rx="11"/><text class="cx" x="492" y="62.3" text-anchor="middle">2·4</text><polyline class="ld" points="482,66 468,92"/><circle class="cn" cx="20" cy="160" r="11"/><text class="cx" x="20" y="164.3" text-anchor="middle">3</text><polyline class="ld" points="20,171 24,186"/><circle class="cn" cx="400" cy="142" r="11"/><text class="cx" x="400" y="146.3" text-anchor="middle">5</text><circle class="cn" cx="262" cy="120" r="11"/><text class="cx" x="262" y="124.3" text-anchor="middle">6</text><polyline class="ld" points="251,118 226,110"/></svg><ul class="xl"><li><i>01</i><b>판 둘레의 홈과 테 아래의 띠</b><span>고리는 판을 돌리는 손 바로 옆에서 읽히도록 판을 감싸는 자리에 두었다. 사방으로 퍼지는 빛은 테 바로 아래 한 바퀴에 두어 소리 나오는 옆면을 가리지 않게 했다.</span></li><li><i>01 · 03</i><b>금속 테의 구멍 넷</b><span>주변 소음을 재는 일과 말소리를 알아채는 일이 같은 마이크 구멍을 나눠 쓴다.</span></li><li><i>02</i><b>옆면 전체와 윗면의 판</b><span>옆면은 소리에 모두 내주고, 켜기 · 끄기 · 음량은 윗면의 판 하나에 모았다. 단자는 바닥으로 내렸다.</span></li><li><i>04</i><b>돌리는 판의 윗면</b><span>태양광 패널를 옆면에 두면 소리 나오는 면이 끊기기 때문에, 늘 위를 보는 판의 표면에 얹었다.</span></li><li><i>디자인</i><b>테와 옆면의 재질</b><span>손이 닿는 테는 금속으로, 눈에 보이는 옆면은 패브릭으로 나눴다.</span></li></ul></div></div>
+  <div class="mech"><p class="mhd">여섯을 합친 형태</p><div class="mg"><svg viewBox="0 0 520 296" role="img" aria-label="REACH를 옆에서 본 모습과 위에서 본 모습에 여섯 가지가 들어간 자리를 표시한 그림."><defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" class="mh"/></marker></defs><rect class="ln fl" x="50" y="118" width="170" height="140" rx="5"/><path class="ds" d="M50,150 h170 M50,182 h170 M50,214 h170"/><rect class="ln" x="46" y="100" width="178" height="18" rx="3"/><rect class="ln" x="84" y="86" width="102" height="14" rx="3"/><rect class="ac" x="70" y="96" width="12" height="5" rx="2.5"/><rect class="ac" x="188" y="96" width="12" height="5" rx="2.5"/><circle class="acf" cx="92" cy="109" r="3"/><circle class="acf" cx="178" cy="109" r="3"/><line class="ac" x1="50" y1="190" x2="18" y2="190" marker-end="url(#mk)"/><line class="ac" x1="220" y1="190" x2="252" y2="190" marker-end="url(#mk)"/><line class="ac w3" x1="58" y1="263" x2="212" y2="263"/><text class="ts" x="135" y="284" text-anchor="middle">옆에서 본 모습</text><circle class="ln fl" cx="400" cy="160" r="92"/><circle class="ln" cx="400" cy="160" r="78"/><circle class="ln" cx="400" cy="160" r="62"/><path class="ds" d="M352,122 L448,198 M352,198 L448,122 M338,160 H462 M400,98 V222"/><path class="ac w5" d="M400,230 A70,70 0 1 1 460.6,195"/><circle class="acf" cx="465" cy="225" r="4.5"/><circle class="acf" cx="335" cy="225" r="4.5"/><circle class="acf" cx="465" cy="95" r="4.5"/><circle class="acf" cx="335" cy="95" r="4.5"/><text class="ts" x="400" y="284" text-anchor="middle">위에서 본 모습</text><circle class="cn" cx="318" cy="248" r="11"/><text class="cx" x="318" y="252.3" text-anchor="middle">1</text><polyline class="ld" points="326,240 346,214"/><rect class="cn" x="473" y="47" width="38" height="22" rx="11"/><text class="cx" x="492" y="62.3" text-anchor="middle">2·4</text><polyline class="ld" points="482,66 468,92"/><circle class="cn" cx="20" cy="160" r="11"/><text class="cx" x="20" y="164.3" text-anchor="middle">3</text><polyline class="ld" points="20,171 24,186"/><circle class="cn" cx="400" cy="142" r="11"/><text class="cx" x="400" y="146.3" text-anchor="middle">5</text><circle class="cn" cx="262" cy="120" r="11"/><text class="cx" x="262" y="124.3" text-anchor="middle">6</text><polyline class="ld" points="251,118 226,110"/></svg><ul class="xl"><li><i>01</i><b>판 둘레의 홈과 테 아래의 띠</b><span>고리는 판을 돌리는 손 바로 옆에서 읽히도록 판을 감싸는 자리에 두었다. 사방으로 퍼지는 빛은 테 바로 아래 한 바퀴에 두어 소리 나오는 옆면을 가리지 않게 했다.</span></li><li><i>01 · 03</i><b>금속 테의 구멍 넷</b><span>주변 소음을 재는 일과 말소리를 알아채는 일이 같은 마이크 구멍을 나눠 쓴다.</span></li><li><i>02</i><b>옆면 전체와 윗면의 판</b><span>옆면은 소리에 모두 내주고, 켜기 · 끄기 · 음량은 윗면의 판 하나에 모았다. 단자는 바닥으로 내렸다.</span></li><li><i>04</i><b>돌리는 판의 윗면</b><span>태양광 패널을 옆면에 두면 소리 나오는 면이 끊기기 때문에, 늘 위를 보는 판의 표면에 얹었다.</span></li><li><i>디자인</i><b>테와 옆면의 재질</b><span>조작하는 테는 금속으로, 본체 옆면은 패브릭으로 나눴다.</span></li></ul></div></div>
 </section>
 
 
 <section class="scene design" id="design" data-tone="light">
   <p class="kfn">디자인</p>
   <h2>음악을 끈 뒤에도 탁자 가운데 두고 싶은 모양.</h2>
-    <dl class="hev kh"><div><dt>H</dt><dd>윗면 테는 금속으로, 옆면은 직조 패브릭으로 감싸서</dd></div><div><dt>E</dt><dd>손에 닿는 곳과 눈에 보이는 곳의 느낌이 달라지므로</dd></div><div><dt>V</dt><dd>꺼 두어도 자리 한가운데 두고 싶음</dd></div></dl>
+    <dl class="hev kh"><div><dt>H</dt><dd>조작하는 윗면 테와 판은 결이 보이는 알루미늄으로, 본체 옆면은 굵은 직조 패브릭으로 감싸서</dd></div><div><dt>E</dt><dd>단단한 금속과 부드러운 천이 대비되어 조작부와 본체가 구분되어 보이므로</dd></div><div><dt>V</dt><dd>나무 탁자나 패브릭 가구 옆에서도 어울려, 꺼 둔 채로 자리에 두고 싶은 물건을 목표로 한다</dd></div></dl>
   <div class="grid">
     <div>
       <model-viewer id="mv2" src="assets/REACH-HD.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="30deg 55deg 115%" field-of-view="26deg" shadow-intensity="0.8" exposure="1.0" shadow-softness="0.85" min-camera-orbit="auto 20deg 95%" max-camera-orbit="auto 110deg 200%" environment-image="assets/studio_light.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="REACH 컬러웨이"></model-viewer>
       <div class="row" id="colors"><button data-c="sand" aria-pressed="true">샌드 베이지</button><button data-c="olive" aria-pressed="false">올리브</button></div>
-      <p class="note">손이 닿는 테와 돌리는 판 옆면은 금속으로, 눈에 보이는 옆면은 굵은 직조 패브릭으로 감쌌다.</p>
+      <p class="note">조작하는 테와 돌리는 판은 금속으로, 본체 옆면은 굵은 직조 패브릭으로 감쌌다.</p>
       <p class="src">근거 · DI07</p>
     </div>
     <table>
@@ -535,7 +559,7 @@ body #scenario #runall{margin-top:8px}
   <details>
     <summary>근거와 추적표</summary>
     <p style="margin:16px 0 18px;color:#3d3b31">reach는 닿는다는 뜻이다. 소리가 끝자리까지 닿는지를 걸어가서 듣지 않고 앉은 자리에서 본다.</p>
-    <table class="trace"><tr><th>Key Design Insight</th><th>출처 Design Insight</th><th>Concept Design Direction의 핵심 값</th></tr><tr><td><small>Key Design Insight 01</small>음악이 들리는 거리만큼 바닥에 빛이 퍼진다.</td><td>DI12 · DI03</td><td>정보 › 음량 수준: 소리가 닿는 거리를 빛으로 본다</td></tr><tr><td><small>Key Design Insight 02</small>어느 자리에 앉아도 똑같이 들린다.</td><td>DI02</td><td>형태 › 구조: 앞과 뒤가 없는 둥근 몸</td></tr><tr><td><small>Key Design Insight 03</small>누가 말하면 음악이 잠깐 작아진다.</td><td>DI14</td><td>소리 › 음량 › 변화 지점: 음악과 말소리 사이</td></tr><tr><td><small>Key Design Insight 04</small>햇빛 아래 두면 충전된다.</td><td>DI05</td><td>연결 › 충전 방식: 빛을 받아 채움</td></tr></table>
+    <table class="trace"><tr><th>Key Design Insight</th><th>출처 Design Insight</th><th>Concept Design Direction의 핵심 값</th></tr><tr><td><small>Key Design Insight 01</small>들릴 것으로 예상되는 범위만큼 빛이 퍼진다.</td><td>DI12 · DI03</td><td>정보 › 음량 수준: 소리가 닿는 거리를 빛으로 본다</td></tr><tr><td><small>Key Design Insight 02</small>어느 자리에 앉아도 똑같이 들린다.</td><td>DI02</td><td>형태 › 구조: 앞과 뒤가 없는 둥근 몸</td></tr><tr><td><small>Key Design Insight 03</small>누가 말하면 음악이 잠깐 작아진다.</td><td>DI14</td><td>소리 › 음량 › 변화 지점: 음악과 말소리 사이</td></tr><tr><td><small>Key Design Insight 04</small>햇빛 아래 두면 충전된다.</td><td>DI05</td><td>연결 › 충전 방식: 빛을 받아 채움</td></tr></table>
     <p style="margin-top:18px"><a href="direction.html" style="color:inherit">Concept Design Direction 보기</a></p>
   </details>
 </section>
@@ -544,7 +568,7 @@ body #scenario #runall{margin-top:8px}
 <div class="bar" role="region" aria-label="페이지 순서와 소리" data-tone="dark"><a class="wm" href="#top">REACH<small>닿는 거리가 보이는 스피커</small></a><nav class="toc" aria-label="이 페이지의 순서"><a href="#top">개요</a><a href="#bigidea">Big Idea</a><a href="#kf1">01 닿는 거리</a><a href="#kf3">02 어디서나</a><a href="#kf4">03 대화</a><a href="#kf5">04 햇빛</a><a href="#form">형태</a><a href="#design">디자인</a><a href="#scenario">시나리오</a></nav>
   <button data-play aria-pressed="false">재생</button>
   <span>페이지 안에서 합성한 음악. 음량은 가운데 판으로 맞춘다.</span>
-  <a href="index.html">처음 화면</a><a href="pit.html">PIT 보기</a><a href="report.html">보고서</a>
+  <a href="index.html">처음 화면</a><details class="more"><summary>다른 페이지</summary><nav><a href="index.html">홈<small>두 컨셉 한눈에 보기</small></a><a href="direction.html">Concept Design Direction<small>Design Insight 20개와 고른 방향</small></a><a href="pit.html">PIT 보기<small>다른 컨셉</small></a><a href="report.html">보고서</a></nav></details><a href="report.html">보고서</a>
 </div>
 
 <script>
@@ -613,9 +637,9 @@ function bigScroll() {
 addEventListener('scroll', bigScroll, { passive: true });
 boards.push(ring3d);
 const view1 = document.getElementById('view1'), mv0 = document.getElementById('mv0'), b1 = document.getElementById('b1');
-view1.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d3 = b.dataset.view === '3d'; b1.hidden = d3; mv0.hidden = !d3; press(view1, b); document.getElementById('note1').textContent = d3 ? '막대를 움직여 음량을 올리면 바닥의 빛이 더 멀리 퍼지고, 윗면의 음량 고리가 길어진다. 모델은 끌어서 돌려 볼 수 있다.' : '가운데 판을 돌리거나 막대를 움직여 음량을 바꾼다. 바닥의 빛이 맨 끝 사람(짙은 점)까지 가면 그 사람에게도 들린다.'; });
+view1.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d3 = b.dataset.view === '3d'; b1.hidden = d3; mv0.hidden = !d3; press(view1, b); document.getElementById('note1').textContent = d3 ? '막대를 움직여 음량을 올리면 바닥의 빛이 더 멀리 퍼지고, 윗면의 음량 고리가 길어진다. 모델은 끌어서 돌려 볼 수 있다.' : '가운데 판을 돌리거나 막대를 움직여 음량을 바꾼다. 빛이 맨 끝 사람(짙은 점)까지 가면 그 자리까지 들릴 것으로 예상된다.'; });
 const vol1 = document.getElementById('vol1'), noise1 = document.getElementById('noise1');
-noise1.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ST.noise = +b.dataset.n; press(noise1, b); boards.forEach((f) => f()); document.getElementById('note1').textContent = ST.noise ? '주변이 시끄러워지면 같은 음량이어도 멀리까지 들리지 않는다. 그래서 빛도 짧아졌다. 판을 돌려 음량을 올리면 빛이 다시 맨 끝 사람까지 간다.' : '가운데 판을 돌리거나 막대를 움직여 음량을 바꾼다. 바닥의 빛이 맨 끝 사람(짙은 점)까지 가면 그 사람에게도 들린다.'; });
+noise1.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ST.noise = +b.dataset.n; press(noise1, b); boards.forEach((f) => f()); document.getElementById('note1').textContent = ST.noise ? '주변이 시끄러워지면 같은 음량이어도 멀리까지 들리지 않는다. 그래서 빛도 짧아졌다. 판을 돌려 음량을 올리면 빛이 다시 맨 끝 사람까지 간다.' : '가운데 판을 돌리거나 막대를 움직여 음량을 바꾼다. 빛이 맨 끝 사람(짙은 점)까지 가면 그 자리까지 들릴 것으로 예상된다.'; });
 function setV(v, auto) { ST.v = Math.max(0.02, Math.min(1, v)); if (!auto) ST.set = Math.min(1, ST.v / NF()); Sound.setVolume(ST.v); vol1.value = Math.round(ST.v * 100); boards.forEach((f) => f()); }
 Board(document.getElementById('b1'), document.getElementById('s1'), { drag: true });
 // (02 시작 음량 장면은 뺐다)
@@ -732,5 +756,6 @@ document.querySelectorAll('.spin').forEach((el) => {
   });
 })();
 </script>
+<script>document.addEventListener("click",(e)=>{document.querySelectorAll("details.more[open]").forEach((d)=>{if(!d.contains(e.target))d.open=false})});</script>
 </body>
 </html>
