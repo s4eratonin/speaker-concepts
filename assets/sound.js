@@ -1,9 +1,27 @@
-// 페이지 안에서 합성하는 음악. 외부 음원을 쓰지 않는다.
+// 음악: UXTIONARY 홍보 영상의 음악(assets/bgm.m4a)을 반복 재생한다. 영상 모드 소리는 페이지 안에서 합성한다.
 // 변수: level(음량), bass(저역), beat(박자) → 페이지가 제품 부위에 연결한다.
 (function () {
   const S = { on: false, volume: 0.6, tempo: 86, root: 0, song: 0, level: 0, bass: 0, beat: 0, listeners: [] };
   let _wide = 0;
   Object.defineProperty(S, 'wide', { get: () => _wide, set: (v) => { _wide = v; if (S.setSong) S.setSong(v ? 1 : 0); } });
+  let bgmBuf = null, bgmSrc = null, bgmGain = null, bgmLoading = false, bgmPos = 0, bgmT0 = 0;
+  const BGM_LEN = 62;
+  function loadBgm() {
+    if (bgmBuf || bgmLoading) return; bgmLoading = true;
+    fetch(window.BGM_URL || 'assets/bgm.m4a').then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no))).then((buf) => { bgmBuf = buf; }).catch(() => { bgmLoading = false; });
+  }
+  function playBgm() {
+    if (!bgmBuf || bgmSrc) return;
+    if (!bgmGain) { bgmGain = ctx.createGain(); bgmGain.connect(duckGain); }
+    const t = ctx.currentTime, off = bgmPos % BGM_LEN;
+    bgmSrc = ctx.createBufferSource(); bgmSrc.buffer = bgmBuf; bgmSrc.loop = true; bgmSrc.loopStart = 0; bgmSrc.loopEnd = BGM_LEN;
+    bgmGain.gain.cancelScheduledValues(t); bgmGain.gain.setValueAtTime(0, t); bgmGain.gain.linearRampToValueAtTime(0.9, t + 0.5);
+    bgmSrc.connect(bgmGain); bgmSrc.start(t, off); bgmT0 = t - off;
+  }
+  function stopBgm() {
+    if (!bgmSrc) return; const t = ctx.currentTime; bgmPos = t - bgmT0;
+    bgmGain.gain.cancelScheduledValues(t); bgmGain.gain.setTargetAtTime(0, t, 0.08); const src = bgmSrc; src.stop(t + 0.5); bgmSrc = null;
+  }
   let ctx, master, duckGain, analyser, data, timer, nextT = 0, step = 0, raf, side = 1;
   // wide: 0이면 한 소리(가운데), 1이면 음마다 좌우로 번갈아 놓인다. 낮은 음은 늘 가운데.
   function out(node, f) {
@@ -60,6 +78,7 @@
   }
   function schedule() {
     fx();
+    if (!S.song && bgmBuf) { playBgm(); return; }   // 노래 파일이 준비되면 합성 음악 대신 그것을 튼다
     if (S.song) {            // 영상: 느린 화성 패드, 큰 울림(양 끝), 대사(앞면), 잔향 반짝임(뒷면)
       const spb = 60 / 64 / 2;
       while (nextT < ctx.currentTime + 0.2) {
@@ -104,6 +123,7 @@
       master = ctx.createGain(); duckGain = ctx.createGain(); analyser = ctx.createAnalyser(); analyser.fftSize = 128; data = new Uint8Array(analyser.frequencyBinCount);
       duckGain.connect(master); master.connect(analyser); analyser.connect(ctx.destination);
     }
+    loadBgm();
     ctx.resume(); master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(S.volume * 0.8, ctx.currentTime);
     S.on = true; nextT = ctx.currentTime + 0.05; step = 0; timer = setInterval(schedule, 40); cancelAnimationFrame(raf); loop(); S.emit();
   };
@@ -118,6 +138,7 @@
   S.setRoot = (n) => { S.root = n; };
   S.setSong = function (n) {     // 곡을 바꿀 때 잠깐 끊었다가 처음부터
     if (S.song === n) return; S.song = n;
+    if (ctx) { if (n) stopBgm(); }
     if (S.on) { const t = ctx.currentTime; duckGain.gain.cancelScheduledValues(t); duckGain.gain.setTargetAtTime(0, t, 0.08); duckGain.gain.setTargetAtTime(1, t + 0.5, 0.06); step = 0; nextT = t + 0.5; }
   };
   S.duck = function (k) { if (S.on) duckGain.gain.setTargetAtTime(k, ctx.currentTime, 0.12); };
