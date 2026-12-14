@@ -309,6 +309,14 @@ body .scene.sub .shots figcaption{font-size:clamp(12.5px,1.8svh,14.5px) !importa
 body .scene .t p.bigc{font-size:13px !important}
 }
 @media (min-width:821px) and (max-height:760px){body .scene .t p.bigc,body .scene .t p.src{margin-top:4px !important}body .scene .t > p:not(.kfn):not(.bign):not(.bigc):not(.src){font-size:13.5px !important;line-height:1.55 !important}body .hev.kh dd{font-size:13px !important;line-height:1.45 !important}}
+#mvs,#mv3r{background-color:#f4f3ee !important;background-image:radial-gradient(circle at 50% 60%,rgba(245,184,90,.55) 0,rgba(245,201,127,.28) calc(var(--glow,30%) * .6),rgba(245,217,168,0) var(--glow,30%)) !important}
+#mv3r{display:block;width:100%;aspect-ratio:1;max-width:min(100%,560px);margin:0 auto}
+@media (min-width:821px){body #kf3 .v #mv3r{width:min(100%,calc(100svh - 400px)) !important;height:min(calc(100svh - 400px),500px) !important;max-width:none}
+body #scenario .pgvis{position:relative;overflow:hidden}
+body #scenario .pgvis > #mvs,body #scenario .pgvis > .board{position:absolute !important;inset:0;margin:auto !important}
+body #scenario .pgvis > #mvs{width:100% !important;height:100% !important}
+body #scenario .pgvis > .board{height:100% !important;width:auto !important;aspect-ratio:1}
+body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 0 auto}}
 /* ---- /fit ---- */
 </style>
 <style id="selffonts">@font-face{font-family:"Pretendard Variable";font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/pit-pret.woff2?v=1) format("woff2")}@font-face{font-family:"IBM Plex Sans KR";font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/pit-plex4.woff2?v=1) format("woff2")}@font-face{font-family:"IBM Plex Sans KR";font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/pit-plex5.woff2?v=1) format("woff2")}@font-face{font-family:"IBM Plex Sans KR";font-weight:600;font-style:normal;font-display:swap;src:url(assets/fonts/pit-plex6.woff2?v=1) format("woff2")}</style>

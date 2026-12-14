@@ -373,6 +373,14 @@ body .scene.sub .shots figcaption{font-size:clamp(12.5px,1.8svh,14.5px) !importa
 body .scene .t p.bigc{font-size:13px !important}
 }
 @media (min-width:821px) and (max-height:760px){body .scene .t p.bigc,body .scene .t p.src{margin-top:4px !important}body .scene .t > p:not(.kfn):not(.bign):not(.bigc):not(.src){font-size:13.5px !important;line-height:1.55 !important}body .hev.kh dd{font-size:13px !important;line-height:1.45 !important}}
+#mvs,#mv3r{background-color:#f4f3ee !important;background-image:radial-gradient(circle at 50% 60%,rgba(245,184,90,.55) 0,rgba(245,201,127,.28) calc(var(--glow,30%) * .6),rgba(245,217,168,0) var(--glow,30%)) !important}
+#mv3r{display:block;width:100%;aspect-ratio:1;max-width:min(100%,560px);margin:0 auto}
+@media (min-width:821px){body #kf3 .v #mv3r{width:min(100%,calc(100svh - 400px)) !important;height:min(calc(100svh - 400px),500px) !important;max-width:none}
+body #scenario .pgvis{position:relative;overflow:hidden}
+body #scenario .pgvis > #mvs,body #scenario .pgvis > .board{position:absolute !important;inset:0;margin:auto !important}
+body #scenario .pgvis > #mvs{width:100% !important;height:100% !important}
+body #scenario .pgvis > .board{height:100% !important;width:auto !important;aspect-ratio:1}
+body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 0 auto}}
 /* ---- /fit ---- */
 </style>
 <style id="selffonts">@font-face{font-family:"Pretendard Variable";font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/reach-pret.woff2?v=1) format("woff2")}@font-face{font-family:"Gothic A1";font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/reach-g4.woff2?v=1) format("woff2")}@font-face{font-family:"Gothic A1";font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/reach-g5.woff2?v=1) format("woff2")}@font-face{font-family:"Gothic A1";font-weight:700;font-style:normal;font-display:swap;src:url(assets/fonts/reach-g7.woff2?v=1) format("woff2")}@font-face{font-family:"Gothic A1";font-weight:900;font-style:normal;font-display:swap;src:url(assets/fonts/reach-g9.woff2?v=1) format("woff2")}</style>
@@ -432,7 +440,7 @@ body .scene .t p.bigc{font-size:13px !important}
 <circle class="lnf" cx="196" cy="106" r="3"/><circle class="lnf" cx="324" cy="106" r="3"/><line class="ln w3" x1="150" y1="256" x2="370" y2="256"/>
 <path class="ac w3" d="M226,72 q34,-14 68,0"/>
 <text class="ts" x="20" y="292">내는 소리의 크기 + 주변 소음</text><line class="ld" x1="196" y1="288" x2="232" y2="288" marker-end="url(#mk)"/><text class="ts" x="240" y="292">소리가 닿는 거리</text><line class="ld" x1="338" y1="288" x2="374" y2="288" marker-end="url(#mk)"/><text class="ts" x="382" y="292">빛의 밝기, 고리 길이</text>
-<circle class="cn" cx="120" cy="96" r="11"/><text class="cx" x="120" y="100.3" text-anchor="middle">1</text><polyline class="ld" points="131,100 168,118"/><circle class="cn" cx="410" cy="80" r="11"/><text class="cx" x="410" y="84.3" text-anchor="middle">2</text><polyline class="ld" points="399,84 328,104"/><circle class="cn" cx="260" cy="196" r="11"/><text class="cx" x="260" y="200.3" text-anchor="middle">3</text><circle class="cn" cx="330" cy="48" r="11"/><text class="cx" x="330" y="52.3" text-anchor="middle">4</text><polyline class="ld" points="319,52 292,66"/></svg><ol><li><b>테 아래의 빛 띠</b><span>금속 테 바로 아래, 옆면 한 바퀴에 빛이 나오는 띠가 있다. 빛은 바닥과 둘레로 은은하게 퍼진다.</span></li><li><b>마이크 네 개</b><span>스피커가 내는 음악을 빼고 남은 소리를 주변 소음으로 잰다. 사람이 말하고 있지 않아도 잰다.</span></li><li><b>닿는 거리 계산</b><span>내는 소리의 크기와 주변 소음으로, 음악이 소음에 묻히지 않고 들리는 거리를 구한다. 벽이 가까운 실내에서는 덜 맞는다(가안).</span></li><li><b>빛과 고리</b><span>구한 거리만큼 빛이 밝아지고 윗면의 고리가 길어진다. 판을 돌려 맞춘 뒤 주변이 시끄러워져 범위가 줄면 고리가 주황이 된다.</span></li></ol></div></div>
+<circle class="cn" cx="120" cy="96" r="11"/><text class="cx" x="120" y="100.3" text-anchor="middle">1</text><polyline class="ld" points="131,100 168,118"/><circle class="cn" cx="410" cy="80" r="11"/><text class="cx" x="410" y="84.3" text-anchor="middle">2</text><polyline class="ld" points="399,84 328,104"/><circle class="cn" cx="260" cy="196" r="11"/><text class="cx" x="260" y="200.3" text-anchor="middle">3</text><circle class="cn" cx="330" cy="48" r="11"/><text class="cx" x="330" y="52.3" text-anchor="middle">4</text><polyline class="ld" points="319,52 292,66"/></svg><ol><li><b>테 아래의 빛 띠</b><span>금속 테 바로 아래, 옆면 한 바퀴에 빛이 나오는 띠가 있다. 빛은 바닥과 둘레로 은은하게 퍼진다.</span></li><li><b>마이크 네 개</b><span>스피커가 내는 음악을 빼고 남은 소리를 주변 소음으로 잰다. 사람이 말하고 있지 않아도 잰다.</span></li><li><b>닿는 거리 계산</b><span>내는 소리의 크기와 주변 소음으로, 음악이 소음에 묻히지 않고 들리는 거리를 구한다. 벽이 가까운 실내에서는 덜 맞는다(가안).</span></li><li><b>빛과 고리</b><span>구한 거리만큼 빛이 밝아지고 윗면의 고리가 길어진다. 예상 범위가 맨 끝 사람까지 못 가면 고리가 주황이 된다.</span></li></ol></div></div>
 </section>
 
 
@@ -448,9 +456,9 @@ body .scene .t p.bigc{font-size:13px !important}
     <p class="src">근거 · DI02</p>
   </div>
   <div class="v">
-    <div id="shake"><div class="spin" data-frames='["assets/spin_reach_00.jpg","assets/spin_reach_01.jpg","assets/spin_reach_02.jpg","assets/spin_reach_03.jpg","assets/spin_reach_04.jpg","assets/spin_reach_05.jpg","assets/spin_reach_06.jpg","assets/spin_reach_07.jpg","assets/spin_reach_08.jpg","assets/spin_reach_09.jpg","assets/spin_reach_10.jpg","assets/spin_reach_11.jpg","assets/spin_reach_12.jpg","assets/spin_reach_13.jpg","assets/spin_reach_14.jpg","assets/spin_reach_15.jpg","assets/spin_reach_16.jpg","assets/spin_reach_17.jpg","assets/spin_reach_18.jpg","assets/spin_reach_19.jpg","assets/spin_reach_20.jpg","assets/spin_reach_21.jpg","assets/spin_reach_22.jpg","assets/spin_reach_23.jpg","assets/spin_reach_24.jpg","assets/spin_reach_25.jpg","assets/spin_reach_26.jpg","assets/spin_reach_27.jpg","assets/spin_reach_28.jpg","assets/spin_reach_29.jpg","assets/spin_reach_30.jpg","assets/spin_reach_31.jpg","assets/spin_reach_32.jpg","assets/spin_reach_33.jpg","assets/spin_reach_34.jpg","assets/spin_reach_35.jpg"]' role="img" aria-label="샌드 베이지 REACH. 끌어서 한 바퀴 돌려 보면 앞과 뒤가 없다." tabindex="0"><img src="assets/spin_reach_00.jpg" alt="" width="864" height="648"><p class="spinhint">끌어서 돌려 보기</p></div></div>
+    <div id="shake"><model-viewer id="mv3r" src="assets/REACH-HD.glb?v=1" camera-controls auto-rotate rotation-per-second="14deg" touch-action="pan-y" camera-orbit="20deg 62deg 125%" field-of-view="26deg" shadow-intensity="0.8" exposure="1.0" shadow-softness="0.85" environment-image="assets/studio_light.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="REACH 3D 모델. 끌어서 돌려 볼 수 있다."></model-viewer></div>
     
-    <p class="note">끌어서 한 바퀴 돌려 본다. 버튼도 앞뒤 구분도 없고, 소리는 옆면 한 바퀴 전체에서 나온다.</p>
+    <p class="note">끌어서 돌려 본다. 버튼도 앞뒤 구분도 없고, 소리는 옆면 한 바퀴 전체에서 나온다.</p>
   </div>
 
 </section>
@@ -563,7 +571,7 @@ body .scene .t p.bigc{font-size:13px !important}
   <div class="sgrid pgrid">
     <div>
       <div class="row view" id="view5"><button data-v="3d" aria-pressed="true">3D 모델</button><button data-v="top" aria-pressed="false">위에서 본 자리</button></div>
-      <div class="pgvis"><model-viewer id="mvs" src="assets/REACH-HD.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="20deg 62deg 120%" field-of-view="26deg" shadow-intensity="0.9" exposure="0.85" shadow-softness="0.85" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="REACH 3D 모델. 음량과 주변 소음에 따라 빛 띠와 윗면 고리가 바뀐다."></model-viewer>
+      <div class="pgvis"><model-viewer id="mvs" src="assets/REACH-HD.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="0deg 38deg 130%" field-of-view="26deg" shadow-intensity="0.8" exposure="1.0" shadow-softness="0.85" environment-image="assets/studio_light.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="REACH 3D 모델. 음량과 주변 소음에 따라 빛 띠와 윗면 고리가 바뀐다."></model-viewer>
       <div class="board" id="b5" hidden></div></div>
       <div class="state" id="s5"></div>
       <dl class="live" aria-live="polite"><div><dt>음량</dt><dd id="lv-vol"></dd></div><div><dt>주변</dt><dd id="lv-noise"></dd></div><div><dt>고리</dt><dd id="lv-ring"></dd></div></dl>
@@ -609,7 +617,8 @@ const ST = { v: 0.30, far: 225, duck: 1, level: 0, noise: 0, set: 0.30 }, boards
 // set: 사람이 마지막으로 판을 돌려 맞춰 둔 거리. 주변이 시끄러워져 닿는 거리가 그보다 줄면 주황.
 const NF = () => 1 + ST.noise * 0.45;
 const farLevel = () => Math.min(1, ST.v * ST.duck / NF());
-const kind = () => (ST.v * ST.duck > 0.86 ? 'high' : farLevel() < ST.set * 0.9 && ST.duck === 1 ? 'low' : 'ok');
+const NEED = () => (ST.far - 70) / 300;   // 맨 끝 사람(짙은 점)까지 빛이 가려면 필요한 범위
+const kind = () => (ST.v * ST.duck > 0.86 ? 'high' : farLevel() < NEED() - 0.005 && ST.duck === 1 ? 'low' : 'ok');
 const pol = (r, deg) => { const a = (deg + 90) * Math.PI / 180; return [300 + r * Math.cos(a), 300 + r * Math.sin(a)]; };   // 0° = 아래, 시계 방향
 const arc = (r, d0, d1) => { const [x0, y0] = pol(r, d0), [x1, y1] = pol(r, d1); return `M${x0} ${y0}A${r} ${r} 0 ${d1 - d0 > 180 ? 1 : 0} 1 ${x1} ${y1}`; };
 
@@ -655,7 +664,7 @@ function setRing(mv, k, n) {
 }
 function ring3d() {
   const L = farLevel(), k = kind(), n = Math.max(1, Math.min(NSEG, Math.round(L * NSEG)));
-  document.querySelectorAll('#mv0,#mv2,#mvs').forEach((mv) => mv.style.setProperty('--glow', (18 + L * 60).toFixed(1) + '%'));
+  document.querySelectorAll('#mv0,#mv2,#mvs,#mv3r').forEach((mv) => mv.style.setProperty('--glow', (18 + L * 60).toFixed(1) + '%'));
   document.querySelectorAll('model-viewer').forEach((mv) => { if (mv.id !== 'mvb') setRing(mv, k, n); });
   bigScroll();
 }
