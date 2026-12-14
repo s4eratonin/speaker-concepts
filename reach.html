@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero nav{display:flex;justify-content:space-between;font-size:15px;color:var(--dim)}
 .hero nav a{color:inherit}
 .hero p{font-size:clamp(17px,1.5vw,21px);color:#4a483c;margin-top:22px}
-.hero .pic{min-height:52svh;display:flex;align-items:center;justify-content:center;padding:4vw}.hero .pic .spin{width:100%}
+.hero .pic{min-height:52svh;display:flex;align-items:center;justify-content:center;padding:0}.hero .pic .spin{width:100%}
 
 .scene{min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:center;padding:12svh clamp(20px,5vw,72px);border-top:1px solid var(--line)}
 .scene .t p{margin-top:22px;color:#3d3b31}
@@ -215,11 +215,15 @@ model-viewer,.sky,.how li,.merge li,.fcards li,.row a.pill{border-radius:0 !impo
 .steps span{color:var(--t-soft) !important}.steps b{color:var(--t-fg)}
 .xl i{background:var(--t-fg) !important;color:var(--t-bg) !important;border-radius:0 !important}
 .hero .txt{justify-content:center !important}
+
+.heroshot{display:block;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.hero .pic{align-self:stretch}
+@media (max-width:820px){.heroshot{-webkit-mask-image:none;mask-image:none}}
 </style>
 </head>
 <body>
 
-<header class="hero" id="top" data-tone="light">
+<header class="hero" id="top" data-tone="dark">
   <div class="txt">
     <nav><a href="index.html">처음 화면으로</a><span>CONCEPT 2 · REACH</span><a href="pit.html">PIT 보기</a></nav>
     <div>
@@ -227,7 +231,7 @@ model-viewer,.sky,.how li,.merge li,.fcards li,.row a.pill{border-radius:0 !impo
       <p>스피커는 사람이 어디 앉았는지 모른다. 대신 지금 음량과 주변 소음을 재서, 음악이 들리는 거리만큼 바닥에 빛을 퍼뜨린다. 맨 끝 사람 앞까지 빛이 닿아 있으면 그 사람에게도 들린다.</p>
     </div>
   </div>
-  <div class="pic"><div class="spin" data-frames='["assets/spin_reach_00.jpg","assets/spin_reach_01.jpg","assets/spin_reach_02.jpg","assets/spin_reach_03.jpg","assets/spin_reach_04.jpg","assets/spin_reach_05.jpg","assets/spin_reach_06.jpg","assets/spin_reach_07.jpg","assets/spin_reach_08.jpg","assets/spin_reach_09.jpg","assets/spin_reach_10.jpg","assets/spin_reach_11.jpg","assets/spin_reach_12.jpg","assets/spin_reach_13.jpg","assets/spin_reach_14.jpg","assets/spin_reach_15.jpg","assets/spin_reach_16.jpg","assets/spin_reach_17.jpg","assets/spin_reach_18.jpg","assets/spin_reach_19.jpg","assets/spin_reach_20.jpg","assets/spin_reach_21.jpg","assets/spin_reach_22.jpg","assets/spin_reach_23.jpg"]' role="img" aria-label="탁자 가운데에 놓인 샌드 색 REACH. 끌어서 돌려 볼 수 있다." tabindex="0"><img src="assets/spin_reach_00.jpg" alt="" width="1024" height="640"><p class="spinhint">끌어서 돌려 보기</p></div></div>
+  <div class="pic"><img class="heroshot" src="assets/ks_reach_dusk.jpg?v=1" alt="어두운 나무 탁자 위의 REACH. 금속 테 아래 따뜻한 빛이 탁자에 번지고 윗면 고리는 초록이다." width="1280" height="960"></div>
 </header>
 
 <section class="scene" id="bigidea" data-tone="dark">
@@ -392,8 +396,8 @@ model-viewer,.sky,.how li,.merge li,.fcards li,.row a.pill{border-radius:0 !impo
     <figure><img src="assets/reach_r_03_day.jpg?v=1" alt="낮의 마당 탁자 위에 놓인 샌드 베이지 REACH. 광전지에 햇빛이 닿는다." loading="lazy"><figcaption>낮에는 윗면이 빛을 받아 채워진다. 샌드 베이지</figcaption></figure>
     <figure><img src="assets/reach_r_06_side.jpg?v=1" alt="옆에서 본 REACH. 금속 테, 패브릭 옆면, 끈 손잡이가 보인다." loading="lazy"><figcaption>옆모습. 테 아래에 빛이 나오는 띠가 있다</figcaption></figure>
     <figure><img src="assets/reach_r_08_pair.jpg?v=1" alt="샌드 베이지와 올리브 두 색의 REACH가 나란히 놓여 있다." loading="lazy"><figcaption>샌드 베이지와 올리브</figcaption></figure>
-    <figure><img src="assets/r_reach_hero.jpg?v=1" alt="스튜디오에 놓인 샌드 베이지 REACH" loading="lazy"><figcaption>샌드 베이지. 3D 모델 렌더</figcaption></figure>
-    <figure><img src="assets/r_reach_glow.jpg?v=1" alt="테 아래 빛 띠가 켜진 REACH" loading="lazy"><figcaption>테 아래 빛이 켜졌을 때. 3D 모델 렌더</figcaption></figure>
+    <figure><img src="assets/ks_reach_studio.jpg?v=1" alt="스튜디오에 놓인 샌드 베이지 REACH" loading="lazy"><figcaption>샌드 베이지. 금속 테와 태양광 판</figcaption></figure>
+    <figure><img src="assets/ks_reach_dusk.jpg?v=1" alt="저녁 탁자 위에서 테 아래 빛이 번진 REACH" loading="lazy"><figcaption>저녁. 테 아래 빛이 탁자에 듣는 범위를 그린다</figcaption></figure>
     <figure><img src="assets/r_reach_side.jpg?v=1" alt="옆에서 본 REACH 3D 모델" loading="lazy"><figcaption>옆모습. 3D 모델 렌더</figcaption></figure>
   </div>
 </section>
@@ -421,7 +425,7 @@ model-viewer,.sky,.how li,.merge li,.fcards li,.row a.pill{border-radius:0 !impo
   </details>
 </section>
 
-<div class="bar" role="region" aria-label="페이지 순서와 소리" data-tone="light"><a class="wm" href="#top">REACH<small>닿는 거리가 보이는 스피커</small></a><nav class="toc" aria-label="이 페이지의 순서"><a href="#top">개요</a><a href="#bigidea">Big Idea</a><a href="#kf1">01 닿는 거리</a><a href="#kf2">02 시작 음량</a><a href="#kf3">03 어디서나</a><a href="#kf4">04 대화</a><a href="#kf5">05 햇빛</a><a href="#form">형태</a><a href="#design">디자인</a><a href="#scenario">시나리오</a></nav>
+<div class="bar" role="region" aria-label="페이지 순서와 소리" data-tone="dark"><a class="wm" href="#top">REACH<small>닿는 거리가 보이는 스피커</small></a><nav class="toc" aria-label="이 페이지의 순서"><a href="#top">개요</a><a href="#bigidea">Big Idea</a><a href="#kf1">01 닿는 거리</a><a href="#kf2">02 시작 음량</a><a href="#kf3">03 어디서나</a><a href="#kf4">04 대화</a><a href="#kf5">05 햇빛</a><a href="#form">형태</a><a href="#design">디자인</a><a href="#scenario">시나리오</a></nav>
   <button data-play aria-pressed="false">재생</button>
   <span>페이지 안에서 합성한 음악. 음량은 가운데 판으로 맞춘다.</span>
   <a href="index.html">처음 화면</a><a href="pit.html">PIT 보기</a><a href="report.html">보고서</a>

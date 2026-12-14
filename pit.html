@@ -156,18 +156,20 @@ h2{font-size:clamp(34px,4.2vw,66px) !important;letter-spacing:-0.05em !important
 @media (min-width:821px){.hero{grid-template-columns:minmax(0,6fr) minmax(0,7fr) !important;align-items:center}}
 .hero h1{font-size:clamp(48px,6.2vw,108px) !important}
 .hero .lead p:last-child{color:var(--t-soft) !important}
+
+.heroshot{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(closest-side at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 50%,#000 70%,transparent 100%)}
 </style>
 </head>
 <body>
 
-<header class="hero" id="top" data-tone="dark">
+<header class="hero" id="top" data-tone="light">
   <nav><a href="index.html">처음 화면으로</a><span>CONCEPT 1 · PIT</span><a href="reach.html">REACH 보기</a></nav>
   <div class="lead">
     <p class="name">PIT · 눕혀 보는 스피커</p>
     <h1>세우면 음악,<br>눕히면 영상.</h1>
     <p>세워 두면 방 전체에 음악을 낸다. 눕히면 위로 온 홈에 화면이 서고, 소리는 화면 앞 자리에 맞춰진다. 누르는 버튼은 없다.</p>
   </div>
-  <div class="stage"><div class="spin" data-frames='["assets/spin_pit_00.jpg","assets/spin_pit_01.jpg","assets/spin_pit_02.jpg","assets/spin_pit_03.jpg","assets/spin_pit_04.jpg","assets/spin_pit_05.jpg","assets/spin_pit_06.jpg","assets/spin_pit_07.jpg","assets/spin_pit_08.jpg","assets/spin_pit_09.jpg","assets/spin_pit_10.jpg","assets/spin_pit_11.jpg","assets/spin_pit_12.jpg","assets/spin_pit_13.jpg","assets/spin_pit_14.jpg","assets/spin_pit_15.jpg","assets/spin_pit_16.jpg","assets/spin_pit_17.jpg","assets/spin_pit_18.jpg","assets/spin_pit_19.jpg","assets/spin_pit_20.jpg","assets/spin_pit_21.jpg","assets/spin_pit_22.jpg","assets/spin_pit_23.jpg"]' role="img" aria-label="눕혀서 패드를 꽂은 샌드 색 PIT. 끌어서 돌려 볼 수 있다." tabindex="0"><img src="assets/spin_pit_00.jpg" alt="" width="1024" height="640"><p class="spinhint">끌어서 돌려 보기</p></div></div>
+  <div class="stage"><img class="heroshot" src="assets/ks_pit_tablet.jpg?v=1" alt="눕혀서 패드를 꽂은 샌드 색 PIT" width="1280" height="960"></div>
 </header>
 
 <section class="scene" id="bigidea" data-tone="light">
@@ -183,7 +185,7 @@ h2{font-size:clamp(34px,4.2vw,66px) !important;letter-spacing:-0.05em !important
     <p class="src">혁신 유형 · 이질적 속성의 변화<br>근거 · DI08, DI06, DI12</p>
   </div>
   <div class="v">
-    <model-viewer id="mvb" data-pit data-pose="1" src="assets/PIT-D.glb?v=1" camera-orbit="24deg 76deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="스크롤하면 세워져 있던 PIT이 눕고, 위로 온 홈에 패드가 선다."></model-viewer>
+    <model-viewer id="mvb" data-pit data-pose="1" src="assets/PIT-E.glb?v=1" camera-orbit="24deg 76deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="스크롤하면 세워져 있던 PIT이 눕고, 위로 온 홈에 패드가 선다."></model-viewer>
     <p class="note" id="bnote">아래로 내리면 눕는다.</p>
   </div>
 </section>
@@ -214,7 +216,7 @@ h2{font-size:clamp(34px,4.2vw,66px) !important;letter-spacing:-0.05em !important
     <p class="src">근거 · DI06</p>
   </div>
   <div class="v">
-    <model-viewer id="mv2" data-pit data-pose="0" data-dev="tablet" src="assets/PIT-D.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="62deg 80deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="홈에 선 기기와 두 가지 화면 각도"></model-viewer>
+    <model-viewer id="mv2" data-pit data-pose="0" data-dev="tablet" src="assets/PIT-E.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="62deg 80deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="홈에 선 기기와 두 가지 화면 각도"></model-viewer>
     <div class="row" id="devs"><button data-d="tablet" aria-pressed="true">패드</button><button data-d="phone" aria-pressed="false">휴대폰</button><button data-d="none" aria-pressed="false">빈 홈</button></div>
     <div class="row" id="tilts"><button data-a="0" aria-pressed="true">앉아서 볼 때</button><button data-a="1" aria-pressed="false">기대어 볼 때</button></div>
   </div>
@@ -230,7 +232,7 @@ h2{font-size:clamp(34px,4.2vw,66px) !important;letter-spacing:-0.05em !important
     <p class="src">근거 · DI13</p>
   </div>
   <div class="v" id="v3">
-    <model-viewer id="mv3" data-pit data-pose="0" data-dev="tablet" src="assets/PIT-D.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="16deg 78deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="연락이 오면 음악이 짧게 작아졌다 돌아오고 빛 띠가 켜진다."></model-viewer>
+    <model-viewer id="mv3" data-pit data-pose="0" data-dev="tablet" src="assets/PIT-E.glb?v=1" camera-controls touch-action="pan-y" camera-orbit="16deg 78deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="연락이 오면 음악이 짧게 작아졌다 돌아오고 빛 띠가 켜진다."></model-viewer>
     <div class="row" id="poses3"><button data-p="0" aria-pressed="true">영상 보는 중</button><button data-p="1" aria-pressed="false">음악만 듣는 중</button></div>
     <div class="row" id="alerts"><button data-k="note">알림 오기</button><button data-k="call">전화 오기</button><button data-k="ok">확인</button></div>
     <p class="note" id="n3">재생을 누른 채 알림을 보내 본다. 음악이 한 번 숨을 쉬고, 빛 띠가 켜진다.</p>
@@ -247,7 +249,7 @@ h2{font-size:clamp(34px,4.2vw,66px) !important;letter-spacing:-0.05em !important
     <p class="src">근거 · DI08, DI03</p>
   </div>
   <div class="v">
-    <model-viewer id="mv4" data-pit data-pose="1" src="assets/PIT-D.glb?v=1" camera-orbit="24deg 76deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="막대를 끌면 PIT이 눕고 선다."></model-viewer>
+    <model-viewer id="mv4" data-pit data-pose="1" src="assets/PIT-E.glb?v=1" camera-orbit="24deg 76deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="막대를 끌면 PIT이 눕고 선다."></model-viewer>
     <label class="slide"><span>세움</span><input id="hand" type="range" min="0" max="100" value="0" aria-label="눕히기"><span>눕힘</span></label>
     <p class="note" id="n4">막대를 끌어서 직접 눕혀 본다.</p>
   </div>
@@ -259,7 +261,7 @@ h2{font-size:clamp(34px,4.2vw,66px) !important;letter-spacing:-0.05em !important
   <p class="why">세우고 눕히려면 평평한 면이 넷 있어야 하고, 어느 쪽으로 놓아도 같은 물건으로 보여야 한다. 그래서 단면을 둥근 사각으로 잡고 한 방향으로 길게 뽑았다. 소리가 나가는 긴 면은 패브릭으로 감싸고, 양 끝은 무광 캡으로 막았다. 버튼과 화면은 두지 않았다.</p>
   <div class="grid">
     <div>
-      <model-viewer id="mv5" data-pit data-pose="1" src="assets/PIT-D.glb?v=1" camera-controls auto-rotate rotation-per-second="12deg" touch-action="pan-y" camera-orbit="-25deg 74deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="PIT의 두 컬러웨이"></model-viewer>
+      <model-viewer id="mv5" data-pit data-pose="1" src="assets/PIT-E.glb?v=1" camera-controls auto-rotate rotation-per-second="12deg" touch-action="pan-y" camera-orbit="-25deg 74deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="PIT의 두 컬러웨이"></model-viewer>
       <div class="row" id="colors"><button data-c="sand" aria-pressed="true">샌드</button><button data-c="charcoal" aria-pressed="false">차콜</button></div>
       <div class="row" id="poses5"><button data-p="1" aria-pressed="true">세움</button><button data-p="0" aria-pressed="false">눕힘</button></div>
     </div>
@@ -269,7 +271,7 @@ h2{font-size:clamp(34px,4.2vw,66px) !important;letter-spacing:-0.05em !important
         <tr><td>긴 면</td><td>직조 패브릭. 앞과 뒤 안쪽에 소리 나는 면</td><td data-cw="짙은 회색|모래색">모래색</td></tr>
         <tr><td>양 끝 캡</td><td>수지, 고운 무광</td><td data-cw="검정|아이보리">아이보리</td></tr>
         <tr><td>양 끝 울림판</td><td>촘촘한 직조 그릴</td><td data-cw="검정|짙은 모래색">짙은 모래색</td></tr>
-        <tr><td>홈 바닥 · 받침</td><td>실리콘</td><td data-cw="검정|회갈색">회갈색</td></tr>
+        <tr><td>홈 바닥 · 받침 · 발</td><td>실리콘. 끝 캡마다 높이 3mm 발 넷</td><td data-cw="검정|회갈색">회갈색</td></tr>
         <tr><td>빛 띠</td><td>반투명 수지 뒤의 LED</td><td>따뜻한 흰색</td></tr>
       </table>
       <div class="dims">
@@ -283,9 +285,9 @@ h2{font-size:clamp(34px,4.2vw,66px) !important;letter-spacing:-0.05em !important
     <figure><img src="assets/pit_r_sand_upright.jpg?v=1" alt="거실 탁자 위에 세워 둔 샌드 색 PIT" loading="lazy"><figcaption>세워 두고 음악을 들을 때. 샌드</figcaption></figure>
     <figure><img src="assets/pit_r_sand_kitchen.jpg?v=1" alt="조리대 위에 눕혀 휴대폰을 꽂은 샌드 색 PIT" loading="lazy"><figcaption>눕혀서 휴대폰을 꽂았을 때. 샌드</figcaption></figure>
     <figure><img src="assets/pit_r_alert.jpg?v=1" alt="어두운 방에서 패드를 꽂은 차콜 색 PIT. 앞면 아래 빛 띠가 켜져 있다." loading="lazy"><figcaption>영화 중에 연락이 왔을 때. 차콜</figcaption></figure>
-    <figure><img src="assets/r_pit_hero.jpg?v=1" alt="패드를 꽂은 샌드 색 PIT" loading="lazy"><figcaption>눕혀서 패드를 꽂았을 때. 3D 모델 렌더</figcaption></figure>
-    <figure><img src="assets/r_pit_alert.jpg?v=1" alt="휴대폰을 꽂은 PIT. 앞면 아래 빛 띠가 주황으로 켜져 있다." loading="lazy"><figcaption>연락이 왔을 때 빛 띠. 3D 모델 렌더</figcaption></figure>
-    <figure><img src="assets/r_pit_close.jpg?v=1" alt="PIT의 패브릭 결과 끝 캡을 가까이 본 모습" loading="lazy"><figcaption>패브릭 결과 캡 가까이. 3D 모델 렌더</figcaption></figure>
+    <figure><img src="assets/ks_pit_stand.jpg?v=1" alt="세워 둔 차콜 색 PIT. 옆면에 세로 빛 띠가 있다." loading="lazy"><figcaption>세웠을 때. 홈은 옆면의 세로 선이 된다. 차콜</figcaption></figure>
+    <figure><img src="assets/ks_pit_tilt.jpg?v=1" alt="뒤로 넘겨 화면이 더 누운 PIT를 옆에서 본 모습" loading="lazy"><figcaption>기대어 볼 때. 뒤쪽 14° 면으로 넘어가 화면이 29°가 된다</figcaption></figure>
+    <figure><img src="assets/ks_pit_foot.jpg?v=1" alt="세운 PIT 아래 끝 캡의 실리콘 발" loading="lazy"><figcaption>세웠을 때 아래 캡의 발 3mm. 울림판이 바닥에서 뜬다</figcaption></figure>
   </div>
 </section>
 
@@ -294,7 +296,7 @@ h2{font-size:clamp(34px,4.2vw,66px) !important;letter-spacing:-0.05em !important
   <h2>하루 동안, 한 번도 누르지 않는다.</h2>
   <div class="sgrid">
     <div class="v" id="v6">
-      <model-viewer id="mv6" data-pit data-pose="1" src="assets/PIT-D.glb?v=1" camera-orbit="24deg 76deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="하루의 다섯 장면을 차례로 보여 준다."></model-viewer>
+      <model-viewer id="mv6" data-pit data-pose="1" src="assets/PIT-E.glb?v=1" camera-orbit="24deg 76deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" environment-image="assets/studio.hdr" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="하루의 다섯 장면을 차례로 보여 준다."></model-viewer>
       <div class="row"><button id="runall">처음부터 보기</button></div>
     </div>
     <ol class="steps" id="steps">
@@ -322,7 +324,7 @@ h2{font-size:clamp(34px,4.2vw,66px) !important;letter-spacing:-0.05em !important
   </details>
 </section>
 
-<div class="bar" role="region" aria-label="페이지 순서와 소리" data-tone="dark"><a class="wm" href="#top">PIT<small>눕혀 보는 스피커</small></a><nav class="toc" aria-label="이 페이지의 순서"><a href="#top">개요</a><a href="#bigidea">Big Idea</a><a href="#kf1">01 소리</a><a href="#kf2">02 화면</a><a href="#kf3">03 연락</a><a href="#kf4">04 눕히기</a><a href="#design">디자인</a><a href="#scenario">시나리오</a></nav>
+<div class="bar" role="region" aria-label="페이지 순서와 소리" data-tone="light"><a class="wm" href="#top">PIT<small>눕혀 보는 스피커</small></a><nav class="toc" aria-label="이 페이지의 순서"><a href="#top">개요</a><a href="#bigidea">Big Idea</a><a href="#kf1">01 소리</a><a href="#kf2">02 화면</a><a href="#kf3">03 연락</a><a href="#kf4">04 눕히기</a><a href="#design">디자인</a><a href="#scenario">시나리오</a></nav>
   <button data-play aria-pressed="false">재생</button>
   <input data-vol type="range" min="0" max="100" value="60" aria-label="음량">
   <span>페이지 안에서 합성한 음악</span>
