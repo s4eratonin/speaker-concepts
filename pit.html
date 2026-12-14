@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PIT, 눕혀 보는 스피커</title>
 <script type="module" src="assets/model-viewer.min.js?v=410"></script>
-<script src="assets/sound.js?v=5"></script>
+<script src="assets/sound.js?v=6"></script>
 <style>
 :root{--pit:#17100c;--amber:#f3b56f;--ivory:#efe5d6;--soft:#d9cdbc;--dim:#a39382;--line:#3a2a20;--edge:#6a5444;--m:clamp(20px,5vw,72px)}
 *{box-sizing:border-box;margin:0}
@@ -455,7 +455,7 @@ body.pit .scene.design model-viewer{background:none !important}
         <ol class="steps" id="steps">
           <li data-s="0" class="on"><b>아침</b><span>선반에 세워 두고 음악을 튼다.</span></li>
           <li data-s="1"><b>낮</b><span>일하는 중에 알림이 온다. 음악이 잠깐 작아진다.</span></li>
-          <li data-s="2"><b>저녁</b><span>눕히고 패드를 꽂는다. 영화 소리로 바뀐다.</span></li>
+          <li data-s="2"><b>저녁</b><span>눕히고 패드를 꽂는다. 영상 시청용 소리로 바뀐다.</span></li>
           <li data-s="3"><b>영화 중</b><span>전화가 온다. 빛 띠를 따라 빛이 흐른다.</span></li>
           <li data-s="4"><b>밤</b><span>침대에서 뒤로 넘겨 기대어 본다.</span></li>
         </ol>
@@ -476,7 +476,7 @@ body.pit .scene.design model-viewer{background:none !important}
       <tr><td>기기 충전</td><td>뒷면 USB-C 단자</td></tr>
       <tr><td>페이지 속 움직임</td><td>저음이 크면 양 끝 울림판이, 음량이 크면 긴 면이 밝아진다 (이 페이지에서 소리를 보여 주는 방법)</td></tr>
       <tr><td>비슷한 제품과 다른 점</td><td>Sonos Five는 눕히면 좌우 두 소리, 세우면 한 소리로 바뀐다. 다만 집에 꽂아 두는 스피커이고 소리는 늘 앞으로만 나간다. Echo Show 10은 카메라와 모터로 화면과 소리를 사람 쪽으로 돌린다. PIT은 들고 다니는 스피커이고, 자세에 따라 소리가 퍼지는 범위와 기기를 받는 자리, 연락을 알리는 방식이 함께 바뀐다</td></tr>
-      <tr><td>음원</td><td>이 음악은 UXTIONARY 홍보 영상에 쓴 곡. 눕혔을 때의 영상 소리는 페이지 안에서 합성했다</td></tr>
+      <tr><td>음원</td><td>이 음악은 UXTIONARY 홍보 영상에 쓴 곡</td></tr>
     </table>
     <table class="trace"><tr><th>Key Design Insight</th><th>출처 Design Insight</th><th>Concept Design Direction의 핵심 값</th></tr><tr><td><small>Key Design Insight 01</small>세우면 여러 방향으로, 눕히면 화면 앞으로 소리가 나온다.</td><td>DI12-b</td><td>소리 › 커버리지: 세우면 둘레로, 눕히면 화면 앞에 맞춰</td></tr><tr><td><small>Key Design Insight 02</small>눕히면 위쪽 홈이 거치대가 된다.</td><td>DI06</td><td>형태 › 면의 쓰임: 눕혔을 때 위로 오는 면이 기기를 받는다</td></tr><tr><td><small>Key Design Insight 03</small>알림음 대신 음악이 잠깐 작아지고 빛 띠가 켜진다.</td><td>DI13</td><td>정보 › 정보를 전하는 방식: 소리가 짧게 작아지고 빛이 남는다</td></tr><tr><td><small>Key Design Insight 04</small>눕히면 화면 거치와 영상용 소리가 함께 준비된다.</td><td>DI08(확장 적용) · DI06 · DI03</td><td>형태 › 구조: 두 자세 · 시퀀스 › 음향 모드 바꾸기</td></tr></table>
     <p style="margin-top:18px"><a href="direction.html" style="color:inherit">Concept Design Direction 보기</a></p>
@@ -615,7 +615,7 @@ function pgSync() {
   const p = P6(); if (!p) return;
   [['pg-pose', PG.pose], ['pg-dev', PG.dev], ['pg-tilt', PG.tilt], ['pg-col', PG.col]].forEach(([id, v]) => $(id).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v) === String(v))));
   $('lv-pose').textContent = PG.pose ? '세움. 홈은 옆면의 세로 선이 된다.' : (PG.dev === 'none' ? '눕힘. 홈이 위로 왔다.' : '눕힘. 홈에 ' + (PG.dev === 'tablet' ? '패드' : '휴대폰') + '가 섰다. 화면 ' + (PG.tilt ? '29°' : '15°') + '.');
-  $('lv-snd').textContent = !Sound.on ? '재생을 누르면 소리가 난다.' : PG.pose ? '음악. 네 면이 같은 소리로 여러 방향에 퍼진다.' : '영화 소리. 앞면은 대사와 좌우, 양 끝은 저음, 뒷면은 잔향.';
+  $('lv-snd').textContent = !Sound.on ? '재생을 누르면 소리가 난다.' : PG.pose ? '음악. 네 면이 같은 소리로 여러 방향에 퍼진다.' : '영상 시청용 소리. 앞면은 대사와 좌우, 양 끝은 저음, 뒷면은 잔향.';
   $('lv-lamp').textContent = PG.msg === 'note' ? '알림. 1.5초 켜졌다가 가운데만 남는다.' : PG.msg === 'call' ? '전화. 받을 때까지 빛이 흐른다.' : '꺼져 있다.';
 }
 function pgApply() {

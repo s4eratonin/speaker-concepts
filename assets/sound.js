@@ -4,7 +4,7 @@
   const S = { on: false, volume: 0.6, tempo: 86, root: 0, song: 0, level: 0, bass: 0, beat: 0, listeners: [] };
   let _wide = 0;
   Object.defineProperty(S, 'wide', { get: () => _wide, set: (v) => { _wide = v; if (S.setSong) S.setSong(v ? 1 : 0); } });
-  let bgmBuf = null, bgmSrc = null, bgmGain = null, bgmLoading = false, bgmPos = 0, bgmT0 = 0;
+  let bgmShelf = null, bgmBuf = null, bgmSrc = null, bgmGain = null, bgmLoading = false, bgmPos = 0, bgmT0 = 0;
   const BGM_LEN = 62;
   function loadBgm() {
     if (bgmBuf || bgmLoading) return; bgmLoading = true;
@@ -12,7 +12,7 @@
   }
   function playBgm() {
     if (!bgmBuf || bgmSrc) return;
-    if (!bgmGain) { bgmGain = ctx.createGain(); bgmGain.connect(duckGain); }
+    if (!bgmGain) { bgmGain = ctx.createGain(); bgmShelf = ctx.createBiquadFilter(); bgmShelf.type = 'lowshelf'; bgmShelf.frequency.value = 160; bgmShelf.gain.value = S.song ? 3 : 0; bgmGain.connect(bgmShelf); bgmShelf.connect(duckGain); }
     const t = ctx.currentTime, off = bgmPos % BGM_LEN;
     bgmSrc = ctx.createBufferSource(); bgmSrc.buffer = bgmBuf; bgmSrc.loop = true; bgmSrc.loopStart = 0; bgmSrc.loopEnd = BGM_LEN;
     bgmGain.gain.cancelScheduledValues(t); bgmGain.gain.setValueAtTime(0, t); bgmGain.gain.linearRampToValueAtTime(0.9, t + 0.5);
@@ -78,7 +78,7 @@
   }
   function schedule() {
     fx();
-    if (!S.song && bgmBuf) { playBgm(); return; }   // 노래 파일이 준비되면 합성 음악 대신 그것을 튼다
+    if (bgmBuf) { playBgm(); return; }   // 노래 파일이 준비되면 세움 · 눕힘 모두 같은 노래를 튼다
     if (S.song) {            // 영상: 느린 화성 패드, 큰 울림(양 끝), 대사(앞면), 잔향 반짝임(뒷면)
       const spb = 60 / 64 / 2;
       while (nextT < ctx.currentTime + 0.2) {
@@ -138,7 +138,8 @@
   S.setRoot = (n) => { S.root = n; };
   S.setSong = function (n) {     // 곡을 바꿀 때 잠깐 끊었다가 처음부터
     if (S.song === n) return; S.song = n;
-    if (ctx) { if (n) stopBgm(); }
+    if (bgmShelf) bgmShelf.gain.setTargetAtTime(n ? 3 : 0, ctx.currentTime, 0.2);   // 눕히면 같은 노래에 저음을 조금 더한다
+    if (bgmBuf) return;
     if (S.on) { const t = ctx.currentTime; duckGain.gain.cancelScheduledValues(t); duckGain.gain.setTargetAtTime(0, t, 0.08); duckGain.gain.setTargetAtTime(1, t + 0.5, 0.06); step = 0; nextT = t + 0.5; }
   };
   S.duck = function (k) { if (S.on) duckGain.gain.setTargetAtTime(k, ctx.currentTime, 0.12); };
