@@ -522,6 +522,7 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
 
 
 
+
 /* ---- dib ---- */
 .scene .t .dib{margin:clamp(10px,1.8svh,18px) 0 0;padding:clamp(12px,1.8svh,18px) 18px clamp(10px,1.6svh,16px);border-radius:10px;background:color-mix(in srgb,var(--t-fg) 6%,transparent);color:var(--t-fg);font-size:13px;line-height:1.5;text-align:left}
 .dib .dih{display:flex;align-items:baseline;gap:8px;font-size:12px;color:var(--t-dim)}
@@ -538,7 +539,7 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
 .dib li::before{content:"";position:absolute;left:0;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--t-dim)}
 .dib .dia{margin-top:8px;font-size:12px;color:var(--t-dim)}
 .scene .t .dil2{margin-top:clamp(10px,1.8svh,18px);font-size:12px;font-weight:650;color:var(--t-dim)}
-.scene .t .dil2 + .kh{margin-top:4px !important}
+.scene .t .dib + .kh{margin-top:clamp(12px,2.2svh,22px) !important}
 @media (max-height:780px){.scene .t:has(.dib) h2{font-size:clamp(24px,4.4svh,32px) !important;line-height:1.2 !important}
 .scene .t:has(.dib) > p.kfn{margin-bottom:10px !important}
 .scene .t .dib{font-size:12px;line-height:1.42;padding:10px 14px 8px}.dib .dis{font-size:13.5px;margin-top:6px}.dib .drw{padding:3px 0;grid-template-columns:56px 1fr}.dib .drl{font-size:11.5px}
@@ -654,7 +655,8 @@ html body.reach #kf1 .v{min-width:0}
   <div class="t">
     <p class="kfn">Key Design Insight 01</p>
     <h2>세우면 여러 방향으로, 눕히면 화면 앞으로 소리가 나온다.</h2>
-    <div class="dib" data-di="DI21"><div class="dih"><b>DI21</b><span>근거 Design Insight</span><em>I02 경험 데이터 · 박새라</em></div><div class="dis">듣는 자리와 하는 일에 맞게 소리가 나가는 방향과 범위가 바뀌어야 한다.</div><div class="dir"><div class="drw exp"><div class="drl">경험</div><div class="drv">MT에서 음량을 맞춘 뒤, 뒤쪽 자리까지 걸어가서 들리는지 확인하고 다시 맞췄다.</div></div><div class="drw"><div class="drl">발견</div><div class="drv"><ul><li>소리를 맞추는 자리에서는 다른 자리에서 어떻게 들리는지 알기 어렵다.</li><li>뒤에서 잘 들리는 음량이 앞에서는 부담스러울 수 있다.</li></ul></div></div><div class="drw"><div class="drl">확장</div><div class="drv">앞자리와 뒷자리에 필요한 소리가 다르다는 데서, 듣는 자리가 바뀌면 소리가 나가는 방향도 바뀌어야 한다고 넓혔다.</div></div><div class="drw"><div class="drl">요구사항</div><div class="drv"><ul><li>여럿이 둘러앉으면 어느 자리에서나 비슷하게 들려야 한다.</li><li>혼자 화면 앞에 있으면 소리가 그 자리로 모여야 한다.</li></ul></div></div><div class="drw"><div class="drl">제약사항</div><div class="drv"><ul><li>듣는 자리가 바뀔 때마다 사용자가 설정을 바꾸게 하면 안 된다.</li><li>한쪽에 맞추느라 다른 자리의 소리가 뭉개지면 안 된다.</li></ul></div></div></div></div><div class="dil2">이렇게 적용했다</div>
+    <div class="dib" data-di="DI21"><div class="dih"><b>DI21</b><span>근거 Design Insight</span><em>I02 경험 데이터 · 박새라</em></div><div class="dis">듣는 자리와 하는 일에 맞게 소리가 나가는 방향과 범위가 바뀌어야 한다.</div><div class="dir"><div class="drw exp"><div class="drl">경험</div><div class="drv">MT에서 음량을 맞춘 뒤, 뒤쪽 자리까지 걸어가서 들리는지 확인하고 다시 맞췄다.</div></div><div class="drw"><div class="drl">발견</div><div class="drv"><ul><li>소리를 맞추는 자리에서는 다른 자리에서 어떻게 들리는지 알기 어렵다.</li><li>뒤에서 잘 들리는 음량이 앞에서는 부담스러울 수 있다.</li></ul></div></div><div class="drw"><div class="drl">확장</div><div class="drv">앞자리와 뒷자리에 필요한 소리가 다르다는 데서, 듣는 자리가 바뀌면 소리가 나가는 방향도 바뀌어야 한다고 넓혔다.</div></div><div class="drw"><div class="drl">요구사항</div><div class="drv"><ul><li>여럿이 둘러앉으면 어느 자리에서나 비슷하게 들려야 한다.</li><li>혼자 화면 앞에 있으면 소리가 그 자리로 모여야 한다.</li></ul></div></div><div class="drw"><div class="drl">제약사항</div><div class="drv"><ul><li>듣는 자리가 바뀔 때마다 사용자가 설정을 바꾸게 하면 안 된다.</li><li>한쪽에 맞추느라 다른 자리의 소리가 뭉개지면 안 된다.</li></ul></div></div></div></div><!--/dib-->
+    
     
     
     
@@ -675,7 +677,8 @@ html body.reach #kf1 .v{min-width:0}
   <div class="t">
     <p class="kfn">Key Design Insight 02</p>
     <h2>눕히면 위쪽 홈이 거치대가 된다.</h2>
-    <div class="dib" data-di="DI06"><div class="dih"><b>DI06</b><span>근거 Design Insight</span><em>F06 Beosound A5 FTT · 박새라</em></div><div class="dis">스피커의 빈 면에 늘 쓰는 휴대폰이나 패드를 올려 둘 수 있어야 한다.</div><div class="dir"><div class="drw"><div class="drl">발견</div><div class="drv"><ul><li>음악을 틀고 휴대폰을 스피커 옆에 내려놓는 때가 많다.</li><li>올려 둔 채 화면을 볼 때도 있다. 기기 크기가 달라도 보기 편한 각도여야 한다.</li></ul></div></div><div class="drw"><div class="drl">요구사항</div><div class="drv"><ul><li>올려 둔 기기의 화면이 앉은 사람의 눈을 향해야 한다.</li><li>휴대폰과 패드처럼 크기가 다른 기기도 흔들림 없이 받쳐야 한다.</li><li>올려 둔 채 화면을 눌러도 밀리거나 넘어지지 않아야 한다.</li></ul></div></div><div class="drw"><div class="drl">제약사항</div><div class="drv"><ul><li>거치하는 자리 때문에 울림통 부피가 줄면 안 된다.</li><li>올린 기기가 소리 나오는 면을 가리면 안 된다.</li><li>저음 떨림에 기기가 미끄러지면 안 된다.</li></ul></div></div></div></div><div class="dil2">이렇게 적용했다</div>
+    <div class="dib" data-di="DI06"><div class="dih"><b>DI06</b><span>근거 Design Insight</span><em>F06 Beosound A5 FTT · 박새라</em></div><div class="dis">스피커의 빈 면에 늘 쓰는 휴대폰이나 패드를 올려 둘 수 있어야 한다.</div><div class="dir"><div class="drw"><div class="drl">발견</div><div class="drv"><ul><li>음악을 틀고 휴대폰을 스피커 옆에 내려놓는 때가 많다.</li><li>올려 둔 채 화면을 볼 때도 있다. 기기 크기가 달라도 보기 편한 각도여야 한다.</li></ul></div></div><div class="drw"><div class="drl">요구사항</div><div class="drv"><ul><li>올려 둔 기기의 화면이 앉은 사람의 눈을 향해야 한다.</li><li>휴대폰과 패드처럼 크기가 다른 기기도 흔들림 없이 받쳐야 한다.</li><li>올려 둔 채 화면을 눌러도 밀리거나 넘어지지 않아야 한다.</li></ul></div></div><div class="drw"><div class="drl">제약사항</div><div class="drv"><ul><li>거치하는 자리 때문에 울림통 부피가 줄면 안 된다.</li><li>올린 기기가 소리 나오는 면을 가리면 안 된다.</li><li>저음 떨림에 기기가 미끄러지면 안 된다.</li></ul></div></div></div></div><!--/dib-->
+    
     
     
     
@@ -696,7 +699,8 @@ html body.reach #kf1 .v{min-width:0}
   <div class="t">
     <p class="kfn">Key Design Insight 03</p>
     <h2>알림음 대신 음악이 잠깐 작아지고 빛 띠가 켜진다.</h2>
-    <div class="dib" data-di="DI13"><div class="dih"><b>DI13</b><span>근거 Design Insight</span><em>I03 경험 데이터 · 박새라</em></div><div class="dis">전화나 알림이 와도 음악이 끊기면 안 되고, 알림은 소리 말고 다른 방법으로 알려야 한다.</div><div class="dir"><div class="drw exp"><div class="drl">경험</div><div class="drv">음악을 듣다가 사진을 찍자 음악이 멈췄다. 전화가 오자 음악이 끊기고 수신음이 스피커로 나왔다.</div></div><div class="drw"><div class="drl">발견</div><div class="drv"><ul><li>여럿이 듣는 자리에서는 연락이 왔다는 사실만 알면 될 때가 많다.</li><li>알림마다 급한 정도가 다르다.</li></ul></div></div><div class="drw"><div class="drl">요구사항</div><div class="drv"><ul><li>다른 데를 보고 있거나 자리를 비웠다 와도 연락이 온 걸 알아야 한다.</li><li>일반 알림과 전화가 구분되어야 한다.</li><li>함께 쓰는 공간에서는 보낸 사람 말고 온 사실만 알려야 한다.</li></ul></div></div><div class="drw"><div class="drl">제약사항</div><div class="drv"><ul><li>어떤 알림도 듣던 음악을 멈추게 하면 안 된다.</li><li>방해를 줄인다고 꼭 받아야 할 전화까지 막으면 안 된다.</li><li>쓸 때마다 휴대폰에서 앱별로 설정하게 하면 안 된다.</li></ul></div></div></div></div><div class="dil2">이렇게 적용했다</div>
+    <div class="dib" data-di="DI13"><div class="dih"><b>DI13</b><span>근거 Design Insight</span><em>I03 경험 데이터 · 박새라</em></div><div class="dis">전화나 알림이 와도 음악이 끊기면 안 되고, 알림은 소리 말고 다른 방법으로 알려야 한다.</div><div class="dir"><div class="drw exp"><div class="drl">경험</div><div class="drv">음악을 듣다가 사진을 찍자 음악이 멈췄다. 전화가 오자 음악이 끊기고 수신음이 스피커로 나왔다.</div></div><div class="drw"><div class="drl">발견</div><div class="drv"><ul><li>여럿이 듣는 자리에서는 연락이 왔다는 사실만 알면 될 때가 많다.</li><li>알림마다 급한 정도가 다르다.</li></ul></div></div><div class="drw"><div class="drl">요구사항</div><div class="drv"><ul><li>다른 데를 보고 있거나 자리를 비웠다 와도 연락이 온 걸 알아야 한다.</li><li>일반 알림과 전화가 구분되어야 한다.</li><li>함께 쓰는 공간에서는 보낸 사람 말고 온 사실만 알려야 한다.</li></ul></div></div><div class="drw"><div class="drl">제약사항</div><div class="drv"><ul><li>어떤 알림도 듣던 음악을 멈추게 하면 안 된다.</li><li>방해를 줄인다고 꼭 받아야 할 전화까지 막으면 안 된다.</li><li>쓸 때마다 휴대폰에서 앱별로 설정하게 하면 안 된다.</li></ul></div></div></div></div><!--/dib-->
+    
     
     
     
@@ -718,7 +722,8 @@ html body.reach #kf1 .v{min-width:0}
   <div class="t">
     <p class="kfn">Key Design Insight 04</p>
     <h2>눕히면 화면 거치와 영상용 소리가 함께 준비된다.</h2>
-    <div class="dib" data-di="DI08"><div class="dih"><b>DI08 확장 적용</b><span>근거 Design Insight</span><em>F08 radio.cubo FTT · 이선유</em></div><div class="dis">들고 다닐 때와 들을 때 모양이 달라야 하고, 모양을 바꾸면 바로 재생되어야 한다.</div><div class="dir"><div class="drw"><div class="drl">발견</div><div class="drv"><ul><li>스피커 모양을 바꾸는 동작은 듣기 전의 짧은 준비다. 이 동작이 첫 소리와 바로 이어지면 따로 준비할 일이 줄어든다.</li><li>가방에 넣을 때는 그릴이 긁히거나 버튼이 눌리지 않게 따로 챙겨야 했다.</li></ul></div></div><div class="drw"><div class="drl">확장</div><div class="drv">원래 카드의 &quot;들고 다닐 때와 들을 때&quot;를 &quot;음악 들을 때와 영상 볼 때&quot;로 넓혔다.</div></div><div class="drw"><div class="drl">요구사항</div><div class="drv"><ul><li>모양을 바꾸면 바로 그 모양에 맞는 소리가 나와야 한다.</li><li>한 손으로 바꿀 수 있고, 어느 모양에서도 안정적으로 서야 한다.</li></ul></div></div><div class="drw"><div class="drl">제약사항</div><div class="drv"><ul><li>모양을 바꾸는 구조 때문에 무거워지면 안 된다.</li><li>들고 옮기는 중에 잘못 켜지거나 바뀌면 안 된다.</li></ul></div></div></div><div class="dia">함께 쓴 근거 · DI06 (Key Design Insight 02)</div></div><div class="dil2">이렇게 적용했다</div>
+    <div class="dib" data-di="DI08"><div class="dih"><b>DI08 확장 적용</b><span>근거 Design Insight</span><em>F08 radio.cubo FTT · 이선유</em></div><div class="dis">들고 다닐 때와 들을 때 모양이 달라야 하고, 모양을 바꾸면 바로 재생되어야 한다.</div><div class="dir"><div class="drw"><div class="drl">발견</div><div class="drv"><ul><li>스피커 모양을 바꾸는 동작은 듣기 전의 짧은 준비다. 이 동작이 첫 소리와 바로 이어지면 따로 준비할 일이 줄어든다.</li><li>가방에 넣을 때는 그릴이 긁히거나 버튼이 눌리지 않게 따로 챙겨야 했다.</li></ul></div></div><div class="drw"><div class="drl">확장</div><div class="drv">원래 카드의 &quot;들고 다닐 때와 들을 때&quot;를 &quot;음악 들을 때와 영상 볼 때&quot;로 넓혔다.</div></div><div class="drw"><div class="drl">요구사항</div><div class="drv"><ul><li>모양을 바꾸면 바로 그 모양에 맞는 소리가 나와야 한다.</li><li>한 손으로 바꿀 수 있고, 어느 모양에서도 안정적으로 서야 한다.</li></ul></div></div><div class="drw"><div class="drl">제약사항</div><div class="drv"><ul><li>모양을 바꾸는 구조 때문에 무거워지면 안 된다.</li><li>들고 옮기는 중에 잘못 켜지거나 바뀌면 안 된다.</li></ul></div></div></div><div class="dia">함께 쓴 근거 · DI06 (Key Design Insight 02)</div></div><!--/dib-->
+    
     
     
     
