@@ -514,6 +514,32 @@ body #scenario > .sgrid > *:first-child .state{margin-top:8px !important;flex:0 
 .sndmap.sc .body{fill:#5a5247;stroke:#a39382}.sndmap.sc .scr{fill:#0d0d10}
 .sndmap.sc .w,.sndmap.sc .w.c{stroke:#ff9b3d}.sndmap.sc .w.b{stroke:#e0a46a}
 @media (max-width:820px){.sndmap.sc{position:static;width:100%;max-width:300px;margin:8px auto 0}}
+
+
+
+/* ---- dib ---- */
+.scene .t .dib{margin:clamp(8px,1.6svh,16px) 0 0;padding:clamp(9px,1.5svh,14px) 14px;border:1px solid var(--t-edge);border-radius:8px;color:var(--t-fg);font-size:12.5px;line-height:1.45;text-align:left}
+.dib .dih{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:12px;color:var(--t-dim)}
+.dib .dih b{color:var(--t-acc);font-weight:650}
+.dib .dis{margin-top:5px;font-size:14px;font-weight:600;line-height:1.45;text-wrap:balance;word-break:keep-all}
+.dib .die{margin-top:5px;color:var(--t-dim);word-break:keep-all;text-wrap:balance}
+.dib .die b{font-weight:600;color:var(--t-fg);margin-right:6px}
+.dib .dig{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-top:8px}
+.dib .dig .dii{grid-column:1 / -1}
+.dib h4{font-size:11.5px;font-weight:650;color:var(--t-dim);margin:0 0 2px}
+.dib ul{margin:0;padding:0;list-style:none}
+.dib li{position:relative;padding-left:10px;word-break:keep-all;text-wrap:pretty}
+.dib li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--t-dim)}
+.dib .dia{margin-top:6px;font-size:12px;color:var(--t-dim)}
+.scene .t .dil2{margin-top:clamp(8px,1.6svh,16px);font-size:12px;font-weight:650;color:var(--t-dim)}
+.scene .t .dil2 + .kh{margin-top:4px !important}
+@media (max-width:760px){.dib .dig{grid-template-columns:1fr}}
+@media (max-height:780px){.scene .t:has(.dib) h2{font-size:clamp(24px,4.4svh,32px) !important;line-height:1.2 !important}
+.scene .t:has(.dib) > p.kfn{margin-bottom:10px !important}
+.scene .t .dib{font-size:11.5px;line-height:1.38;padding:8px 12px}.dib .dis{font-size:13px}.dib .dig{gap:4px 14px;margin-top:5px}
+.scene .t:has(.dib) .kh dd{font-size:12.5px !important;line-height:1.4 !important}.scene .t:has(.dib) .kh{gap:2px !important}}
+@media (max-height:680px){.scene .t .dib .die{display:none}}
+/* ---- /dib ---- */
 </style>
 
 <style>body{background:#10100f;--gold:#d9c2a3}
@@ -596,7 +622,8 @@ html body.reach #kf1 .lightStage #mv0{position:relative;width:100%!important;hei
 html body.reach #kf1 .row.view{margin:0 0 12px}
 html body.reach #kf1 .v{min-width:0}
 @media(max-width:820px){html body.reach #kf1 .lightStage{height:min(86vw,440px)}}
-</style><style>.dialog360 img{filter:brightness(1.22) saturate(.82)}</style><style>#bigChoices{margin:6px auto;display:flex;justify-content:center}#bigChoices button{min-width:76px;padding:8px 16px}body #bigidea .v figure.sndmap{max-height:145px;margin:6px auto}#bigidea .sndmap svg{height:140px;width:100%!important;max-width:100%;display:block;margin-inline:auto!important}#bigidea .v figure.sndmap{display:grid;justify-items:center;align-self:center;margin-inline:auto!important}</style></head>
+</style><style>.dialog360 img{filter:brightness(1.22) saturate(.82)}</style><style>#bigChoices{margin:6px auto;display:flex;justify-content:center}#bigChoices button{min-width:76px;padding:8px 16px}body #bigidea .v figure.sndmap{max-height:145px;margin:6px auto}#bigidea .sndmap svg{height:140px;width:100%!important;max-width:100%;display:block;margin-inline:auto!important}#bigidea .v figure.sndmap{display:grid;justify-items:center;align-self:center;margin-inline:auto!important}</style><style id="selffonts">@font-face{font-family:"Pretendard Variable";font-weight:100 900;font-style:normal;font-display:swap;src:url(assets/fonts/pit-pret.woff2?v=1) format("woff2")}</style>
+</head>
 <body class="pit">
 
 <header class="hero" id="top" data-tone="dark"><img class="film" src="assets/pit_r_movie.jpg" alt="밤에 영화 화면을 받치는 PIT" fetchpriority="high"><div class="intro"><p class="subtitle">눕혀 보는 스피커</p><div class="brand">PIT</div><h1>세우면 음악, <br>눕히면 영상.</h1><p class="copy">세워 두면 주변 여러 방향으로 음악을 낸다. 눕히면 위로 온 홈에 화면이 서고, 소리는 화면 앞에 앉은 사람에게 맞춰진다.</p><button type="button" class="turn">360° 돌려보기</button></div></header>
@@ -622,11 +649,10 @@ html body.reach #kf1 .v{min-width:0}
   <div class="t">
     <p class="kfn">Key Design Insight 01</p>
     <h2>세우면 여러 방향으로, 눕히면 화면 앞으로 소리가 나온다.</h2>
-    <p>자세는 본체 안 기울기 센서가 알아챈다. 들고 옮기는 동안에는 바꾸지 않고, 화면 각도 15°와 29°는 둘 다 눕힘으로 본다.</p>
+    <div class="dib" data-di="DI21"><div class="dih"><b>근거 Design Insight · DI21</b><span>I02 경험 데이터 · 박새라</span></div><div class="dis">듣는 자리와 하는 일에 맞게 소리가 나가는 방향과 범위가 바뀌어야 한다.</div><div class="die"><b>경험</b>MT에서 음량을 맞춘 뒤, 뒤쪽 자리까지 걸어가서 들리는지 확인하고 다시 맞췄다.</div><div class="dig"><div class="dii"><h4>인사이트</h4><ul><li>소리를 맞추는 자리에서는 다른 자리에서 어떻게 들리는지 알기 어렵다.</li><li>뒤에서 잘 들리는 음량이 앞에서는 부담스러울 수 있다.</li></ul></div><div><h4>요구사항</h4><ul><li>여럿이 둘러앉으면 어느 자리에서나 비슷하게 들려야 한다.</li><li>혼자 화면 앞에 있으면 소리가 그 자리로 모여야 한다.</li></ul></div><div><h4>제약사항</h4><ul><li>듣는 자리가 바뀔 때마다 사용자가 설정을 바꾸게 하면 안 된다.</li><li>한쪽에 맞추느라 다른 자리의 소리가 뭉개지면 안 된다.</li></ul></div></div></div><div class="dil2">이렇게 적용했다</div>
+    
+    
     <dl class="hev kh"><div><dt>H</dt><dd>긴 면의 앞뒤 안쪽에 소리 나는 면을 둘씩, 양 끝에 울림판을 두고, 자세에 따라 각 면이 맡는 소리를 바꿔서</dd></div><div><dt>E</dt><dd>세우면 네 면이 같은 소리로 여러 방향에 퍼지고, 눕히면 앞면은 대사와 좌우, 양 끝은 저음, 뒷면은 잔향을 내므로</dd></div><div><dt>V</dt><dd>방에서 음악을 틀 때도, 화면 앞에서 영상을 볼 때도 같은 스피커로 알맞은 소리를 듣는다</dd></div></dl>
-    <p class="bign">360<small>°</small></p>
-    <p class="bigc">세웠을 때 소리가 퍼지는 범위. 눕히면 앞면, 양 끝, 뒷면이 나눠 맡는다.</p>
-    <p class="src">근거 · DI21</p>
   </div>
   <div class="v">
     <canvas id="field" width="1200" height="640" aria-label="위에서 본 그림. 세우면 소리가 둥글게 퍼지고, 눕히면 앞면은 대사와 좌우, 양 끝은 저음, 뒷면은 잔향을 낸다."></canvas>
@@ -639,11 +665,10 @@ html body.reach #kf1 .v{min-width:0}
   <div class="t">
     <p class="kfn">Key Design Insight 02</p>
     <h2>눕히면 위쪽 홈이 거치대가 된다.</h2>
-    <p>눕히면 위로 오는 면에 끝에서 끝까지 홈이 나 있다. 양 끝이 열려 있어서 휴대폰도, 스피커보다 긴 패드도 같은 홈에 선다. 기대어 볼 때는 스피커를 뒤로 한 번 넘긴다. 뒤 아래 모서리를 비스듬히 깎아 평평한 면을 하나 더 두었다. 넘기면 그 면이 바닥에 닿아 그 자세로 멈추고, 화면은 14도 더 눕는다. 앞으로 밀면 원래 자리로 돌아온다.</p>
+    <div class="dib" data-di="DI06"><div class="dih"><b>근거 Design Insight · DI06</b><span>F06 Beosound A5 FTT · 박새라</span></div><div class="dis">스피커의 빈 면에 늘 쓰는 휴대폰이나 패드를 올려 둘 수 있어야 한다.</div><div class="dig"><div class="dii"><h4>인사이트</h4><ul><li>음악을 틀고 휴대폰을 스피커 옆에 내려놓는 때가 많다.</li><li>올려 둔 채 화면을 볼 때도 있다. 기기 크기가 달라도 보기 편한 각도여야 한다.</li></ul></div><div><h4>요구사항</h4><ul><li>올려 둔 기기의 화면이 앉은 사람의 눈을 향해야 한다.</li><li>휴대폰과 패드처럼 크기가 다른 기기도 흔들림 없이 받쳐야 한다.</li><li>올려 둔 채 화면을 눌러도 밀리거나 넘어지지 않아야 한다.</li></ul></div><div><h4>제약사항</h4><ul><li>거치하는 자리 때문에 울림통 부피가 줄면 안 된다.</li><li>올린 기기가 소리 나오는 면을 가리면 안 된다.</li><li>저음 떨림에 기기가 미끄러지면 안 된다.</li></ul></div></div></div><div class="dil2">이렇게 적용했다</div>
+    
+    
     <dl class="hev kh"><div><dt>H</dt><dd>눕혔을 때 위로 오는 면에 양 끝이 열린 홈을 내고, 뒤 아래 모서리를 깎아 받침 면을 하나 더 둬서</dd></div><div><dt>E</dt><dd>휴대폰과 패드가 같은 홈에 서고, 뒤로 넘기면 화면이 15°에서 29°로 더 눕으므로</dd></div><div><dt>V</dt><dd>거치대를 따로 찾지 않고, 앉아서도 기대어서도 편한 각도로 영상을 본다</dd></div></dl>
-    <p class="bign">15<small>°</small> · 29<small>°</small></p>
-    <p class="bigc">앉아서 볼 때와 기대어 볼 때의 화면 각도 (가안)</p>
-    <p class="src">근거 · DI06</p>
   </div>
   <div class="v">
     <model-viewer id="mv2" poster="assets/ks_pit_tablet.jpg" data-pit data-pose="0" data-dev="tablet" data-file-glb="" camera-controls touch-action="pan-y" camera-orbit="62deg 80deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" data-file-hdr="" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="홈에 선 기기와 두 가지 화면 각도"></model-viewer>
@@ -656,11 +681,10 @@ html body.reach #kf1 .v{min-width:0}
   <div class="t">
     <p class="kfn">Key Design Insight 03</p>
     <h2>알림음 대신 음악이 잠깐 작아지고 빛 띠가 켜진다.</h2>
-    <p>알림 소리를 스피커로 따로 내지 않는다. 알림이 오면 듣던 음악이 두 번 짧게 작아졌다 돌아온다. 전화는 받거나 끌 때까지 음악이 작아진 채로, 벨 박자에 맞춰 더 작아졌다 돌아오기를 반복한다. 그래서 스피커를 보고 있지 않아도 귀로 알고, 알림인지 전화인지도 구분된다.</p>
+    <div class="dib" data-di="DI13"><div class="dih"><b>근거 Design Insight · DI13</b><span>I03 경험 데이터 · 박새라</span></div><div class="dis">전화나 알림이 와도 음악이 끊기면 안 되고, 알림은 소리 말고 다른 방법으로 알려야 한다.</div><div class="die"><b>경험</b>음악을 듣다가 사진을 찍자 음악이 멈췄다. 전화가 오자 음악이 끊기고 수신음이 스피커로 나왔다.</div><div class="dig"><div class="dii"><h4>인사이트</h4><ul><li>여럿이 듣는 자리에서는 연락이 왔다는 사실만 알면 될 때가 많다.</li><li>알림마다 급한 정도가 다르다.</li></ul></div><div><h4>요구사항</h4><ul><li>다른 데를 보고 있거나 자리를 비웠다 와도 연락이 온 걸 알아야 한다.</li><li>일반 알림과 전화가 구분되어야 한다.</li><li>함께 쓰는 공간에서는 보낸 사람 말고 온 사실만 알려야 한다.</li></ul></div><div><h4>제약사항</h4><ul><li>어떤 알림도 듣던 음악을 멈추게 하면 안 된다.</li><li>방해를 줄인다고 꼭 받아야 할 전화까지 막으면 안 된다.</li><li>쓸 때마다 휴대폰에서 앱별로 설정하게 하면 안 된다.</li></ul></div></div></div><div class="dil2">이렇게 적용했다</div>
+    
+    
     <dl class="hev kh"><div><dt>H</dt><dd>알림음을 따로 내지 않고, 듣던 음악을 알림은 두 번 짧게, 전화는 받을 때까지 벨 박자에 맞춰 낮추며 빛 띠를 켜서</dd></div><div><dt>E</dt><dd>듣던 소리가 끊기지 않으면서, 화면을 보지 않아도 연락이 왔는지와 알림인지 전화인지가 귀로 전해지므로</dd></div><div><dt>V</dt><dd>영상이나 음악을 멈추지 않고도 놓치면 안 되는 전화를 알아챈다</dd></div></dl>
-    <p class="bign">1.5<small>초</small></p>
-    <p class="bigc">알림이 왔을 때 빛 띠가 켜져 있는 시간. 음악은 0.4초씩 두 번 작아진다.</p>
-    <p class="src">근거 · DI13</p>
   </div>
   <div class="v" id="v3">
     <model-viewer id="mv3" poster="assets/pit_r_alert.jpg" data-pit data-pose="0" data-dev="tablet" data-file-glb="" camera-controls touch-action="pan-y" camera-orbit="16deg 78deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="1" shadow-softness="0.7" exposure="1.15" min-camera-orbit="auto 35deg 0.7m" max-camera-orbit="auto 100deg 1.8m" data-file-hdr="" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="연락이 오면 음악이 짧게 작아졌다 돌아오고 빛 띠가 켜진다."></model-viewer>
@@ -674,11 +698,10 @@ html body.reach #kf1 .v{min-width:0}
   <div class="t">
     <p class="kfn">Key Design Insight 04</p>
     <h2>눕히면 화면 거치와 영상용 소리가 함께 준비된다.</h2>
-    <p>음악과 영상은 스피커를 눕히고 세우는 것으로 바꾼다. 한 손으로 눕히면 홈이 위로 오고, 소리가 화면 앞을 채우도록 바뀐다. 다시 세우면 여러 방향으로 퍼지는 음악으로 돌아간다. 세워 두면 기기를 받던 홈은 옆면의 세로 선 하나로 남는다.</p>
+    <div class="dib" data-di="DI08"><div class="dih"><b>근거 Design Insight · DI08 (확장 적용)</b><span>F08 radio.cubo FTT · 이선유</span></div><div class="dis">들고 다닐 때와 들을 때 모양이 달라야 하고, 모양을 바꾸면 바로 재생되어야 한다.</div><div class="die"><b>확장</b>원래 카드의 &quot;들고 다닐 때와 들을 때&quot;를 &quot;음악 들을 때와 영상 볼 때&quot;로 넓혔다.</div><div class="dig"><div class="dii"><h4>인사이트</h4><ul><li>스피커 모양을 바꾸는 동작은 듣기 전의 짧은 준비다. 이 동작이 첫 소리와 바로 이어지면 따로 준비할 일이 줄어든다.</li><li>가방에 넣을 때는 그릴이 긁히거나 버튼이 눌리지 않게 따로 챙겨야 했다.</li></ul></div><div><h4>요구사항</h4><ul><li>모양을 바꾸면 바로 그 모양에 맞는 소리가 나와야 한다.</li><li>한 손으로 바꿀 수 있고, 어느 모양에서도 안정적으로 서야 한다.</li></ul></div><div><h4>제약사항</h4><ul><li>모양을 바꾸는 구조 때문에 무거워지면 안 된다.</li><li>들고 옮기는 중에 잘못 켜지거나 바뀌면 안 된다.</li></ul></div></div><div class="dia">함께 쓴 근거 · DI06 (Key Design Insight 02)</div></div><div class="dil2">이렇게 적용했다</div>
+    
+    
     <dl class="hev kh"><div><dt>H</dt><dd>한 손으로 눕히는 동작에 화면 거치 자리와 영상용 음향 전환을 함께 묶어서</dd></div><div><dt>E</dt><dd>눕히면 홈이 위로 오고 출력이 화면 앞에 맞춰지며, 세우면 여러 방향으로 돌아가므로</dd></div><div><dt>V</dt><dd>음향 모드를 고르거나 거치대를 꺼내는 단계 없이 영상 볼 준비를 마친다</dd></div></dl>
-    <p class="bign">0<small>개</small></p>
-    <p class="bigc">음악과 영상을 오갈 때 누르는 버튼. 켜기와 음량은 연결한 휴대폰에서 한다</p>
-    <p class="src">근거 · DI08(확장 적용), DI06</p>
   </div>
   <div class="v">
     <model-viewer id="mv4" poster="assets/spin_pit_00.jpg" data-pit data-pose="1" data-file-glb="" camera-orbit="24deg 76deg 0.95m" field-of-view="26deg" camera-target="0m 0.112m 0m" shadow-intensity="0" shadow-softness="0.7" exposure="1.15" data-file-hdr="" tone-mapping="neutral" interaction-prompt="none" loading="lazy" alt="막대를 끌면 PIT이 눕고 선다."></model-viewer>
