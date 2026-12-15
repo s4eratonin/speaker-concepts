@@ -75,8 +75,8 @@ tbody tr:hover{background:#f9f9f6}
 .dd{margin-top:6px;font-size:13px;line-height:1.5}
 .dd summary{cursor:pointer;color:#6b665e;font-size:12.5px;list-style:none;display:inline-flex;align-items:center;gap:6px}
 .dd summary::-webkit-details-marker{display:none}
-.dd summary::before{content:"+";display:inline-grid;place-items:center;width:15px;height:15px;border:1px solid #bdb7ad;border-radius:50%;font-size:11px;line-height:1}
-.dd[open] summary::before{content:"−"}
+.dd summary::before{content:"";flex:none;width:15px;height:15px;box-sizing:border-box;border:1px solid #bdb7ad;border-radius:50%;background:linear-gradient(#6b665e,#6b665e) center/7px 1.2px no-repeat,linear-gradient(#6b665e,#6b665e) center/1.2px 7px no-repeat}
+.dd[open] summary::before{background:linear-gradient(#6b665e,#6b665e) center/7px 1.2px no-repeat}
 .dd summary:focus-visible{outline:2px solid #222;outline-offset:2px}
 .dde{margin:8px 0 0;color:#57524b;word-break:keep-all}
 .dde b{font-weight:650;color:#222;margin-right:6px}
