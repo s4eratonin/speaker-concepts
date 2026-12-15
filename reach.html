@@ -1146,11 +1146,12 @@ document.querySelectorAll('.spin').forEach((el) => {
   const secs = links.map((a) => document.querySelector(a.getAttribute('href')));
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
-    const i = secs.indexOf(e.target); links.forEach((a, k) => a.classList.toggle('on', k === i));
+    let i = secs.indexOf(e.target); if (i < 0) i = secs.findIndex((s) => s && s.id === e.target.id.split('-')[0]);
+    if (i < 0) return; links.forEach((a, k) => a.classList.toggle('on', k === i));
     bar.dataset.tone = e.target.dataset.tone || 'dark';
     const a = links[i]; if (a) toc.scrollTo({ left: a.offsetLeft - toc.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' });
   }), { rootMargin: '-45% 0px -50% 0px' });
-  secs.forEach((s) => s && io.observe(s));
+  document.querySelectorAll('section.scene[id]').forEach((s) => io.observe(s));
 })();
 </script>
 <script>
